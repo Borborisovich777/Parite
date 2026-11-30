@@ -412,13 +412,13 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
   const tour = (
     <div className="fixed inset-0 z-[100] font-sans text-[var(--color-text)]">
       {!highlightRect && (
-        <div className="absolute inset-0 bg-[#17211d]/80" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[var(--color-text)]/80" aria-hidden="true" />
       )}
 
       {highlightRect && (
         <>
           <div
-            className="guided-tour-spotlight pointer-events-none fixed rounded-[22px] border-2 border-[#9fe4c8] bg-transparent shadow-[0_0_0_9999px_rgba(23,33,29,0.78),0_0_0_5px_rgba(159,228,200,0.18),0_12px_34px_rgba(0,0,0,0.2)]"
+            className="guided-tour-spotlight pointer-events-none fixed rounded-[22px] border-2 border-[var(--color-border)] bg-transparent shadow-[0_0_0_9999px_rgba(23,33,29,0.78),0_0_0_5px_rgba(159,228,200,0.18),0_12px_34px_rgba(0,0,0,0.2)]"
             style={{
               top: highlightRect.top,
               left: highlightRect.left,
@@ -428,7 +428,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
             aria-hidden="true"
           />
           <div
-            className="guided-tour-tap pointer-events-none fixed h-12 w-12 rounded-full border-2 border-[#9fe4c8]"
+            className="guided-tour-tap pointer-events-none fixed h-12 w-12 rounded-full border-2 border-[var(--color-border)]"
             style={{
               top: highlightRect.top + (highlightRect.height * 0.54) - 24,
               left: highlightRect.left + (highlightRect.width * 0.66) - 24,
@@ -436,7 +436,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
             aria-hidden="true"
           />
           <MousePointer2
-            className="guided-tour-pointer pointer-events-none fixed h-8 w-8 fill-white text-[#205e4c] drop-shadow-[0_3px_2px_rgba(0,0,0,0.25)]"
+            className="guided-tour-pointer pointer-events-none fixed h-8 w-8 fill-white text-[var(--color-positive)] drop-shadow-[0_3px_2px_rgba(0,0,0,0.25)]"
             style={{
               top: highlightRect.top + (highlightRect.height * 0.54) - 4,
               left: highlightRect.left + (highlightRect.width * 0.66) - 4,
@@ -456,9 +456,9 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
         className="guided-tour-dialog no-scrollbar fixed max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[26px] border border-white/70 bg-white shadow-[0_24px_70px_rgba(8,26,20,0.35)]"
         style={dialogStyle}
       >
-        <div className="h-1.5 bg-[#e3eee9]">
+        <div className="h-1.5 bg-[var(--color-positive-soft)]">
           <div
-            className="h-full rounded-r-full bg-[#4fa889] transition-[width] duration-300"
+            className="h-full rounded-r-full bg-[var(--color-action)] transition-[width] duration-300"
             style={{ width: `${progress}%` }}
             role="progressbar"
             aria-label="Guided tour progress"
@@ -471,39 +471,39 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
 
         <div className="p-5">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2f7d66]">
+            <div className="flex min-w-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               {isLastStep ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <Sparkles className="h-4 w-4 shrink-0" />}
               <span>{step.eyebrow}</span>
             </div>
             <button
               type="button"
               onClick={onSkip}
-              className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl text-[#66736d] hover:bg-[#eef4f1] hover:text-[#17211d]"
+              className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl text-[var(--color-muted)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-text)]"
               aria-label="Skip guided tour"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <h2 id="guided-tour-title" className="mt-2 font-display text-[22px] font-bold leading-tight text-[#17211d]">
+          <h2 id="guided-tour-title" className="mt-2 font-display text-[22px] font-bold leading-tight text-[var(--color-text)]">
             {step.title}
           </h2>
-          <p id="guided-tour-description" className="mt-2 text-sm leading-relaxed text-[#66736d]">
+          <p id="guided-tour-description" className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
             {step.description}
           </p>
 
           {step.targetLabel && (
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#4fa889]/20 bg-[#ddf0e8] px-3 py-1.5 text-[11px] font-bold text-[#2f7d66]">
-              <span className="guided-tour-mini-tap h-2 w-2 rounded-full bg-[#4fa889]" aria-hidden="true" />
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-action)]/20 bg-[var(--color-positive-soft)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-positive)]">
+              <span className="guided-tour-mini-tap h-2 w-2 rounded-full bg-[var(--color-action)]" aria-hidden="true" />
               {highlightRect ? step.targetLabel : `${step.targetLabel} is not available on this screen`}
             </div>
           )}
 
-          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#dfe7e3] pt-4">
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
             <button
               type="button"
               onClick={onSkip}
-              className="min-h-11 cursor-pointer rounded-2xl px-2 text-xs font-bold text-[#66736d] hover:text-[#17211d]"
+              className="min-h-11 cursor-pointer rounded-2xl px-2 text-xs font-bold text-[var(--color-muted)] hover:text-[var(--color-text)]"
             >
               Skip tour
             </button>
@@ -512,7 +512,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
                 <button
                   type="button"
                   onClick={previousStep}
-                  className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl border border-[#dfe7e3] bg-white px-3 text-xs font-bold text-[#17211d] hover:bg-[#eef4f1]"
+                  className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl border border-[var(--color-border)] bg-white px-3 text-xs font-bold text-[var(--color-text)] hover:bg-[var(--color-surface-soft)]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back
@@ -522,7 +522,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
                 type="button"
                 data-tour-autofocus
                 onClick={nextStep}
-                className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl bg-[#4fa889] px-4 text-xs font-bold text-white shadow-[0_8px_22px_rgba(47,125,102,0.22)] hover:bg-[#3e8f75]"
+                className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl bg-[var(--color-action)] px-4 text-xs font-bold text-white shadow-[0_8px_22px_rgba(47,125,102,0.22)] hover:bg-[var(--color-action-strong)]"
               >
                 {isLastStep ? 'Finish' : isFirstStep ? 'Start quest' : 'Next'}
                 {isLastStep ? <CheckCircle2 className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}

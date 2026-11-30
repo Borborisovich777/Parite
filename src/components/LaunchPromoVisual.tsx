@@ -6,6 +6,15 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
+import {
+  DoodleCoins,
+  DoodleLock,
+  DoodlePlane,
+  DoodleReceipt,
+  DoodleScale,
+  DoodleSparkle,
+  DoodleSuitcase,
+} from './NaiveDoodles';
 
 export type PromoScreen = 'expenses' | 'balances' | 'members';
 
@@ -18,6 +27,7 @@ const promoScreens = {
     image: '/promo/product-expenses.webp',
     alt: 'Parité expense overview for Weekend in Dubai showing total spend, personal balance, and recent expenses.',
     icon: Receipt,
+    doodle: DoodleReceipt,
     proof: '12 expenses · AED 4,552.99 total',
   },
   balances: {
@@ -28,6 +38,7 @@ const promoScreens = {
     image: '/promo/product-balances.webp',
     alt: 'Parité balances view showing how much each member gets back or owes.',
     icon: Scale,
+    doodle: DoodleScale,
     proof: 'Clear positions · Fewer transfers',
   },
   members: {
@@ -36,8 +47,9 @@ const promoScreens = {
     title: 'Keep access in the hands of your group.',
     body: 'Share an invite link, QR, or manual code, approve requests, and manage the people inside each private group.',
     image: '/promo/product-members.webp',
-    alt: 'Parité members view showing a private invite code and group member controls.',
+    alt: 'Parité members view showing invite sharing options and a private invite code.',
     icon: Users,
+    doodle: DoodleLock,
     proof: 'Link, QR, or code · Admin approval',
   },
 } as const;
@@ -104,7 +116,12 @@ export const LaunchPromoVisual: React.FC<LaunchPromoVisualProps> = ({
         </span>
       </div>
 
+      <DoodlePlane className="launch-visual-doodle launch-visual-doodle-plane doodle-float" />
+      <DoodleCoins className="launch-visual-doodle launch-visual-doodle-coins" />
+
       <ProductDevice screen={screen} className="launch-visual-device" eager={eager} />
+
+      <DoodleSuitcase className="launch-visual-doodle launch-visual-doodle-suitcase" />
 
       <div className="launch-visual-proof launch-visual-proof-bottom" aria-hidden="true">
         <span className="launch-visual-proof-icon">
@@ -126,7 +143,7 @@ export const ProductShowcase: React.FC = () => {
   const preloadPromisesRef = useRef(new Map<PromoScreen, Promise<void>>());
   const showcaseRef = useRef<HTMLDivElement>(null);
   const activeItem = promoScreens[activeScreen];
-  const ActiveIcon = activeItem.icon;
+  const ActiveDoodle = activeItem.doodle;
 
   const preloadScreen = useCallback((screen: PromoScreen) => {
     const existing = preloadPromisesRef.current.get(screen);
@@ -226,7 +243,7 @@ export const ProductShowcase: React.FC = () => {
           className="product-showcase-panel"
         >
           <span className="product-showcase-icon" aria-hidden="true">
-            <ActiveIcon className="h-5 w-5" />
+            <ActiveDoodle className="h-full w-full" />
           </span>
           <p className="product-showcase-eyebrow">{activeItem.eyebrow}</p>
           <h3>{activeItem.title}</h3>
@@ -240,7 +257,9 @@ export const ProductShowcase: React.FC = () => {
 
       <div className="product-showcase-visual">
         <div className="product-showcase-halo" aria-hidden="true" />
+        <DoodleSparkle className="product-showcase-doodle product-showcase-doodle-a doodle-float" />
         <ProductDevice screen={displayedScreen} eager />
+        <DoodleCoins className="product-showcase-doodle product-showcase-doodle-b" />
       </div>
     </div>
   );

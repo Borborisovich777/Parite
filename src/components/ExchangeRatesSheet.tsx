@@ -305,7 +305,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
 
         <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
           {error && (
-            <div className="rounded-2xl border border-[#e07a5f] bg-[#e07a5f] px-3 py-2 text-xs font-bold text-[#3d405b]">
+            <div className="rounded-2xl border border-[var(--color-negative)] bg-[var(--color-negative-soft)] px-3 py-2 text-xs font-bold text-[var(--color-negative)]">
               {error}
             </div>
           )}

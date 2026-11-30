@@ -10,6 +10,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
+import { DoodleFriends, DoodleReceipt } from './NaiveDoodles';
 import type {
   ExchangeRate,
   Expense,
@@ -162,7 +163,8 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
   if (expenses.length === 0 && !isReadOnly) return (
     <div className="mx-auto w-full max-w-3xl p-5">
-      <h1 className="font-display text-2xl font-bold">Welcome to {trip.name}</h1>
+      <DoodleFriends className="h-24 w-40" />
+      <h1 className="mt-3 font-display text-2xl font-bold">Welcome to {trip.name}</h1>
       <p className="mt-2 text-sm text-[var(--color-muted)]">Share your first cost in three simple steps.</p>
       <ol className="mt-5 flex flex-col gap-3">
         <li><button type="button" onClick={onManageMembers} className="parite-card w-full p-4 text-left"><strong>1. Invite someone</strong><span className="mt-1 block text-xs">{pendingRequestsCount > 0 ? `${pendingRequestsCount} pending · Review requests` : 'Share a link or invite code from Members'}</span></button></li>
@@ -235,7 +237,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 type="button"
                 id="btn-overview-add-expense"
                 onClick={onAddExpense}
-                className="flex min-h-12 items-center gap-3 rounded-2xl bg-[var(--color-positive)] px-4 text-left text-[#fff] cursor-pointer"
+                className="flex min-h-12 items-center gap-3 rounded-2xl bg-[var(--color-action)] px-4 text-left text-[#fff] cursor-pointer"
               >
                 <Plus className="h-5 w-5 shrink-0" />
                 <span className="min-w-0">
@@ -380,9 +382,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
           {recentExpenses.length === 0 ? (
             <div className="px-5 py-10 text-center">
-              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-surface-soft)] text-[var(--color-positive)]">
-                <ReceiptText className="h-5 w-5" />
-              </span>
+              <DoodleReceipt className="mx-auto h-16 w-12" />
               <p className="mt-3 text-sm font-bold text-[var(--color-text)]">No expenses yet</p>
               <p className="mt-1 text-xs text-[var(--color-muted)]">
                 {isReadOnly

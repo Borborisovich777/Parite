@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Compass } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { LaunchPromoVisual, type PromoScreen } from './LaunchPromoVisual';
+import { ParityMark } from './NaiveDoodles';
 
 export type PromoFormat = 'landscape' | 'feed' | 'square' | 'story';
 
@@ -55,7 +56,7 @@ export const PromoPreview: React.FC<PromoPreviewProps> = ({ format, screen = 'ex
 
       <header className="promo-canvas-brand">
         <span className="promo-canvas-mark" aria-hidden="true">
-          <Compass />
+          <ParityMark />
         </span>
         <span>Parité</span>
       </header>

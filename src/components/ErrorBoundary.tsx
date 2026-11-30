@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#121418] text-slate-100 flex items-center justify-center px-5">
+        <div className="parite-shell min-h-screen bg-[#121418] text-slate-100 flex items-center justify-center px-5">
           <div className="w-full max-w-sm rounded-3xl border border-slate-800 bg-[#1a1d23] p-5 text-center">
             <h1 className="text-lg font-bold font-display text-white">
               Something went wrong

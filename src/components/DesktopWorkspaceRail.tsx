@@ -97,7 +97,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
             <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               Current group
             </p>
-            <h2 className="mt-1 truncate font-display text-lg font-bold tracking-tight text-[var(--color-text)]">
+            <h2 className="mt-1 line-clamp-2 font-display text-lg font-bold leading-tight tracking-tight text-[var(--color-text)]">
               {trip.name}
             </h2>
           </div>

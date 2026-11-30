@@ -150,7 +150,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     <div className="fixed inset-0 z-50 flex justify-start md:p-6">
       <button
         type="button"
-        className="absolute inset-0 bg-[#17211d]/45 backdrop-blur-[2px] cursor-default"
+        className="absolute inset-0 bg-[var(--color-text)]/45 backdrop-blur-[2px] cursor-default"
         aria-label="Close menu"
         onClick={onClose}
       />
