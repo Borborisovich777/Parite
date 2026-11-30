@@ -153,7 +153,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
           <div className="flex min-w-0 items-center gap-3">
             <MemberAvatar member={member} size="lg" preferenceOverride={draftPreference} />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
                 Your look
               </p>
               <h2 id="avatar-picker-title" className="mt-1 truncate font-display text-lg font-bold text-white">
@@ -210,7 +210,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
                   >
                     <Icon className="h-5 w-5" strokeWidth={2.1} />
                     {isSelected && (
-                      <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400 text-slate-950 shadow-sm">
+                      <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-xl bg-emerald-400 text-slate-950 shadow-sm">
                         <Check className="h-2.5 w-2.5" strokeWidth={3} />
                       </span>
                     )}
@@ -233,7 +233,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
                     key={option.id}
                     type="button"
                     onClick={() => setDraftPreference(current => ({ ...current, color: option.id }))}
-                    className={`relative aspect-square cursor-pointer rounded-full border-2 transition-transform ${
+                    className={`relative aspect-square cursor-pointer rounded-xl border-2 transition-transform ${
                       isSelected ? 'scale-110' : 'hover:scale-105'
                     }`}
                     style={{

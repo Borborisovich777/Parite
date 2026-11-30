@@ -56,10 +56,10 @@
   --color-indigo-900: #3f238c;
   --color-indigo-950: #26155a;
 
-  /* Fern greens for "gets back" and success states. */
-  --color-emerald-50: #f0f5eb;
-  --color-emerald-100: #dfe9d3;
-  --color-emerald-200: #c4d7b5;
+  /* Fern greens only for "gets back" text; pale tints fall back to the beige family. */
+  --color-emerald-50: #fbf6ea;
+  --color-emerald-100: #efe3cb;
+  --color-emerald-200: #e0d1b4;
   --color-emerald-300: #9fbf8c;
   --color-emerald-400: #6e9a5b;
   --color-emerald-500: #4a7f45;
@@ -79,6 +79,19 @@
   --color-rose-700: #8c301c;
   --color-rose-800: #702616;
   --color-rose-900: #561d11;
+
+  /* Amber (pending, review) becomes ochre from the beige family. */
+  --color-amber-50: #fbf6ea;
+  --color-amber-100: #f5ead0;
+  --color-amber-200: #ebd8a8;
+  --color-amber-300: #ddbf7a;
+  --color-amber-400: #cfa552;
+  --color-amber-500: #b98a35;
+  --color-amber-600: #9a6f25;
+  --color-amber-700: #7a561c;
+  --color-amber-800: #5e4216;
+  --color-amber-900: #463110;
+  --color-amber-950: #2c1e09;
 }
 
 :root {
@@ -100,7 +113,7 @@
   --color-border: rgba(24, 46, 33, 0.2);
   --color-outline: #182e21;
   --color-positive: #2f6b3f;
-  --color-positive-soft: #dfe9d3;
+  --color-positive-soft: #efe3cb;
   --color-negative: #a23b24;
   --color-negative-soft: #f6ded3;
   --color-action: #7d50f2;
@@ -108,14 +121,18 @@
   --color-action-soft: #ece3ff;
   --color-on-action: #fffbf3;
   --color-wash-beige: #efe3cb;
+  --color-ochre-soft: #f3e6c8;
+  --color-ochre: #d4ba82;
+  --color-ochre-ink: #6e4e17;
+  --color-clay: #c8643b;
   --color-mint-wash: #efe3cb;
   --color-blue-wash: #f7f1e6;
   --color-background: var(--color-app-background);
 
-  /* Hand-drawn corners: slightly uneven radii read as drawn, not machined. */
-  --radius-control: 13px 16px 14px 17px / 16px 13px 17px 14px;
-  --radius-card: 20px 25px 21px 27px / 25px 20px 27px 21px;
-  --radius-sheet: 28px 35px 30px 37px / 35px 28px 37px 30px;
+  /* Free rectangles: small, uneven corners read as drawn with a marker, not machined. */
+  --radius-control: 4px 9px 5px 11px / 9px 4px 11px 6px;
+  --radius-card: 7px 14px 8px 16px / 14px 7px 16px 9px;
+  --radius-sheet: 10px 20px 12px 22px / 20px 10px 22px 13px;
   --shadow-card: 3px 4px 0 rgba(24, 46, 33, 0.1);
   --shadow-sheet: 5px 7px 0 rgba(24, 46, 33, 0.14), 0 24px 54px rgba(24, 46, 33, 0.14);
   --shadow-sticker: 2px 3px 0 #182e21;
@@ -265,6 +282,133 @@ body::after {
   border-radius: var(--radius-sheet) !important;
 }
 
+.parite-shell .rounded-md,
+.parite-shell .rounded-lg {
+  border-radius: var(--radius-control) !important;
+}
+
+.parite-shell :is(.rounded-\[14px\], .rounded-\[20px\], .rounded-\[22px\], .rounded-\[24px\], .rounded-\[26px\]) {
+  border-radius: var(--radius-card) !important;
+}
+
+.parite-shell :is(.rounded-\[28px\], .rounded-\[30px\], .rounded-\[36px\]) {
+  border-radius: var(--radius-sheet) !important;
+}
+
+.parite-shell :is(.rounded-t-\[28px\], .rounded-t-\[30px\]) {
+  border-top-left-radius: 12px 20px !important;
+  border-top-right-radius: 22px 10px !important;
+}
+
+.parite-shell :is(.rounded-r-full, .rounded-r-2xl) {
+  border-top-right-radius: 9px 4px !important;
+  border-bottom-right-radius: 6px 11px !important;
+}
+
+@media (min-width: 768px) {
+  .parite-shell :is(.md\:rounded-\[28px\], .md\:rounded-\[30px\], .md\:rounded-\[36px\]) {
+    border-radius: var(--radius-sheet) !important;
+  }
+}
+
+/* Icons drawn with a felt-tip: slightly heavier strokes run through a small wobble. */
+@layer base {
+  svg.lucide {
+    stroke-width: 2.2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+svg.lucide,
+svg.sketchy-icon {
+  filter: url(#parite-sketch);
+}
+
+/*
+ * Hand-drawn outlines live on a ::before layer run through the wobble filter, so the
+ * box edges look drawn while the text inside stays crisp. Elements that clip their
+ * overflow keep their normal border (the layer would be clipped away).
+ */
+:is(
+  .parite-card,
+  .parite-sheet,
+  .parite-shell :is(section, article, details).border:is(.rounded-2xl, .rounded-3xl, .rounded-\[22px\], .rounded-\[24px\], .rounded-\[28px\]),
+  :is(button, a)[class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]),
+  :is(button, a).bg-emerald-600,
+  :is(button, a).bg-\[var\(--color-action\)\],
+  :is(button, a).bg-rose-600,
+  :is(button, a).bg-\[var\(--color-negative\)\]
+):not(.overflow-hidden):not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
+}
+
+:is(.parite-card, .parite-sheet, .parite-shell :is(section, article, details).border:is(.rounded-2xl, .rounded-3xl, .rounded-\[22px\], .rounded-\[24px\], .rounded-\[28px\])):not(.overflow-hidden) {
+  border-color: transparent !important;
+}
+
+:is(
+  .parite-card,
+  .parite-sheet,
+  .parite-shell :is(section, article, details).border:is(.rounded-2xl, .rounded-3xl, .rounded-\[22px\], .rounded-\[24px\], .rounded-\[28px\]),
+  :is(button, a)[class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]),
+  :is(button, a).bg-emerald-600,
+  :is(button, a).bg-\[var\(--color-action\)\],
+  :is(button, a).bg-rose-600,
+  :is(button, a).bg-\[var\(--color-negative\)\]
+):not(.overflow-hidden)::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border: 1.75px solid rgba(24, 46, 33, 0.85);
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#parite-sketch-box);
+}
+
+/* Outlined (secondary) buttons drawn in ink get the same hand-drawn edge. */
+:is(button, a)[class*="border-[var(--color-outline)]"]:not(.overflow-hidden):not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
+}
+
+:is(button, a)[class*="border-[var(--color-outline)]"]:not(.overflow-hidden) {
+  border-color: transparent !important;
+}
+
+:is(button, a)[class*="border-[var(--color-outline)]"]:not(.overflow-hidden)::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border: 1.75px solid rgba(24, 46, 33, 0.85);
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#parite-sketch-box);
+}
+
+/* Section labels are handwritten notes, as on the landing page. */
+.eyebrow-hand {
+  font-family: var(--font-hand) !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--color-violet-ink) !important;
+}
+
+/* Expense category icons: ink outline on a coloured paper tag, colour printed off-register. */
+.expense-tile {
+  border: 1.5px solid var(--color-outline) !important;
+  color: var(--color-forest) !important;
+  box-shadow: 2px 2.5px 0 var(--expense-tile-shadow, rgba(24, 46, 33, 0.22));
+  filter: url(#parite-sketch-box);
+}
+
+/* The tile is already drawn by hand; don't wobble its icon a second time. */
+.expense-tile svg.sketchy-icon {
+  filter: none;
+}
+
 .parite-shell .font-mono,
 .parite-shell .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -379,6 +523,15 @@ body::after {
   color: var(--color-on-action) !important;
 }
 
+/* Old mint/green tints are gone: soft success surfaces use the beige family. */
+.parite-shell :is(.bg-emerald-500\/10, .bg-emerald-400\/10, .bg-emerald-500\/15) {
+  background-color: var(--color-wash-beige) !important;
+}
+
+.parite-shell :is(.border-emerald-500\/25, .border-emerald-500\/20) {
+  border-color: rgba(24, 46, 33, 0.22) !important;
+}
+
 /* Legacy indigo tints were informational, not actions: keep violet for actions only. */
 .parite-shell .bg-indigo-500\/10,
 .parite-shell .bg-indigo-950\/30 {
@@ -401,7 +554,7 @@ body::after {
 :is(button, a).bg-\[var\(--color-action\)\],
 :is(button, a).bg-rose-600,
 :is(button, a).bg-\[var\(--color-negative\)\] {
-  box-shadow: inset 0 0 0 1.5px rgba(24, 46, 33, 0.95), var(--shadow-sticker) !important;
+  box-shadow: var(--shadow-sticker) !important;
   transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
 
@@ -421,7 +574,7 @@ body::after {
 :is(button, a).bg-\[var\(--color-action\)\]:not(:disabled):active,
 :is(button, a).bg-\[var\(--color-negative\)\]:not(:disabled):active {
   transform: translate(1px, 2px);
-  box-shadow: inset 0 0 0 1.5px rgba(24, 46, 33, 0.95), 0 1px 0 #182e21 !important;
+  box-shadow: 0 1px 0 #182e21 !important;
 }
 
 .parite-shell input,
@@ -623,7 +776,7 @@ body::after {
   min-height: 38rem;
   overflow: hidden;
   border: 1.5px solid var(--color-outline);
-  border-radius: 2.6rem 3rem 2.7rem 3.2rem / 3rem 2.6rem 3.2rem 2.7rem;
+  border-radius: 14px 28px 16px 30px / 28px 14px 30px 18px;
   background:
     radial-gradient(circle at 20% 16%, rgba(255, 251, 243, 0.95), transparent 30%),
     radial-gradient(circle at 84% 82%, rgba(125, 80, 242, 0.12), transparent 32%),
@@ -734,7 +887,7 @@ body::after {
   gap: 0.75rem;
   max-width: 14.5rem;
   border: 1.5px solid #182e21;
-  border-radius: 1rem 1.25rem 1.05rem 1.3rem / 1.25rem 1rem 1.3rem 1.05rem;
+  border-radius: 6px 12px 7px 14px / 12px 6px 14px 8px;
   background: #fffbf3;
   padding: 0.8rem 0.95rem;
   color: #182e21;
@@ -761,7 +914,7 @@ body::after {
   align-items: center;
   justify-content: center;
   border: 1.5px solid #182e21;
-  border-radius: 0.7rem 0.85rem 0.72rem 0.9rem / 0.85rem 0.7rem 0.9rem 0.72rem;
+  border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px;
   background: #ece3ff;
   color: #5b32d6;
 }
@@ -803,7 +956,7 @@ body::after {
   align-items: center;
   gap: 0.45rem;
   border: 1.5px solid rgba(24, 46, 33, 0.55);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: #fffbf3;
   padding: 0.65rem 0.95rem;
   color: #3e4a40;
@@ -883,7 +1036,7 @@ body::after {
   place-items: center;
   overflow: hidden;
   border: 1.5px solid #182e21;
-  border-radius: 2.4rem 2.9rem 2.5rem 3rem / 2.9rem 2.4rem 3rem 2.5rem;
+  border-radius: 14px 28px 16px 30px / 28px 14px 30px 18px;
   background:
     radial-gradient(circle at 50% 38%, rgba(255, 251, 243, 0.95), transparent 34%),
     linear-gradient(160deg, #efe3cb, #e0d1b4);
@@ -941,7 +1094,7 @@ body::after {
 @media (max-width: 520px) {
   .launch-visual-stage {
     min-height: 34rem;
-    border-radius: 2rem 2.3rem 2.05rem 2.4rem / 2.3rem 2rem 2.4rem 2.05rem;
+    border-radius: 10px 22px 12px 24px / 22px 10px 24px 13px;
   }
 
   .launch-visual-device {
@@ -995,7 +1148,7 @@ body::after {
 
   .product-showcase-visual {
     min-height: 34.5rem;
-    border-radius: 2rem 2.3rem 2.05rem 2.4rem / 2.3rem 2rem 2.4rem 2.05rem;
+    border-radius: 10px 22px 12px 24px / 22px 10px 24px 13px;
   }
 
   .product-showcase-visual .promo-device {
@@ -1144,7 +1297,7 @@ body::after {
   gap: 14px;
   margin-top: 34px;
   border: 2px solid #182e21;
-  border-radius: 999px;
+  border-radius: 7px 14px 8px 16px / 14px 7px 16px 9px;
   background: #7d50f2;
   padding: 19px 28px;
   color: #fffbf3;

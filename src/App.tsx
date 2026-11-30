@@ -1596,7 +1596,7 @@ function PariteApp() {
           )}
 
           <div className="border-b border-slate-800 pb-3">
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <p className="eyebrow-hand text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Parité account
             </p>
             <h2 id="auth-card-title" className="text-xl font-bold font-display text-white tracking-tight mt-1">
@@ -1767,7 +1767,7 @@ function PariteApp() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-300">
             <KeyRound className="h-5 w-5" />
           </span>
-          <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+          <p className="eyebrow-hand mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">
             Email verified
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-white">Choose a new password</h1>
@@ -2390,7 +2390,7 @@ function PariteApp() {
 
           {currentMember && currentMember.status === 'pending' && (
             <div className="px-6 py-8 flex flex-col justify-center items-center text-center gap-5 flex-1 animate-fade-in bg-[#121418]">
-              <div className="w-16 h-16 bg-amber-950/40 text-amber-500 rounded-full border border-amber-900/40 flex items-center justify-center">
+              <div className="w-16 h-16 bg-amber-950/40 text-amber-500 rounded-xl border border-amber-900/40 flex items-center justify-center">
                 <Clock className="w-8 h-8 stroke-[2.5]" />
               </div>
               <div>
@@ -2415,7 +2415,7 @@ function PariteApp() {
 
           {currentMember && currentMember.status === 'rejected' && (
             <div className="px-6 py-8 flex flex-col justify-center items-center text-center gap-5 flex-1 animate-fade-in bg-[#121418]">
-              <div className="w-16 h-16 bg-rose-950/30 text-rose-500 rounded-full border border-rose-900/30 flex items-center justify-center">
+              <div className="w-16 h-16 bg-rose-950/30 text-rose-500 rounded-xl border border-rose-900/30 flex items-center justify-center">
                 <X className="w-8 h-8 stroke-[2.5]" />
               </div>
               <div>
@@ -2438,7 +2438,7 @@ function PariteApp() {
 
           {currentMember && currentMember.status === 'removed' && (
             <div className="px-6 py-8 flex flex-col justify-center items-center text-center gap-5 flex-1 animate-fade-in bg-[#121418]">
-              <div className="w-16 h-16 bg-amber-950/30 text-amber-500 rounded-full border border-amber-900/30 flex items-center justify-center">
+              <div className="w-16 h-16 bg-amber-950/30 text-amber-500 rounded-xl border border-amber-900/30 flex items-center justify-center">
                 <AlertOctagon className="w-8 h-8 stroke-[2.5]" />
               </div>
               <div>

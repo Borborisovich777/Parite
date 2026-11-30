@@ -87,7 +87,7 @@ export const JoinGroupView: React.FC<JoinGroupViewProps> = ({
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               Access request
             </p>
             <h2 className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">

@@ -183,7 +183,7 @@ export const InviteShareCard: React.FC<InviteShareCardProps> = ({
               Invite people
             </h2>
             {approvalRequired && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-positive)]/15 bg-white/70 px-2 py-1 text-[9px] font-bold text-[var(--color-positive)]">
+              <span className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-positive)]/15 bg-white/70 px-2 py-1 text-[9px] font-bold text-[var(--color-positive)]">
                 <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                 Admin approval
               </span>
@@ -260,7 +260,7 @@ export const InviteShareCard: React.FC<InviteShareCardProps> = ({
                 level="M"
                 marginSize={4}
                 bgColor="#ffffff"
-                fgColor="#17211d"
+                fgColor="#182e21"
                 title={`QR code to join ${groupName}`}
                 className="block h-auto max-w-full"
               />

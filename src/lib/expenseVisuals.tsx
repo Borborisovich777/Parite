@@ -79,10 +79,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Food',
     description: 'Meals, groceries, coffee and treats',
     palette: {
-      surface: '#FCECE5',
-      surfaceStrong: '#F8D8CA',
-      foreground: '#A94D34',
-      border: '#F3C9B9',
+      surface: '#F6DED3',
+      surfaceStrong: '#EDC0AE',
+      foreground: '#A23B24',
+      border: '#DE9A82',
     },
   },
   {
@@ -91,10 +91,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Travel',
     description: 'Rides, fuel, flights and public transit',
     palette: {
-      surface: '#E7F2FC',
-      surfaceStrong: '#CFE7F8',
-      foreground: '#2E6F99',
-      border: '#B9DCF3',
+      surface: '#ECE3FF',
+      surfaceStrong: '#D9C8FE',
+      foreground: '#5B32D6',
+      border: '#BCA3FB',
     },
   },
   {
@@ -103,10 +103,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Home',
     description: 'Accommodation, rent and household costs',
     palette: {
-      surface: '#EDEAFB',
-      surfaceStrong: '#DDD6F7',
-      foreground: '#6552A0',
-      border: '#D0C8EF',
+      surface: '#E1E6D6',
+      surfaceStrong: '#C8D2B8',
+      foreground: '#24402F',
+      border: '#A9B79A',
     },
   },
   {
@@ -115,10 +115,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Shop',
     description: 'Clothes, electronics, gifts and orders',
     palette: {
-      surface: '#FFF1D9',
-      surfaceStrong: '#FCE2B5',
-      foreground: '#A96318',
-      border: '#F4D49D',
+      surface: '#F3E6C8',
+      surfaceStrong: '#E6D2A2',
+      foreground: '#7A561C',
+      border: '#D4BA82',
     },
   },
   {
@@ -127,10 +127,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Fun',
     description: 'Movies, music, games, sports and events',
     palette: {
-      surface: '#FBE8F2',
-      surfaceStrong: '#F5D2E5',
-      foreground: '#9A4774',
-      border: '#EDC3DA',
+      surface: '#EADFF8',
+      surfaceStrong: '#D6C2F2',
+      foreground: '#5A2E8C',
+      border: '#B999E6',
     },
   },
   {
@@ -139,10 +139,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Care',
     description: 'Health, wellness, beauty and pets',
     palette: {
-      surface: '#E4F5EC',
-      surfaceStrong: '#CDEAD9',
-      foreground: '#277257',
-      border: '#B9DFC9',
+      surface: '#FBE9E1',
+      surfaceStrong: '#F3D1C2',
+      foreground: '#8C301C',
+      border: '#E6AE98',
     },
   },
   {
@@ -151,10 +151,10 @@ export const EXPENSE_VISUAL_CATEGORIES = [
     shortLabel: 'Other',
     description: 'Learning, work, subscriptions and anything else',
     palette: {
-      surface: '#EEF0F4',
-      surfaceStrong: '#DDE1E8',
-      foreground: '#596273',
-      border: '#D2D7E0',
+      surface: '#FBF6EC',
+      surfaceStrong: '#EFE3CB',
+      foreground: '#182E21',
+      border: '#D2C7B3',
     },
   },
 ] as const satisfies readonly ExpenseVisualCategory[];

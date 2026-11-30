@@ -40,14 +40,14 @@ export const AVATAR_ICON_OPTIONS = [
 export type AvatarIconId = typeof AVATAR_ICON_OPTIONS[number]['id'];
 
 export const AVATAR_COLOR_OPTIONS = [
-  { id: 'mint', label: 'Mint', background: '#dff7eb', foreground: '#28745b', ring: '#9fdec0' },
-  { id: 'sky', label: 'Sky', background: '#ddeeff', foreground: '#35648c', ring: '#accfef' },
-  { id: 'lilac', label: 'Lilac', background: '#eadffc', foreground: '#6b4a91', ring: '#cbb4ed' },
-  { id: 'peach', label: 'Peach', background: '#ffe5d2', foreground: '#9a5537', ring: '#f4b995' },
-  { id: 'rose', label: 'Rose', background: '#ffe0e8', foreground: '#99435c', ring: '#f3abc0' },
-  { id: 'gold', label: 'Gold', background: '#fff0c7', foreground: '#85601c', ring: '#e8cd7a' },
-  { id: 'aqua', label: 'Aqua', background: '#d8f5f3', foreground: '#247674', ring: '#99dcd7' },
-  { id: 'slate', label: 'Slate', background: '#e5e9f1', foreground: '#445066', ring: '#bac3d2' },
+  { id: 'mint', label: 'Sage', background: '#e1e6d6', foreground: '#24402f', ring: '#a9b79a' },
+  { id: 'sky', label: 'Violet', background: '#ece3ff', foreground: '#5b32d6', ring: '#bca3fb' },
+  { id: 'lilac', label: 'Plum', background: '#eadff8', foreground: '#5a2e8c', ring: '#b999e6' },
+  { id: 'peach', label: 'Clay', background: '#f6ded3', foreground: '#a23b24', ring: '#de9a82' },
+  { id: 'rose', label: 'Blush', background: '#fbe9e1', foreground: '#8c301c', ring: '#e6ae98' },
+  { id: 'gold', label: 'Sand', background: '#f3e6c8', foreground: '#7a561c', ring: '#d4ba82' },
+  { id: 'aqua', label: 'Paper', background: '#fbf6ec', foreground: '#182e21', ring: '#d2c7b3' },
+  { id: 'slate', label: 'Ink', background: '#24402f', foreground: '#efe3cb', ring: '#182e21' },
 ] as const;
 
 export type AvatarColorId = typeof AVATAR_COLOR_OPTIONS[number]['id'];

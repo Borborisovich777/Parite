@@ -53,18 +53,20 @@ export const ExpenseIcon = forwardRef<HTMLSpanElement, ExpenseIconProps>(
         aria-hidden={accessibilityLabel ? undefined : true}
         data-expense-visual-id={preset.id}
         data-expense-category={preset.categoryId}
-        className={`inline-flex shrink-0 items-center justify-center border ${sizeStyle.container} ${className}`}
+        className={`expense-tile inline-flex shrink-0 items-center justify-center border ${sizeStyle.container} ${className}`}
         style={{
           backgroundColor: category.palette.surface,
           borderColor: category.palette.border,
           color: category.palette.foreground,
+          '--expense-tile-shadow': `color-mix(in srgb, ${category.palette.foreground} 45%, transparent)`,
           ...style,
-        }}
+        } as React.CSSProperties}
       >
         <IconComponent
           aria-hidden="true"
           size={sizeStyle.icon}
-          weight="duotone"
+          weight="bold"
+          className="sketchy-icon"
         />
       </span>
     );

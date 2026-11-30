@@ -1112,7 +1112,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             <button
               type="button"
               onClick={closeForm}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white text-slate-600 transition active:scale-95"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-white text-slate-600 transition active:scale-95"
               aria-label="Cancel expense form"
             >
               <X className="w-5 h-5" />
@@ -1387,13 +1387,13 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     <div className="flex min-w-0 items-center gap-3">
                       <ExpenseIcon title={formTitle} visualId={formVisualId} size="lg" />
                       <div className="min-w-0">
-                        <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
+                        <p className="eyebrow-hand text-[10px] uppercase tracking-wider font-bold text-slate-500">
                           Preview
                         </p>
                         <h3 className="text-lg font-bold text-white truncate mt-1">{formTitle}</h3>
                         <p className="mt-2 text-xs text-slate-400">Expense date · {formatExpenseDate(formDate)}</p>
                         <span
-                          className="mt-1 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                          className="mt-1 inline-flex rounded-xl border px-2 py-0.5 text-[10px] font-bold"
                           style={{
                             backgroundColor: formVisualCategory.palette.surface,
                             borderColor: formVisualCategory.palette.border,
@@ -1757,7 +1757,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   type="button"
                   id="btn-add-expense-tab"
                   onClick={handleOpenAddForm}
-                  className="flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--color-action)] text-white shadow-[0_8px_22px_rgba(79,168,137,0.3)] transition active:scale-95 md:h-auto md:min-h-11 md:w-auto md:rounded-2xl md:px-4"
+                  className="flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-action)] text-white shadow-[0_8px_22px_rgba(79,168,137,0.3)] transition active:scale-95 md:h-auto md:min-h-11 md:w-auto md:rounded-2xl md:px-4"
                   title="Add expense"
                   aria-label="Add expense"
                 >
@@ -1999,7 +1999,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   </h4>
                   {detailVisual && detailVisualCategory && (
                     <span
-                      className="mt-1 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                      className="mt-1 inline-flex rounded-xl border px-2 py-0.5 text-[10px] font-bold"
                       style={{
                         backgroundColor: detailVisualCategory.palette.surface,
                         borderColor: detailVisualCategory.palette.border,
@@ -2120,7 +2120,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
               )}
             </div>
 
-            {blockingSettlements(detailExpense, settlements).length > 0 && <div className="max-h-48 shrink-0 overflow-y-auto border-t border-black/10 bg-[#fff4dd] p-3 text-xs text-slate-700">
+            {blockingSettlements(detailExpense, settlements).length > 0 && <div className="max-h-48 shrink-0 overflow-y-auto border-t border-black/10 bg-[var(--color-ochre-soft)] p-3 text-xs text-[var(--color-ochre-ink)]">
               <p className="font-bold">Editing is locked by recorded repayments</p>
               <p className="mt-1">This expense was added before these repayments. Date and notes corrections are also locked to protect settled accounting. Review the history before making a correction.</p>
               {blockingSettlements(detailExpense, settlements).map(item => <button key={item.id} type="button" className="mt-2 block min-h-9 text-left font-semibold underline" onClick={() => onOpenSettlement(item.id)}>
@@ -2183,7 +2183,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
         <Modal label="Delete expense?" onClose={() => { setShowDeleteConfirm(false); setFormError(null); }}>
           <div className="bg-[#121418] rounded-3xl p-5 shadow-2xl max-w-sm md:max-w-md w-full border border-slate-800 flex flex-col gap-4 animate-fade-in">
             <div className="text-center">
-              <div className="w-12 h-12 rounded-full bg-[var(--color-negative)]/15 border border-[var(--color-negative)]/45 text-[var(--color-negative)] flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-xl bg-[var(--color-negative)]/15 border border-[var(--color-negative)]/45 text-[var(--color-negative)] flex items-center justify-center mx-auto mb-3">
                 <Trash2 className="w-5 h-5" />
               </div>
               <h4 className="text-sm font-bold text-white font-display">Delete expense?</h4>

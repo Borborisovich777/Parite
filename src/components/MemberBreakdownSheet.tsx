@@ -405,7 +405,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
           <div className="flex min-w-0 items-center gap-3">
             <MemberAvatar member={member} size="lg" />
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
+              <p className="eyebrow-hand text-[10px] uppercase tracking-wider font-bold text-slate-500">
                 Member breakdown
               </p>
               <h2 id={headingId} className="truncate text-lg font-bold text-white font-display">
@@ -448,7 +448,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedCategoryId(null)}
-                  className="min-h-9 cursor-pointer rounded-full border px-3 text-[10px] font-bold"
+                  className="min-h-9 cursor-pointer rounded-xl border px-3 text-[10px] font-bold"
                   style={{
                     backgroundColor: selectedCategory.palette.surface,
                     borderColor: selectedCategory.palette.border,

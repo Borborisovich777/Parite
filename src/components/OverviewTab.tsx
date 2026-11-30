@@ -10,7 +10,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import { DoodleFriends, DoodleReceipt } from './NaiveDoodles';
+import { DoodleCheck, DoodleCoins, DoodleFriends, DoodleReceipt } from './NaiveDoodles';
 import type {
   ExchangeRate,
   Expense,
@@ -180,15 +180,15 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="header-wash order-1 rounded-3xl border border-[var(--color-border)] p-5 shadow-[var(--shadow-card)] md:p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
                 Your position
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--color-text)]">
                 Overview
               </h2>
             </div>
-            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/80 shadow-sm ${balanceTone}`}>
-              {isOwed || doesOwe ? <Wallet className="h-5 w-5" /> : <CheckCircle2 className="h-5 w-5" />}
+            <span className="block h-14 w-16 shrink-0 text-[var(--color-text)]" aria-hidden="true">
+              {isOwed || doesOwe ? <DoodleCoins className="h-full w-full" /> : <DoodleCheck className="h-full w-full" />}
             </span>
           </div>
 
@@ -222,7 +222,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="parite-card order-3 p-4 md:p-5 lg:order-2" aria-labelledby="overview-quick-actions-title">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
                 Shortcuts
               </p>
               <h3 id="overview-quick-actions-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
@@ -280,14 +280,14 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       <section className="parite-card order-2 p-4 md:p-5 lg:order-3 lg:col-span-2" aria-labelledby="overview-attention-title">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               Next steps
             </p>
             <h3 id="overview-attention-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
               Needs attention
             </h3>
           </div>
-          <span className={`flex min-h-7 min-w-7 items-center justify-center rounded-full px-2 font-mono text-[10px] font-bold ${
+          <span className={`flex min-h-7 min-w-7 items-center justify-center rounded-xl px-2 font-mono text-[10px] font-bold ${
             attentionCount > 0
               ? 'bg-[var(--color-negative-soft)] text-[var(--color-negative)]'
               : 'bg-[var(--color-positive-soft)] text-[var(--color-positive)]'
@@ -352,7 +352,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     </span>
                   </span>
                 </span>
-                <span className="flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-negative)] px-2 font-mono text-[10px] font-bold text-[#fff]">
+                <span className="flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-2 font-mono text-[10px] font-bold text-[#fff]">
                   {safePendingRequestsCount}
                 </span>
               </button>
@@ -366,7 +366,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="parite-card overflow-hidden" aria-labelledby="overview-recent-title">
           <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-4 md:px-5">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
                 Expenses
               </p>
               <h3 id="overview-recent-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
@@ -448,16 +448,14 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="parite-card p-4 md:p-5" aria-labelledby="overview-group-pulse-title">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
                 Group pulse
               </p>
               <h3 id="overview-group-pulse-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
                 Total group spend
               </h3>
             </div>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-positive-soft)] text-[var(--color-positive)]">
-              <ReceiptText className="h-5 w-5" />
-            </span>
+            <DoodleReceipt className="h-12 w-10 shrink-0 text-[var(--color-text)]" />
           </div>
 
           <p className="mt-5 font-mono text-2xl font-bold text-[var(--color-text)] tabular-nums">

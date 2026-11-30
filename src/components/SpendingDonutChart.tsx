@@ -190,7 +190,7 @@ export const SpendingDonutChart: React.FC<SpendingDonutChartProps> = ({
                   {slice.visualId ? (
                     <ExpenseIcon visualId={slice.visualId} title={slice.label} size="xs" />
                   ) : (
-                    <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: slice.color }} />
+                    <span className="h-3 w-3 shrink-0 rounded-xl" style={{ backgroundColor: slice.color }} />
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[11px] font-bold text-[var(--color-text)]">
