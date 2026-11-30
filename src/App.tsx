@@ -12,6 +12,7 @@ import {
 } from './components/WorkspaceSettingsSheet';
 import { DesktopWorkspaceRail } from './components/DesktopWorkspaceRail';
 import { DesktopContextRail } from './components/DesktopContextRail';
+import { DoodleEnvelope, DoodleSuitcase, DoodleTea, ParityMark } from './components/NaiveDoodles';
 import { ExchangeRatesSheet } from './components/ExchangeRatesSheet';
 import { MemberBreakdownSheet } from './components/MemberBreakdownSheet';
 import {
@@ -1529,9 +1530,7 @@ function PariteApp() {
 
   const renderCenteredMessage = (title: string, message: string) => (
     <div className="px-6 py-8 flex flex-col justify-center items-center text-center gap-4 flex-1 bg-[#121418]">
-      <div className="w-14 h-14 bg-indigo-600/15 border border-indigo-500/25 rounded-2xl flex items-center justify-center text-indigo-300">
-        <Compass className="w-7 h-7" />
-      </div>
+      <ParityMark className="h-14 w-14" />
       <div>
         <h1 className="text-lg font-bold text-white font-display">{title}</h1>
         <p className="text-xs text-slate-400 mt-2 max-w-xs leading-relaxed">{message}</p>
@@ -1554,7 +1553,7 @@ function PariteApp() {
           onSubmit={handleAuthSubmit}
           aria-labelledby="auth-card-title"
           aria-describedby={authFeedbackId}
-          className="bg-[#1a1d23] border border-slate-800 p-5 rounded-3xl shadow-sm flex flex-col gap-4"
+          className="bg-[#1a1d23] border-[1.5px] border-[var(--color-outline)] p-5 rounded-3xl shadow-[4px_5px_0_rgba(24,46,33,0.9)] flex flex-col gap-4"
         >
           {joinEntrySource === 'link' && inviteInput && (
             <div
@@ -1624,7 +1623,7 @@ function PariteApp() {
                 setAuthMessage(null);
               }}
               className={`min-h-10 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                authMode === 'login' ? 'bg-indigo-600 text-slate-950' : 'text-slate-500 hover:text-slate-300'
+                authMode === 'login' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500 hover:text-slate-300'
               }`}
             >
               Login
@@ -1639,7 +1638,7 @@ function PariteApp() {
                 setAuthMessage(null);
               }}
               className={`min-h-10 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                authMode === 'signup' ? 'bg-indigo-600 text-slate-950' : 'text-slate-500 hover:text-slate-300'
+                authMode === 'signup' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500 hover:text-slate-300'
               }`}
             >
               Sign up
@@ -1892,13 +1891,13 @@ function PariteApp() {
     const rejected = accountAccess.status === 'rejected';
     return (
       <div className="px-6 py-8 flex flex-col justify-center items-center text-center gap-5 flex-1 bg-[#121418]">
-        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${
-          rejected
-            ? 'bg-rose-600/15 border-rose-500/25 text-rose-300'
-            : 'bg-amber-500/15 border-amber-400/25 text-amber-300'
-        }`}>
-          {rejected ? <UserX className="w-7 h-7" /> : <Clock className="w-7 h-7" />}
-        </div>
+        {rejected ? (
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center border bg-rose-600/15 border-rose-500/25 text-rose-300">
+            <UserX className="w-7 h-7" />
+          </div>
+        ) : (
+          <DoodleTea className="h-24 w-24" />
+        )}
         <div>
           <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{accountAccess.email}</p>
           <h1 className="text-lg font-bold text-white font-display mt-2">
@@ -1933,14 +1932,14 @@ function PariteApp() {
   };
 
   const renderActionErrorBanner = (className = '') => actionError ? (
-    <div className={`sticky top-0 z-50 w-full bg-[#e07a5f] border-y border-[#e07a5f] text-[#3d405b] shadow-lg ${className}`}>
+    <div className={`sticky top-0 z-50 w-full bg-[var(--color-negative-soft)] border-y border-[var(--color-negative)] text-[var(--color-negative)] shadow-lg ${className}`}>
       <div className="px-4 py-3 flex items-start gap-3">
-        <AlertOctagon className="w-5 h-5 shrink-0 mt-0.5 text-[#3d405b]" />
+        <AlertOctagon className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text)]" />
         <span className="flex-1 text-sm font-bold leading-snug">{actionError}</span>
         <button
           type="button"
           onClick={() => setActionError(null)}
-          className="shrink-0 rounded-lg p-1 text-[#3d405b] hover:bg-[#3d405b]/10 focus:outline-none focus:ring-2 focus:ring-[#3d405b]/30"
+          className="shrink-0 rounded-lg p-1 text-[var(--color-text)] hover:bg-[var(--color-text)]/10 focus:outline-none focus:ring-2 focus:ring-[var(--color-text)]/30"
           aria-label="Dismiss error"
         >
           <X className="w-4 h-4" />
@@ -1952,9 +1951,7 @@ function PariteApp() {
   const renderWorkspaceSelection = () => (
     <div className="px-5 py-8 flex flex-col gap-6 flex-1 animate-fade-in bg-[#121418] overflow-y-auto no-scrollbar">
       <div className="text-center">
-        <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-md mb-3.5 accent-glow">
-          <Compass className="w-8 h-8 text-white stroke-[2.5]" />
-        </div>
+        <ParityMark className="mx-auto mb-3.5 h-14 w-14" />
         <h1 className="text-3xl font-extrabold font-display text-white tracking-tight leading-none">
           Parité
         </h1>
@@ -1980,6 +1977,7 @@ function PariteApp() {
 
         {!isWorkspaceLoading && workspaces.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-800 bg-[#121418] px-4 py-8 text-center">
+            <DoodleSuitcase className="mx-auto mb-3 h-20 w-24" />
             <p className="text-sm font-bold text-slate-200">No groups yet.</p>
             <p className="text-xs text-slate-500 mt-1">
               Create a group or join one with an invite link or manual code.
@@ -2059,10 +2057,8 @@ function PariteApp() {
         <div className="min-h-[100dvh] overflow-y-auto bg-[var(--color-page-background)] px-4 py-6 font-sans sm:px-6 sm:py-10">
           <main className="parite-shell mx-auto flex w-full max-w-lg flex-col gap-5">
             <header className="text-center">
-              <span className="accent-glow mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-positive)] text-[#fff]">
-                <Link2 className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+              <DoodleEnvelope className="mx-auto h-20 w-24" />
+              <p className="mt-3 font-hand text-2xl leading-none text-[var(--color-violet-ink)]">
                 Group invitation
               </p>
               <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--color-text)]">

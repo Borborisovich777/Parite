@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   UserPlus,
 } from 'lucide-react';
+import { DoodleEnvelope } from './NaiveDoodles';
 
 export interface JoinGroupViewProps {
   inviteCode: string;
@@ -61,10 +62,8 @@ export const JoinGroupView: React.FC<JoinGroupViewProps> = ({
       </div>
 
       <header className="text-center" aria-labelledby={headingId}>
-        <span className="accent-glow mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-positive)] text-[#fff]">
-          <Compass className="h-7 w-7" aria-hidden="true" />
-        </span>
-        <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+        <DoodleEnvelope className="mx-auto h-20 w-24" />
+        <p className="mt-3 font-hand text-2xl leading-none text-[var(--color-violet-ink)]">
           Private group
         </p>
         <h1

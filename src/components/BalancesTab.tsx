@@ -3,6 +3,7 @@ import { Trip, Member, Expense, ExpenseSplit, Settlement, ExchangeRate } from '.
 import { calculateOpenMemberBalances, calculateSettlementRecommendations } from '../lib/calculations';
 import { formatDisplayMoney, getMemberDisplayCurrency } from '../lib/exchangeRates';
 import { CheckCircle2, Clock, History, RotateCcw, Scale } from 'lucide-react';
+import { DoodleCoins } from './NaiveDoodles';
 import { getMemberSettlementTotals } from '../lib/memberInsights';
 import { MemberAvatar } from './MemberAvatar';
 
@@ -267,9 +268,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
         >
           {recommendations.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-[var(--color-positive)]/20 bg-[var(--color-positive-soft)] px-4 py-12 text-center">
-              <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-[var(--color-positive)] shadow-sm">
-                <CheckCircle2 className="h-6 w-6" />
-              </span>
+              <DoodleCoins className="mx-auto mb-3 h-16 w-20" />
               <p className="text-sm font-bold text-[var(--color-positive)]">All settled up</p>
               <p className="mt-1 text-xs text-[var(--color-muted)]">
                 No settlement transfers are needed right now.

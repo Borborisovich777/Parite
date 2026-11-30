@@ -462,13 +462,13 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
             </div>
 
             <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-800 bg-[#1a1d23] p-1">
-              <button type="button" onClick={() => handleExpenseListModeChange('all')} aria-pressed={expenseListMode === 'all'} className={`min-h-10 rounded-xl text-xs font-bold ${expenseListMode === 'all' ? 'bg-indigo-600 text-slate-950' : 'text-slate-500'}`}>All involving</button>
+              <button type="button" onClick={() => handleExpenseListModeChange('all')} aria-pressed={expenseListMode === 'all'} className={`min-h-10 rounded-xl text-xs font-bold ${expenseListMode === 'all' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500'}`}>All involving</button>
               <button
                 type="button"
                 onClick={() => handleExpenseListModeChange('paid')}
                 aria-pressed={expenseListMode === 'paid'}
                 className={`min-h-10 rounded-xl text-xs font-bold cursor-pointer ${
-                  expenseListMode === 'paid' ? 'bg-indigo-600 text-slate-950' : 'text-slate-500 hover:text-slate-300'
+                  expenseListMode === 'paid' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 Paid
@@ -478,7 +478,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
                 onClick={() => handleExpenseListModeChange('shared')}
                 aria-pressed={expenseListMode === 'shared'}
                 className={`min-h-10 rounded-xl text-xs font-bold cursor-pointer ${
-                  expenseListMode === 'shared' ? 'bg-indigo-600 text-slate-950' : 'text-slate-500 hover:text-slate-300'
+                  expenseListMode === 'shared' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 Shared

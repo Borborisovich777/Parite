@@ -31,6 +31,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import { DoodleReceipt } from './NaiveDoodles';
 import { MemberAvatar } from './MemberAvatar';
 import { ExpenseIcon } from './ExpenseIcon';
 import { ExpenseVisualPicker } from './ExpenseVisualPicker';
@@ -975,7 +976,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
           <div className={`rounded-2xl border px-3 py-2 text-[11px] ${
             smartCustomSplitResult.isValid
               ? 'bg-[#121418] border-slate-800 text-slate-500'
-              : 'bg-[#e07a5f] border-[#e07a5f] text-[#3d405b] font-bold'
+              : 'bg-[var(--color-negative-soft)] border-[var(--color-negative)] text-[var(--color-negative)] font-bold'
           }`}>
             <div className="mb-2 border-b border-slate-800 pb-2">
               <p className="font-mono text-slate-200">
@@ -1100,7 +1101,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
       {isFormOpen ? createPortal(
         <form
           noValidate onSubmit={handleFormSubmit}
-          className="parite-shell fixed inset-0 z-[70] mx-auto flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[#f5f7f4] font-sans md:inset-6 md:h-auto md:max-w-6xl md:overflow-hidden md:rounded-[36px] md:border md:border-black/10 md:shadow-2xl"
+          className="parite-shell fixed inset-0 z-[70] mx-auto flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:inset-6 md:h-auto md:max-w-6xl md:overflow-hidden md:rounded-[36px] md:border md:border-black/10 md:shadow-2xl"
         >
           <div
             className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-black/10 bg-white/95 px-4 pb-3 pt-3 backdrop-blur md:px-6 lg:px-8"
@@ -1130,15 +1131,15 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             className="no-scrollbar min-h-0 flex-1 overscroll-contain overflow-y-auto px-4 py-5 scroll-pb-6 md:px-6 lg:px-8"
           >
             {formError && (
-              <div role="alert" className="mx-auto mb-4 max-w-4xl bg-[#e07a5f] border border-[#e07a5f] text-[#3d405b] p-3 rounded-2xl text-xs font-bold flex gap-2 items-start">
+              <div role="alert" className="mx-auto mb-4 max-w-4xl bg-[var(--color-negative-soft)] border border-[var(--color-negative)] text-[var(--color-negative)] p-3 rounded-2xl text-xs font-bold flex gap-2 items-start">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{formError}</span>
               </div>
             )}
 
             {isReceiptImportEnabled && !editingExpense && (
-              <section className="mx-auto mb-4 flex w-full max-w-4xl items-center gap-3 rounded-[24px] border border-[#81b29a]/45 bg-[#e7f3ee] p-3 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#2f7d66] shadow-sm">
+              <section className="mx-auto mb-4 flex w-full max-w-4xl items-center gap-3 rounded-[24px] border border-[var(--color-positive)]/45 bg-[var(--color-positive-soft)] p-3 shadow-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--color-positive)] shadow-sm">
                   <Receipt className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -1163,7 +1164,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     setHasReceiptImportSession(true);
                     setIsReceiptImportOpen(true);
                   }}
-                  className="min-h-11 shrink-0 rounded-xl bg-[#81b29a] px-3 text-xs font-bold text-[#16372b]"
+                  className="min-h-11 shrink-0 rounded-xl bg-[var(--color-action)] px-3 text-xs font-bold text-[var(--color-text)]"
                 >
                   {hasReceiptImportSession ? 'Review' : 'Scan'}
                 </button>
@@ -1189,7 +1190,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                           if (isMoneyInputValue(nextValue)) setFormAmount(nextValue);
                         }}
                         placeholder="0.00"
-                        className="w-full border-0 border-b-2 border-[#81b29a] bg-transparent px-1 py-2 font-mono text-4xl font-bold text-slate-900 placeholder-slate-300 focus:border-[#4f7f68] focus:outline-none"
+                        className="w-full border-0 border-b-2 border-[var(--color-positive)] bg-transparent px-1 py-2 font-mono text-4xl font-bold text-slate-900 placeholder-slate-300 focus:border-[var(--color-positive)] focus:outline-none"
                       />
                       {fieldError('input-expense-amount')}
                     </div>
@@ -1200,7 +1201,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                         value={formCurrency}
                         id="select-expense-currency"
                         onChange={event => setFormCurrencyWithReason(event.target.value as Currency, 'basic-currency-select')}
-                        className="min-h-12 w-full cursor-pointer rounded-2xl border border-black/10 bg-[#f7f8f5] px-3 py-3 text-sm font-bold text-slate-800 focus:border-[#81b29a] focus:outline-none"
+                        className="min-h-12 w-full cursor-pointer rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-3 py-3 text-sm font-bold text-slate-800 focus:border-[var(--color-positive)] focus:outline-none"
                       >
                         {SUPPORTED_CURRENCIES.map(currency => (
                           <option key={currency} value={currency}>{currency}</option>
@@ -1217,7 +1218,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                 </section>
 
                 <section className="grid grid-cols-2 gap-2 rounded-[24px] border border-black/10 bg-white p-2.5 shadow-sm">
-                  <button type="button" onClick={() => document.getElementById("select-expense-payer")?.focus()} className="flex min-w-0 items-center gap-2 rounded-2xl bg-[#e7f3ee] px-3 py-2.5 text-left">
+                  <button type="button" onClick={() => document.getElementById("select-expense-payer")?.focus()} className="flex min-w-0 items-center gap-2 rounded-2xl bg-[var(--color-positive-soft)] px-3 py-2.5 text-left">
                     <MemberAvatar member={formPayerMember} size="xs" />
                     <span className="min-w-0">
                       <span className="block text-[10px] font-medium text-slate-500">Paid by</span>
@@ -1226,7 +1227,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                       </span>
                     </span>
                   </button>
-                  <button type="button" aria-expanded={showCustomizeSplit} onClick={() => { setShowCustomizeSplit(true); requestAnimationFrame(() => document.getElementById("expense-split-editor")?.focus()); }} className="text-left min-w-0 rounded-2xl bg-[#e8f1fa] px-3 py-2.5">
+                  <button type="button" aria-expanded={showCustomizeSplit} onClick={() => { setShowCustomizeSplit(true); requestAnimationFrame(() => document.getElementById("expense-split-editor")?.focus()); }} className="text-left min-w-0 rounded-2xl bg-[var(--color-wash-beige)] px-3 py-2.5">
                     <span className="block text-[10px] font-medium text-slate-500">
                       {formSplitMethod === 'equal' ? 'Split equally' : 'Custom split'}
                     </span>
@@ -1243,7 +1244,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     value={formTitle}
                     onChange={event => setFormTitle(event.target.value)}
                     placeholder="Dinner, taxi, tickets"
-                    className="min-h-12 w-full rounded-2xl border border-black/10 bg-[#f7f8f5] px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-[#81b29a] focus:outline-none"
+                    className="min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-[var(--color-positive)] focus:outline-none"
                   />
                       {fieldError('input-expense-title')}
                   <div className="mt-4">
@@ -1252,7 +1253,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     <input id="input-expense-date" type="date" required
                       value={formDate} onInput={event => setFormDate(event.currentTarget.value)} onChange={event => setFormDate(event.target.value)}
                       aria-invalid={Boolean(fieldErrors['input-expense-date'])} aria-describedby="expense-date-hint input-expense-date-error"
-                      className="min-h-12 w-full rounded-2xl border border-black/10 bg-[#f7f8f5] px-4 py-3 font-mono text-sm" />
+                      className="min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 py-3 font-mono text-sm" />
                     <p id="expense-date-hint" className="mt-1 text-[11px] text-slate-500">Use the purchase date, including past dates.</p>
                     {fieldError('input-expense-date')}
                   </div>
@@ -1266,7 +1267,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                       value={formPayer}
                       id="select-expense-payer" aria-invalid={Boolean(fieldErrors["select-expense-payer"]) } aria-describedby="select-expense-payer-error"
                       onChange={event => setFormPayer(event.target.value)}
-                      className="min-h-12 min-w-0 flex-1 cursor-pointer rounded-2xl border border-black/10 bg-[#f7f8f5] px-4 py-3 text-sm text-slate-900 focus:border-[#81b29a] focus:outline-none"
+                      className="min-h-12 min-w-0 flex-1 cursor-pointer rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 py-3 text-sm text-slate-900 focus:border-[var(--color-positive)] focus:outline-none"
                     >
                       {approvedMembers.map(member => (
                         <option key={member.id} value={member.id}>
@@ -1282,7 +1283,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   <h3 className="text-sm font-bold">Participants · {formSplitMethod === 'equal' ? 'Equal split' : 'Custom split'}</h3>
                   <div className={`${showCustomizeSplit ? "hidden" : "flex"} mt-3 flex-wrap gap-2`}>{approvedMembers.map(member => <button key={member.id} type="button"
                     aria-pressed={formParticipants.includes(member.id)} onClick={() => toggleParticipant(member.id)}
-                    className={`min-h-11 rounded-xl border px-3 text-xs ${formParticipants.includes(member.id) ? 'bg-[#e7f3ee] border-[#81b29a]' : 'border-black/10'}`}>{member.display_name}</button>)}</div>
+                    className={`min-h-11 rounded-xl border px-3 text-xs ${formParticipants.includes(member.id) ? 'bg-[var(--color-positive-soft)] border-[var(--color-positive)]' : 'border-black/10'}`}>{member.display_name}</button>)}</div>
                   <button type="button" className="mt-3 min-h-10 text-xs font-bold text-[var(--color-positive)]" onClick={() => setShowCustomizeSplit(value => !value)}>Edit split amounts</button>
                   {formParticipants.length === 0 && <p role="alert" className="text-xs text-[var(--color-negative)]">Select at least one participant</p>}
                 </section>
@@ -1320,7 +1321,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                       className={`min-h-10 cursor-pointer rounded-xl px-3 text-xs font-bold ${
                         isServiceFeeEnabled
                           ? 'bg-[var(--color-positive)] text-slate-950'
-                          : 'border border-black/10 bg-[#f7f8f5] text-slate-700'
+                          : 'border border-black/10 bg-[var(--color-app-background)] text-slate-700'
                       }`}
                     >
                       {isServiceFeeEnabled ? 'Remove fee' : 'Add service fee'}
@@ -1337,7 +1338,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                             id="input-fee-label" value={feeLabelInput}
                             onChange={event => setFeeLabelInput(event.target.value)}
                             placeholder="Service fee"
-                            className="min-h-11 w-full rounded-2xl border border-black/10 bg-[#f7f8f5] px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#81b29a] focus:outline-none"
+                            className="min-h-11 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[var(--color-positive)] focus:outline-none"
                           />
                         </div>
                         <div>
@@ -1351,7 +1352,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                               if (isDecimalInputValue(nextValue)) setFeePercentInput(nextValue);
                             }}
                             placeholder="10"
-                            className="min-h-11 w-full rounded-2xl border border-black/10 bg-[#f7f8f5] px-3 py-2.5 font-mono text-sm text-slate-900 placeholder-slate-400 focus:border-[#81b29a] focus:outline-none"
+                            className="min-h-11 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-3 py-2.5 font-mono text-sm text-slate-900 placeholder-slate-400 focus:border-[var(--color-positive)] focus:outline-none"
                           />
                       {fieldError('input-fee-percent')}
                         </div>
@@ -1359,8 +1360,8 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
 
                       <div className={`rounded-2xl border px-3 py-2 text-xs ${
                         hasValidFeePercent
-                          ? 'border-black/10 bg-[#f7f8f5] text-slate-600'
-                          : 'border-[#e07a5f] bg-[#fbe7e1] font-bold text-[#8f402f]'
+                          ? 'border-black/10 bg-[var(--color-app-background)] text-slate-600'
+                          : 'border-[var(--color-negative)] bg-[var(--color-negative-soft)] font-bold text-[var(--color-negative)]'
                       }`}>
                         {hasValidFeePercent ? (
                           <div className="flex items-center justify-between gap-3">
@@ -1700,14 +1701,14 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="min-h-12 flex-1 cursor-pointer rounded-2xl border border-black/10 bg-[#f7f8f5] text-sm font-bold text-slate-700"
+                  className="min-h-12 flex-1 cursor-pointer rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-sm font-bold text-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleContinueToPreview}
-                  className="min-h-12 flex-[1.4] cursor-pointer rounded-2xl bg-[#81b29a] text-sm font-bold text-[#16372b] shadow-sm"
+                  className="min-h-12 flex-[1.4] cursor-pointer rounded-2xl bg-[var(--color-action)] text-sm font-bold text-[var(--color-text)] shadow-sm"
                 >
                   Continue
                 </button>
@@ -1752,7 +1753,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   type="button"
                   id="btn-add-expense-tab"
                   onClick={handleOpenAddForm}
-                  className="flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#4fa889] text-white shadow-[0_8px_22px_rgba(79,168,137,0.3)] transition active:scale-95 md:h-auto md:min-h-11 md:w-auto md:rounded-2xl md:px-4"
+                  className="flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--color-action)] text-white shadow-[0_8px_22px_rgba(79,168,137,0.3)] transition active:scale-95 md:h-auto md:min-h-11 md:w-auto md:rounded-2xl md:px-4"
                   title="Add expense"
                   aria-label="Add expense"
                 >
@@ -1763,16 +1764,16 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             </div>
 
             {isReadOnly && (
-              <div className="mb-3 rounded-2xl border border-[#e07a5f] bg-[#fbe7e1] px-4 py-3 text-xs font-semibold leading-relaxed text-[#8f402f] shadow-sm">
+              <div className="mb-3 rounded-2xl border border-[var(--color-negative)] bg-[var(--color-negative-soft)] px-4 py-3 text-xs font-semibold leading-relaxed text-[var(--color-negative)] shadow-sm">
                 {readOnlyMessage}
               </div>
             )}
 
-            <section className="rounded-[28px] border border-[#c7e4d8] bg-[#dff3eb] p-4 shadow-sm">
+            <section className="rounded-[28px] border border-[var(--color-border)] bg-[var(--color-positive-soft)] p-4 shadow-sm">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#527568]">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/75 text-[#36765e]">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[var(--color-positive)]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/75 text-[var(--color-positive)]">
                       <Wallet className="h-4 w-4" />
                     </span>
                     Your balance
@@ -1781,26 +1782,26 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     id="user-net-balance"
                     className={`font-display text-3xl font-bold leading-none ${
                       currentUserBalance && currentUserBalance.net_balance > 0.01
-                        ? 'text-[#28745a]'
+                        ? 'text-[var(--color-positive)]'
                         : currentUserBalance && currentUserBalance.net_balance < -0.01
-                          ? 'text-[#bd5b43]'
+                          ? 'text-[var(--color-negative)]'
                           : 'text-slate-700'
                     }`}
                   >
                     {currentUserBalance && currentUserBalance.net_balance > 0 ? '+' : ''}
                     {userBalanceDisplay.primary}
                   </p>
-                  <p className="mt-2 text-xs font-semibold text-[#527568]">{balanceLabel}</p>
+                  <p className="mt-2 text-xs font-semibold text-[var(--color-positive)]">{balanceLabel}</p>
                   {userBalanceDisplay.secondary && (
-                    <p className="mt-1 font-mono text-[10px] text-[#63867a]">{userBalanceDisplay.secondary}</p>
+                    <p className="mt-1 font-mono text-[10px] text-[var(--color-positive)]">{userBalanceDisplay.secondary}</p>
                   )}
                   {userBalanceDisplay.helper && (
-                    <p className="mt-1 text-[10px] text-[#63867a]">{userBalanceDisplay.helper}</p>
+                    <p className="mt-1 text-[10px] text-[var(--color-positive)]">{userBalanceDisplay.helper}</p>
                   )}
                 </div>
 
-                <div className="min-w-[128px] rounded-2xl border border-[#c8dff2] bg-[#e7f2fc] p-3 text-right">
-                  <div className="flex items-center justify-end gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#557792]">
+                <div className="min-w-[128px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-wash-beige)] p-3 text-right">
+                  <div className="flex items-center justify-end gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
                     <Receipt className="h-3.5 w-3.5" />
                     {searchQuery ? 'Group total' : 'Total spent'}
                   </div>
@@ -1823,7 +1824,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   value={searchQuery}
                   onChange={event => setSearchQuery(event.target.value)}
                   placeholder="Search title, category or payer"
-                  className="min-h-11 w-full rounded-2xl border border-black/10 bg-[#f7f8f5] py-3 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 focus:border-[#81b29a] focus:outline-none"
+                  className="min-h-11 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] py-3 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 focus:border-[var(--color-positive)] focus:outline-none"
                 />
                 {searchQuery && <button type="button" aria-label="Clear search" onClick={() => setSearchQuery('')} className="absolute right-1 top-1 min-h-9 min-w-9 rounded-xl bg-white"><X className="mx-auto h-4 w-4" /></button>}
                 <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
@@ -1834,8 +1835,8 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                 aria-pressed={expenseListFilter === 'mine'}
                 className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl border px-3 text-xs font-bold transition active:scale-95 ${
                   expenseListFilter === 'mine'
-                    ? 'border-[#81b29a] bg-[#e2f2eb] text-[#356c58]'
-                    : 'border-black/10 bg-[#f7f8f5] text-slate-600'
+                    ? 'border-[var(--color-positive)] bg-[var(--color-positive-soft)] text-[var(--color-positive)]'
+                    : 'border-black/10 bg-[var(--color-app-background)] text-slate-600'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" />
@@ -1845,8 +1846,10 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
 
             <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto pb-4 md:pb-8">
               {filteredExpenses.length === 0 ? (
-                <div className="m-4 rounded-3xl border border-dashed border-black/10 bg-[#fafbf9] px-4 py-12 text-center">
-                  <Search className="mx-auto mb-3 h-9 w-9 text-slate-300" />
+                <div className="m-4 rounded-3xl border border-dashed border-black/10 bg-[var(--color-app-background)] px-4 py-12 text-center">
+                  {searchQuery || expenseListFilter === 'mine'
+                    ? <Search className="mx-auto mb-3 h-9 w-9 text-slate-300" />
+                    : <DoodleReceipt className="mx-auto mb-3 h-20 w-16" />}
                   <p className="text-sm font-semibold text-slate-700">
                     {searchQuery || expenseListFilter === 'mine'
                       ? 'No matching expenses'
@@ -1866,7 +1869,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
               ) : (
                 groupedExpenses.map(group => (
                   <section key={group.dateKey} aria-labelledby={`expense-group-${group.dateKey}`}>
-                    <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-black/5 bg-[#fafbf9]/95 px-4 py-2.5 backdrop-blur md:px-6 lg:px-8">
+                    <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-black/5 bg-[var(--color-app-background)]/95 px-4 py-2.5 backdrop-blur md:px-6 lg:px-8">
                       <h2 id={`expense-group-${group.dateKey}`} className="text-xs font-bold text-slate-700">
                         {group.label}
                       </h2>
@@ -1904,9 +1907,9 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                               ? 'your share'
                               : 'not in split';
                         const positionTone = currentMemberNet > 0.01
-                          ? 'text-[#328267]'
+                          ? 'text-[var(--color-positive)]'
                           : currentMemberNet < -0.01
-                            ? 'text-[#c45f45]'
+                            ? 'text-[var(--color-negative)]'
                             : 'text-slate-500';
 
                         return (
@@ -1915,7 +1918,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                             key={expense.id}
                             id={`expense-card-${expense.id}`}
                             onClick={() => onSetSelectedExpenseId(expense.id)}
-                            className="flex w-full cursor-pointer items-center gap-3 bg-white px-4 py-3 text-left transition hover:bg-[#fafbf9] active:bg-[#f4f7f4] md:px-6 lg:px-8"
+                            className="flex w-full cursor-pointer items-center gap-3 bg-white px-4 py-3 text-left transition hover:bg-[var(--color-app-background)] active:bg-[var(--color-app-background)] md:px-6 lg:px-8"
                           >
                             <ExpenseIcon
                               title={expense.title}
@@ -2216,7 +2219,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             )}
 
             {formError && (
-              <div role="alert" className="bg-[#e07a5f] border border-[#e07a5f] text-[#3d405b] p-3 rounded-2xl text-xs font-bold flex gap-2 items-start">
+              <div role="alert" className="bg-[var(--color-negative-soft)] border border-[var(--color-negative)] text-[var(--color-negative)] p-3 rounded-2xl text-xs font-bold flex gap-2 items-start">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{formError}</span>
               </div>

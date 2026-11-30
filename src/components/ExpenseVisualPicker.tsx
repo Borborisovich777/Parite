@@ -138,7 +138,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
 
   const sheet = isOpen ? (
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] md:items-center md:p-6"
+      className="parite-shell fixed inset-0 z-[80] flex items-end justify-center bg-[var(--color-text)]/45 backdrop-blur-[2px] md:items-center md:p-6"
       onMouseDown={event => {
         if (event.target === event.currentTarget) setIsOpen(false);
       }}
@@ -150,7 +150,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
         aria-modal="true"
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
-        className="flex max-h-[82dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-black/10 bg-[#fffdf8] text-[#1f2937] shadow-[0_-18px_55px_rgba(31,41,55,0.22)] md:max-h-[780px] md:rounded-[28px]"
+        className="flex max-h-[82dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-black/10 bg-[var(--color-surface)] text-[var(--color-text)] shadow-[0_-18px_55px_rgba(31,41,55,0.22)] md:max-h-[780px] md:rounded-[28px]"
       >
         <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-slate-300 md:hidden" />
 
@@ -167,7 +167,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             ref={closeButtonRef}
             type="button"
             onClick={() => setIsOpen(false)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-slate-600 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81b29a]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-slate-600 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
             aria-label="Close icon picker"
           >
             <X size={19} weight="bold" aria-hidden="true" />
@@ -211,7 +211,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
                         type="button"
                         onClick={() => chooseVisual(preset.id)}
                         aria-pressed={isSelected}
-                        className="relative flex min-h-[88px] min-w-0 flex-col items-center justify-start gap-1.5 rounded-2xl border bg-white px-1.5 py-2.5 text-center transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81b29a]"
+                        className="relative flex min-h-[88px] min-w-0 flex-col items-center justify-start gap-1.5 rounded-2xl border bg-white px-1.5 py-2.5 text-center transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
                         style={{
                           borderColor: isSelected
                             ? category.palette.foreground
@@ -252,7 +252,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="min-h-12 w-full rounded-2xl bg-[#81b29a] px-4 text-sm font-bold text-[#16372b] transition active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4f7f68] focus-visible:ring-offset-2"
+            className="min-h-12 w-full rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-text)] transition active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-positive)] focus-visible:ring-offset-2"
           >
             Done
           </button>
@@ -278,7 +278,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={dialogId}
-        className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-black/10 bg-white p-2.5 text-left shadow-sm transition hover:border-black/20 active:scale-[0.995] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81b29a] disabled:cursor-not-allowed disabled:opacity-55"
+        className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-black/10 bg-white p-2.5 text-left shadow-sm transition hover:border-black/20 active:scale-[0.995] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:cursor-not-allowed disabled:opacity-55"
       >
         <ExpenseIcon title={title} visualId={value} size="md" />
         <span className="min-w-0 flex-1">
@@ -311,7 +311,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
               type="button"
               onClick={() => setIsOpen(true)}
               disabled={disabled}
-              className="text-[11px] font-bold text-[#4f7f68] focus:outline-none focus-visible:underline disabled:opacity-55"
+              className="text-[11px] font-bold text-[var(--color-positive)] focus:outline-none focus-visible:underline disabled:opacity-55"
             >
               See all 40
             </button>
@@ -331,7 +331,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
                   onClick={() => chooseVisual(visual.id)}
                   disabled={disabled}
                   aria-pressed={isSelected}
-                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border bg-white py-1 pl-1 pr-3 text-xs font-semibold text-slate-700 transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81b29a] disabled:opacity-55"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border bg-white py-1 pl-1 pr-3 text-xs font-semibold text-slate-700 transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:opacity-55"
                   style={{
                     borderColor: isSelected
                       ? category.palette.foreground
@@ -349,7 +349,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             type="button"
             onClick={() => setIsOpen(true)}
             disabled={disabled}
-            className="w-full rounded-2xl border border-dashed border-black/10 bg-white/70 px-3 py-3 text-left text-xs text-slate-500 transition hover:border-black/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81b29a] disabled:opacity-55"
+            className="w-full rounded-2xl border border-dashed border-black/10 bg-white/70 px-3 py-3 text-left text-xs text-slate-500 transition hover:border-black/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:opacity-55"
           >
             Your recently used icons will appear here. Browse all 40.
           </button>
