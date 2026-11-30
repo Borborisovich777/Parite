@@ -21,9 +21,9 @@ export interface ExpenseIconProps
 const sizeStyles: Record<ExpenseIconSize, { container: string; icon: number }> = {
   xs: { container: 'h-7 w-7 rounded-lg', icon: 15 },
   sm: { container: 'h-9 w-9 rounded-xl', icon: 19 },
-  md: { container: 'h-11 w-11 rounded-[14px]', icon: 23 },
+  md: { container: 'h-11 w-11 rounded-xl', icon: 23 },
   lg: { container: 'h-13 w-13 rounded-2xl', icon: 27 },
-  xl: { container: 'h-16 w-16 rounded-[20px]', icon: 32 },
+  xl: { container: 'h-16 w-16 rounded-2xl', icon: 32 },
 };
 
 export const ExpenseIcon = forwardRef<HTMLSpanElement, ExpenseIconProps>(
@@ -58,7 +58,6 @@ export const ExpenseIcon = forwardRef<HTMLSpanElement, ExpenseIconProps>(
           backgroundColor: category.palette.surface,
           borderColor: category.palette.border,
           color: category.palette.foreground,
-          '--expense-tile-shadow': `color-mix(in srgb, ${category.palette.foreground} 45%, transparent)`,
           ...style,
         } as React.CSSProperties}
       >

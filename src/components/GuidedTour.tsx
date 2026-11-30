@@ -418,7 +418,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
       {highlightRect && (
         <>
           <div
-            className="guided-tour-spotlight pointer-events-none fixed rounded-[22px] border-2 border-[var(--color-border)] bg-transparent shadow-[0_0_0_9999px_rgba(23,33,29,0.78),0_0_0_5px_rgba(159,228,200,0.18),0_12px_34px_rgba(0,0,0,0.2)]"
+            className="guided-tour-spotlight pointer-events-none fixed rounded-2xl border-2 border-[var(--color-border)] bg-transparent shadow-[0_0_0_9999px_rgba(23,33,29,0.78),0_0_0_5px_rgba(159,228,200,0.18),0_12px_34px_rgba(0,0,0,0.2)]"
             style={{
               top: highlightRect.top,
               left: highlightRect.left,
@@ -453,7 +453,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
         aria-labelledby="guided-tour-title"
         aria-describedby="guided-tour-description"
         tabIndex={-1}
-        className="guided-tour-dialog no-scrollbar fixed max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[26px] border border-white/70 bg-white shadow-[0_24px_70px_rgba(8,26,20,0.35)]"
+        className="guided-tour-dialog no-scrollbar fixed max-h-[calc(100dvh-24px)] overflow-y-auto rounded-2xl border border-white/70 bg-white shadow-[0_24px_70px_rgba(8,26,20,0.35)]"
         style={dialogStyle}
       >
         <div className="h-1.5 bg-[var(--color-positive-soft)]">
@@ -522,7 +522,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
                 type="button"
                 data-tour-autofocus
                 onClick={nextStep}
-                className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl bg-[var(--color-action)] px-4 text-xs font-bold text-white shadow-[0_8px_22px_rgba(47,125,102,0.22)] hover:bg-[var(--color-action-strong)]"
+                className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl bg-[var(--color-action)] px-4 text-xs font-bold text-white hover:bg-[var(--color-action-strong)]"
               >
                 {isLastStep ? 'Finish' : isFirstStep ? 'Start quest' : 'Next'}
                 {isLastStep ? <CheckCircle2 className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}

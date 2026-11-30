@@ -94,7 +94,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
       <div className="border-b border-[var(--color-border)] px-4 pb-4 pt-5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="eyebrow-hand text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               Current group
             </p>
             <h2 className="mt-1 line-clamp-2 font-display text-lg font-bold leading-tight tracking-tight text-[var(--color-text)]">

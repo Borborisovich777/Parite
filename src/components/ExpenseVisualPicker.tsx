@@ -150,7 +150,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
         aria-modal="true"
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
-        className="flex max-h-[82dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-black/10 bg-[var(--color-surface)] text-[var(--color-text)] shadow-[0_-18px_55px_rgba(31,41,55,0.22)] md:max-h-[780px] md:rounded-[28px]"
+        className="flex max-h-[82dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-black/10 bg-[var(--color-surface)] text-[var(--color-text)] shadow-[0_-18px_55px_rgba(31,41,55,0.22)] md:max-h-[780px] md:rounded-3xl"
       >
         <div className="mx-auto mt-2.5 h-1 w-10 rounded-xl bg-slate-300 md:hidden" />
 

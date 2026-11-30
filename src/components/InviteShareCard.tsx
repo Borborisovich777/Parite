@@ -203,7 +203,7 @@ export const InviteShareCard: React.FC<InviteShareCardProps> = ({
           type="button"
           id={`btn-share-${idPrefix}`}
           onClick={handleShare}
-          className="accent-glow flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff]"
+          className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff]"
         >
           {feedback === 'shared' || (!canUseNativeShare && feedback === 'link-copied')
             ? <Check className="h-4 w-4" aria-hidden="true" />

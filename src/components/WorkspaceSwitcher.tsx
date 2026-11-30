@@ -81,7 +81,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
   if (isDrawer) {
     return (
       <section className="parite-card p-4">
-        <p className="eyebrow-hand mb-3 text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
           Groups
         </p>
 
@@ -190,7 +190,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
   return (
     <section className="flex min-h-0 flex-1 flex-col border-t border-[var(--color-border)] px-3 py-3">
       <div className="mb-2 flex items-center justify-between gap-2 px-1">
-        <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
           Your groups
         </p>
         <span className="font-mono text-[10px] font-bold text-[var(--color-muted)]">

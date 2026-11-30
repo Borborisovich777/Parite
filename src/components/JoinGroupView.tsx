@@ -63,7 +63,7 @@ export const JoinGroupView: React.FC<JoinGroupViewProps> = ({
 
       <header className="text-center" aria-labelledby={headingId}>
         <DoodleEnvelope className="mx-auto h-20 w-24" />
-        <p className="mt-3 font-hand text-2xl leading-none text-[var(--color-violet-ink)]">
+        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
           Private group
         </p>
         <h1
@@ -87,7 +87,7 @@ export const JoinGroupView: React.FC<JoinGroupViewProps> = ({
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-4">
           <div>
-            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               Access request
             </p>
             <h2 className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
@@ -205,7 +205,7 @@ export const JoinGroupView: React.FC<JoinGroupViewProps> = ({
             type="submit"
             id={`btn-${idPrefix}-submit`}
             disabled={isSubmitDisabled}
-            className="accent-glow inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-5 text-xs font-bold text-[#fff] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-5 text-xs font-bold text-[#fff] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting
               ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -183,7 +183,7 @@ export const SpendingDonutChart: React.FC<SpendingDonutChartProps> = ({
                 style={{
                   backgroundColor: isSelected || isHovered ? slice.surface : 'var(--color-surface)',
                   borderColor: isSelected || isHovered ? slice.color : 'var(--color-border)',
-                  boxShadow: isSelected ? `0 5px 14px ${slice.color}22` : undefined,
+                  boxShadow: isSelected ? `0 0 0 1px ${slice.color}` : undefined,
                 }}
               >
                 <span className="flex min-w-0 items-center gap-2">

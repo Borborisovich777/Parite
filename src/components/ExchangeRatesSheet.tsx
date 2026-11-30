@@ -278,11 +278,11 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[94dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-h-[calc(100dvh-3rem)] md:max-w-2xl md:rounded-[28px]"
+        className="relative z-10 flex max-h-[94dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-h-[calc(100dvh-3rem)] md:max-w-2xl md:rounded-3xl"
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-4">
           <div className="min-w-0">
-            <p className="eyebrow-hand text-[10px] uppercase tracking-wider font-bold text-slate-500">
+            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
               Exchange rates
             </p>
             <h2 id={headingId} className="text-lg font-bold text-white font-display truncate">

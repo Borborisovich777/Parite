@@ -21,7 +21,7 @@ const avatarSizeClasses: Record<AvatarSize, string> = {
   sm: 'h-8 w-8 rounded-xl',
   md: 'h-10 w-10 rounded-2xl',
   lg: 'h-12 w-12 rounded-2xl',
-  xl: 'h-16 w-16 rounded-[22px]',
+  xl: 'h-16 w-16 rounded-2xl',
 };
 
 const iconSizeClasses: Record<AvatarSize, string> = {
@@ -50,7 +50,7 @@ export const MemberAvatar: React.FC<MemberAvatarProps> = ({
       style={{
         backgroundColor: colorOption.background,
         color: colorOption.foreground,
-        boxShadow: `0 0 0 1px ${colorOption.ring}, 0 6px 18px rgba(15, 23, 42, 0.12)`,
+        boxShadow: `0 0 0 1px ${colorOption.ring}`,
       }}
       aria-hidden="true"
     >

@@ -28,7 +28,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   const isDesktop = variant === 'desktop';
   const containerClassName = isDesktop
     ? 'hidden w-full min-w-0 shrink-0 grid-cols-4 gap-2 border-b border-[var(--color-border)] bg-white/95 px-4 py-2 backdrop-blur-xl md:grid lg:hidden'
-    : 'bottom-nav-safe fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[var(--color-surface)]/95 backdrop-blur-xl border-t-[1.5px] border-[var(--color-outline)] flex items-start justify-around px-2 pt-1 z-30 shrink-0 md:hidden';
+    : 'bottom-nav-safe fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[var(--color-surface)]/95 backdrop-blur-xl border-t border-[var(--color-border)] flex items-start justify-around px-2 pt-1 z-30 shrink-0 md:hidden';
 
   return (
     <nav
@@ -52,8 +52,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
             } ${isDesktop ? 'min-h-11 min-w-0 w-full rounded-2xl border border-transparent px-3 py-2 gap-2 text-sm font-bold hover:border-[var(--color-border)] hover:bg-[var(--color-surface-soft)]' : 'flex-col flex-1 h-[61px] min-w-[44px] py-0.5'}`}
           >
-            <div className={`relative flex h-8 min-w-10 items-center justify-center rounded-xl border-[1.5px] px-2 transition-all duration-150 active:scale-95 ${
-              isActive ? '-rotate-2 border-[var(--color-outline)] bg-[var(--color-wash-beige)] shadow-[2px_2px_0_rgba(24,46,33,0.85)]' : 'border-transparent'
+            <div className={`relative flex h-8 min-w-10 items-center justify-center rounded-xl border px-2 transition-colors duration-150 active:scale-95 ${
+              isActive ? 'border-[var(--color-outline)] bg-[var(--color-wash-beige)]' : 'border-transparent'
             }`}>
               <IconComponent className={`w-5.5 h-5.5 transition-colors ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} />
               

@@ -188,8 +188,8 @@ export const JoinPreview: React.FC = () => {
   };
 
   return (
-    <div className="h-[100dvh] overflow-hidden bg-[var(--color-page-background)] font-sans md:p-6">
-      <div className="parite-shell mx-auto flex h-full w-full max-w-3xl flex-col overflow-y-auto border border-[var(--color-border)] bg-[var(--color-app-background)] shadow-2xl md:rounded-[36px]">
+    <div className="h-[100dvh] overflow-hidden bg-[var(--color-page-background)] font-sans">
+      <div className="parite-shell mx-auto flex h-full w-full max-w-3xl flex-col overflow-y-auto bg-[var(--color-app-background)] md:border-x md:border-[var(--color-border)]">
         {isPending ? (
           <div className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-10 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-positive-soft)] text-2xl text-[var(--color-positive)]">
@@ -688,8 +688,8 @@ export const UiPreview: React.FC = () => {
   };
 
   return (
-    <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col md:p-6 items-center font-sans overflow-hidden">
-      <div className="mobile-prototype parite-shell relative flex h-[100dvh] w-full max-w-md flex-col overflow-hidden border border-[var(--color-border)] bg-[var(--color-app-background)] shadow-2xl md:h-[calc(100dvh-3rem)] md:max-w-3xl md:rounded-[36px] lg:max-w-[1536px]">
+    <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col items-center font-sans overflow-hidden">
+      <div className="mobile-prototype parite-shell relative flex h-[100dvh] w-full max-w-md flex-col overflow-hidden bg-[var(--color-app-background)] md:max-w-3xl md:border-x md:border-[var(--color-border)] lg:max-w-[1536px]">
         <AccountSecuritySheet
           isOpen={isAccountSecurityOpen}
           currentEmail={previewEmail}

@@ -89,7 +89,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
     <div className={`flex flex-col gap-5 px-4 pb-24 pt-5 md:px-6 md:pb-6 lg:px-8 ${isAvatarPickerOpen ? '' : 'animate-fade-in'}`}>
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
             {trip.name}
           </p>
           <h1 className="mt-1 text-2xl font-bold font-display text-[var(--color-text)] tracking-tight">
