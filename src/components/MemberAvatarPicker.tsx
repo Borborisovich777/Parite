@@ -147,26 +147,26 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
         aria-modal="true"
         aria-labelledby="avatar-picker-title"
         tabIndex={-1}
-        className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:rounded-3xl"
+        className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[var(--color-border)] bg-[var(--color-app-background)] shadow-2xl animate-slide-up md:rounded-3xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <MemberAvatar member={member} size="lg" preferenceOverride={draftPreference} />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
                 Your look
               </p>
-              <h2 id="avatar-picker-title" className="mt-1 truncate font-display text-lg font-bold text-white">
+              <h2 id="avatar-picker-title" className="mt-1 truncate font-display text-lg font-bold text-[var(--color-text)]">
                 Choose an avatar
               </h2>
-              <p className="mt-0.5 truncate text-xs text-slate-500">{member.display_name}</p>
+              <p className="mt-0.5 truncate text-xs text-[var(--color-muted)]">{member.display_name}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             data-avatar-autofocus
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-slate-800 bg-[#1a1d23] text-slate-400 hover:text-white"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] hover:text-[var(--color-text)]"
             aria-label="Close avatar picker"
           >
             <X className="h-5 w-5" />
@@ -174,15 +174,15 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 no-scrollbar">
-          <div className="flex items-start gap-2.5 rounded-2xl border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-3">
-            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" />
-            <p className="text-[11px] leading-relaxed text-slate-300">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-wash-beige)] px-3.5 py-3">
+            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-positive)]" />
+            <p className="text-[11px] leading-relaxed text-[var(--color-text)]">
               Saved on this device only. Your group data and shared member profile stay unchanged.
             </p>
           </div>
 
           <fieldset className="mt-5">
-            <legend className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+            <legend className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">
               Pick an icon
             </legend>
             <div className="mt-3 grid grid-cols-6 gap-2">
@@ -198,7 +198,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
                     className={`relative flex aspect-square cursor-pointer items-center justify-center rounded-2xl border transition-all ${
                       isSelected
                         ? 'scale-[1.03] border-white/50'
-                        : 'border-slate-800 bg-[#1a1d23] text-slate-400 hover:border-slate-700'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] hover:border-[var(--color-outline)]'
                     }`}
                     style={isSelected ? {
                       backgroundColor: draftColor.background,
@@ -221,7 +221,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
           </fieldset>
 
           <fieldset className="mt-6">
-            <legend className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+            <legend className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">
               Pick a color
             </legend>
             <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-8 sm:gap-2">
@@ -258,17 +258,17 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
           </fieldset>
 
           {saveError && (
-            <p className="mt-4 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-rose-300">
+            <p className="mt-4 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--color-negative)]">
               {saveError}
             </p>
           )}
         </div>
 
-        <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-slate-800 bg-[#1a1d23] p-4">
+        <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] p-4">
           <button
             type="button"
             onClick={handleReset}
-            className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-[#121418] px-4 text-xs font-bold text-slate-300 hover:border-slate-600"
+            className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-app-background)] px-4 text-xs font-bold text-[var(--color-text)] hover:border-slate-600"
           >
             <RotateCcw className="h-4 w-4" />
             {isCustomized ? 'Reset' : 'Suggested'}
@@ -276,7 +276,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
           <button
             type="button"
             onClick={handleSave}
-            className="min-h-12 cursor-pointer rounded-2xl bg-indigo-600 px-5 text-sm font-bold text-slate-950"
+            className="min-h-12 cursor-pointer rounded-2xl bg-[var(--color-action)] px-5 text-sm font-bold text-[var(--color-on-action)]"
           >
             Save on this device
           </button>

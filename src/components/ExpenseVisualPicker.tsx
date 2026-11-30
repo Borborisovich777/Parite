@@ -159,7 +159,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             <h2 id={headingId} className="font-display text-lg font-bold tracking-tight">
               Choose an icon
             </h2>
-            <p id={descriptionId} className="mt-1 text-xs leading-relaxed text-slate-500">
+            <p id={descriptionId} className="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
               Categories are visual only and never change expense data.
             </p>
           </div>
@@ -167,7 +167,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             ref={closeButtonRef}
             type="button"
             onClick={() => setIsOpen(false)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white text-slate-600 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white text-[var(--color-muted)] transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
             aria-label="Close icon picker"
           >
             <X size={19} weight="bold" aria-hidden="true" className="sketchy-icon" />
@@ -185,7 +185,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
                     <h3 id={`${headingId}-${category.id}`} className="text-sm font-bold">
                       {category.label}
                     </h3>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
                       {category.description}
                     </p>
                   </div>
@@ -252,7 +252,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="min-h-12 w-full rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-text)] transition active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-positive)] focus-visible:ring-offset-2"
+            className="min-h-12 w-full rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)] transition active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-positive)] focus-visible:ring-offset-2"
           >
             Done
           </button>
@@ -264,9 +264,9 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
   return (
     <section className={`min-w-0 ${className}`} aria-label={label}>
       <div className="mb-2 flex items-center justify-between gap-3">
-        <span className="text-xs font-semibold text-slate-600">{label}</span>
+        <span className="text-xs font-semibold text-[var(--color-muted)]">{label}</span>
         {!value && title.trim() && (
-          <span className="text-[10px] font-medium text-slate-400">Suggested from title</span>
+          <span className="text-[10px] font-medium text-[var(--color-muted)]">Suggested from title</span>
         )}
       </div>
 
@@ -296,14 +296,14 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             {resolvedCategory.label}
           </span>
         </span>
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[var(--color-muted)]">
           <CaretRight size={18} weight="bold" aria-hidden="true" className="sketchy-icon" />
         </span>
       </button>
 
       <div className="mt-3">
         <div className="mb-2 flex items-center justify-between gap-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
             Recent
           </p>
           {recentVisuals.length > 0 && (
@@ -349,7 +349,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             type="button"
             onClick={() => setIsOpen(true)}
             disabled={disabled}
-            className="w-full rounded-2xl border border-dashed border-black/10 bg-white/70 px-3 py-3 text-left text-xs text-slate-500 transition hover:border-black/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:opacity-55"
+            className="w-full rounded-2xl border border-dashed border-black/10 bg-white/70 px-3 py-3 text-left text-xs text-[var(--color-muted)] transition hover:border-black/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:opacity-55"
           >
             Your recently used icons will appear here. Browse all 40.
           </button>

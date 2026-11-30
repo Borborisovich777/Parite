@@ -255,7 +255,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
     ].filter(Boolean).join(' ');
 
     return meta ? (
-      <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
+      <p className="text-[11px] text-[var(--color-muted)] mt-2 leading-relaxed">
         {meta}
       </p>
     ) : null;
@@ -278,14 +278,14 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[94dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-h-[calc(100dvh-3rem)] md:max-w-2xl md:rounded-3xl"
+        className="relative z-10 flex max-h-[94dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[var(--color-border)] bg-[var(--color-app-background)] shadow-2xl animate-slide-up md:max-h-[calc(100dvh-3rem)] md:max-w-2xl md:rounded-3xl"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-4">
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
+            <p className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-muted)]">
               Exchange rates
             </p>
-            <h2 id={headingId} className="text-lg font-bold text-white font-display truncate">
+            <h2 id={headingId} className="text-lg font-bold text-[var(--color-text)] font-display truncate">
               Defaults to {tripBaseCurrency}
             </h2>
             <p id={descriptionId} className="sr-only">
@@ -296,7 +296,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-xl bg-[#1a1d23] border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)] flex items-center justify-center cursor-pointer"
             aria-label="Close exchange rates"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -311,7 +311,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
           )}
 
           {helperText && (
-            <p className="text-[11px] text-slate-500 leading-relaxed">
+            <p className="text-[11px] text-[var(--color-muted)] leading-relaxed">
               {helperText}
             </p>
           )}
@@ -319,7 +319,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
           {canEditRates ? (
             <>
               {currentTripRates.length === 0 && (
-                <p className="rounded-2xl bg-[#1a1d23] border border-slate-800 p-3 text-xs text-slate-400 leading-relaxed">
+                <p className="rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-3 text-xs text-[var(--color-muted)] leading-relaxed">
                   No exchange rates set yet. Add rates for currencies used in this group.
                 </p>
               )}
@@ -327,8 +327,8 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
                 const pairKey = `${fromCurrency}-${tripBaseCurrency}`;
                 const rate = getTripExchangeRate(safeExchangeRates, trip?.id, fromCurrency, tripBaseCurrency);
                 return (
-                  <div key={pairKey} className="rounded-2xl bg-[#1a1d23] border border-slate-800 p-3">
-                    <label className="block text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2">
+                  <div key={pairKey} className="rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-3">
+                    <label className="block text-[10px] uppercase tracking-wider font-bold text-[var(--color-muted)] mb-2">
                       1 {fromCurrency} equals
                     </label>
                     <div className="flex items-center gap-2">
@@ -347,14 +347,14 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
                           }));
                         }}
                         placeholder="Manual rate"
-                        className="min-w-0 flex-1 bg-[#121418] border border-slate-800 rounded-2xl px-4 py-3 font-mono text-sm text-slate-100 placeholder-slate-600 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+                        className="min-w-0 flex-1 bg-[var(--color-app-background)] border border-[var(--color-border)] rounded-2xl px-4 py-3 font-mono text-sm text-[var(--color-text)] placeholder-slate-600 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
                       />
-                      <span className="text-xs font-mono text-slate-400">{tripBaseCurrency}</span>
+                      <span className="text-xs font-mono text-[var(--color-muted)]">{tripBaseCurrency}</span>
                       <button
                         type="button"
                         onClick={() => handleSave(fromCurrency)}
                         disabled={savingPair === fromCurrency}
-                        className="w-11 h-11 rounded-2xl bg-indigo-600 text-slate-950 flex items-center justify-center cursor-pointer disabled:opacity-60"
+                        className="w-11 h-11 rounded-2xl bg-[var(--color-action)] text-[var(--color-on-action)] flex items-center justify-center cursor-pointer disabled:opacity-60"
                         aria-label={`Save ${fromCurrency} rate`}
                       >
                         <Save className="w-4 h-4" />
@@ -367,18 +367,18 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
             </>
           ) : currentTripRates.length > 0 ? (
             currentTripRates.map(rate => (
-              <div key={rate.id} className="rounded-2xl bg-[#1a1d23] border border-slate-800 p-3">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2">
+              <div key={rate.id} className="rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-3">
+                <p className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-muted)] mb-2">
                   {rate.from_currency} to {rate.to_currency}
                 </p>
-                <p className="font-mono text-sm font-bold text-slate-100">
+                <p className="font-mono text-sm font-bold text-[var(--color-text)]">
                   1 {rate.from_currency} = {rate.rate.toString()} {rate.to_currency}
                 </p>
                 {renderRateMeta(rate)}
               </div>
             ))
           ) : (
-            <p className="rounded-2xl bg-[#1a1d23] border border-slate-800 p-3 text-xs text-slate-400 leading-relaxed">
+            <p className="rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-3 text-xs text-[var(--color-muted)] leading-relaxed">
               {isAdmin
                 ? 'No exchange rates set yet. Add rates for currencies used in this group.'
                 : 'No exchange rates have been set yet. Ask a group admin to add them.'}

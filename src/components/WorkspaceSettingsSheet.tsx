@@ -467,7 +467,7 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
                   || isSavingDisplayCurrency
                   || displayCurrencyInput === (currentMember?.display_currency ?? '')
                 }
-                className="mt-3 min-h-10 w-full cursor-pointer rounded-2xl bg-[var(--color-positive)] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-3 min-h-10 w-full cursor-pointer rounded-2xl bg-[var(--color-forest)] px-3 py-2 text-xs font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSavingDisplayCurrency ? 'Saving...' : 'Save display currency'}
               </button>
@@ -515,7 +515,7 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
                   <button
                     type="submit"
                     disabled={isSavingTripName || tripNameInput.trim() === trip.name}
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-[var(--color-positive)] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-[var(--color-forest)] text-[var(--color-on-action)] disabled:cursor-not-allowed disabled:opacity-60"
                     aria-label="Save group name"
                   >
                     {isSavingTripName ? (

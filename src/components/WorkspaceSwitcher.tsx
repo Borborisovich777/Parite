@@ -230,7 +230,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-display text-sm font-bold ${
                     isCurrent
-                      ? 'bg-[var(--color-positive)] text-white'
+                      ? 'bg-[var(--color-forest)] text-[var(--color-on-action)]'
                       : 'bg-[var(--color-surface-soft)] text-[var(--color-muted)] group-hover:text-[var(--color-text)]'
                   }`}
                   aria-hidden="true"

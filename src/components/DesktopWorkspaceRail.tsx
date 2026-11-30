@@ -150,7 +150,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
               <span className="min-w-0 flex-1 truncate">{tab.label}</span>
               {badgeCount > 0 && (
                 <span
-                  className="inline-flex min-w-5 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-white"
+                  className="inline-flex min-w-5 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[var(--color-on-action)]"
                   aria-label={`${badgeCount} pending ${badgeCount === 1 ? 'request' : 'requests'}`}
                 >
                   {badgeCount > 99 ? '99+' : badgeCount}

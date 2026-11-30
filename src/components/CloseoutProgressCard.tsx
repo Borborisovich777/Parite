@@ -222,7 +222,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
             aria-valuetext={`${approvalCount} of ${memberCount} member approvals received`}
           >
             <div
-              className="h-full rounded-xl bg-[var(--color-positive)] transition-[width] duration-300"
+              className="h-full rounded-xl bg-[var(--color-forest)] transition-[width] duration-300 text-[var(--color-on-action)]"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -353,7 +353,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
               id={`${idPrefix}-review-blockers`}
               onClick={() => handleAction(onReviewBalances)}
               disabled={isBusy}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] disabled:cursor-not-allowed sm:col-span-2"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-4 text-xs font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed sm:col-span-2"
             >
               <Scale className="h-4 w-4" />
               {busyAction === 'review' ? 'Opening balances...' : 'Review balances'}
@@ -366,7 +366,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
               id={`${idPrefix}-start`}
               onClick={() => handleAction(onStartTripClosure)}
               disabled={lifecycleActionsDisabled}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] disabled:cursor-not-allowed sm:col-span-2"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-4 text-xs font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed sm:col-span-2"
             >
               <ShieldCheck className="h-4 w-4" />
               {busyAction === 'start' ? 'Starting closeout...' : 'Start closeout'}
@@ -390,7 +390,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
                 id={`${idPrefix}-approve`}
                 onClick={() => handleAction(onApproveTripClosure)}
                 disabled={lifecycleActionsDisabled}
-                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] disabled:cursor-not-allowed"
+                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-4 text-xs font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed"
               >
                 {isFinalApprover ? <LockKeyhole className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
                 {busyAction === 'approve'
@@ -407,7 +407,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
               id={`${idPrefix}-review-blockers`}
               onClick={() => handleAction(onReviewBalances)}
               disabled={isBusy}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] disabled:cursor-not-allowed"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-4 text-xs font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed"
             >
               <Scale className="h-4 w-4" />
               {busyAction === 'review' ? 'Opening balances...' : 'Review blockers'}

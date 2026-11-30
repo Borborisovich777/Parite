@@ -789,16 +789,16 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           ref={closeButtonRef}
           type="button"
           onClick={closeFlow}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-slate-600 transition active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-[var(--color-muted)] transition active:scale-95"
           aria-label="Close receipt import"
         >
           <X className="h-5 w-5" />
         </button>
         <div className="min-w-0 text-center">
           <h2 id={headingId} className="font-display text-sm font-bold text-slate-900">{stepTitle}</h2>
-          <p id={descriptionId} className="mt-0.5 text-[10px] text-slate-500">{stepDescription}</p>
+          <p id={descriptionId} className="mt-0.5 text-[10px] text-[var(--color-muted)]">{stepDescription}</p>
         </div>
-        <div className="flex h-10 min-w-10 items-center justify-end text-[10px] font-bold text-slate-500">
+        <div className="flex h-10 min-w-10 items-center justify-end text-[10px] font-bold text-[var(--color-muted)]">
           {step === 'capture' || step === 'extracting' ? '1 / 4' : step === 'review' ? '2 / 4' : step === 'assign' ? '3 / 4' : '4 / 4'}
         </div>
       </header>
@@ -817,7 +817,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           </div>
 
           {!isReceiptImportMockEnabled && isQuotaRefreshPending && step === 'capture' && (
-            <div role="status" className="flex items-center gap-2 rounded-2xl border border-black/10 bg-white p-3 text-xs font-semibold text-slate-600">
+            <div role="status" className="flex items-center gap-2 rounded-2xl border border-black/10 bg-white p-3 text-xs font-semibold text-[var(--color-muted)]">
               <LoaderCircle className="h-4 w-4 animate-spin text-[var(--color-positive)]" />
               Checking receipt scan availability…
             </div>
@@ -860,7 +860,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 <ScanLine className="h-8 w-8" />
               </div>
               <h3 className="mt-4 font-display text-xl font-bold text-slate-900">Turn a receipt into item rows</h3>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[var(--color-muted)]">
                 Use a clear, straight photo. You will check every amount and decide who shared each item.
               </p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -868,7 +868,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                   type="button"
                   disabled={scanControlsDisabled}
                   onClick={() => cameraInputRef.current?.click()}
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-text)] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Camera className="h-5 w-5" />
                   Take or choose photo
@@ -886,7 +886,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               <button
                 type="button"
                 onClick={continueWithTotalOnly}
-                className="mt-3 min-h-11 w-full rounded-2xl border border-dashed border-black/15 bg-white px-4 text-xs font-bold text-slate-600"
+                className="mt-3 min-h-11 w-full rounded-2xl border border-dashed border-black/15 bg-white px-4 text-xs font-bold text-[var(--color-muted)]"
               >
                 Skip extraction and enter a total only
               </button>
@@ -926,7 +926,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                   if (file) void handleFile(file);
                 }}
               />
-              <div className="mt-5 grid grid-cols-3 gap-2 text-left text-[11px] text-slate-600">
+              <div className="mt-5 grid grid-cols-3 gap-2 text-left text-[11px] text-[var(--color-muted)]">
                 <div className="rounded-2xl bg-[var(--color-app-background)] p-3"><strong className="block text-slate-800">No storage</strong>Image bytes are discarded.</div>
                 <div className="rounded-2xl bg-[var(--color-app-background)] p-3"><strong className="block text-slate-800">You decide</strong>No automatic ownership.</div>
                 <div className="rounded-2xl bg-[var(--color-app-background)] p-3"><strong className="block text-slate-800">Exact cents</strong>Totals must reconcile.</div>
@@ -947,7 +947,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 <LoaderCircle className="h-5 w-5 animate-spin text-[var(--color-positive)]" />
                 {isReceiptImportMockEnabled ? 'Loading fixed demo rows…' : 'Reading item names and prices…'}
               </div>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[var(--color-muted)]">
                 {isReceiptImportMockEnabled
                   ? 'The selected image is not scanned in demo mode.'
                   : 'Keep this screen open. Manual entry remains available if reading fails.'}
@@ -960,12 +960,12 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               {previewUrl && (
                 <section className="rounded-2xl border border-black/10 bg-white p-2 shadow-sm">
                   <div className="mb-2 flex items-center justify-between gap-2 px-1">
-                    <p className="text-[11px] font-semibold text-slate-600">Receipt photo</p>
+                    <p className="text-[11px] font-semibold text-[var(--color-muted)]">Receipt photo</p>
                     <div className="flex gap-2">
                       <button
                         type="button"
                         onClick={() => setPreviewRotation(current => (current + 90) % 360)}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-[var(--color-app-background)] text-slate-600"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-[var(--color-app-background)] text-[var(--color-muted)]"
                         aria-label="Rotate receipt photo 90 degrees"
                       >
                         <RotateCw className="h-4 w-4" />
@@ -973,7 +973,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsPreviewExpanded(current => !current)}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-[var(--color-app-background)] text-slate-600"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-[var(--color-app-background)] text-[var(--color-muted)]"
                         aria-label={isPreviewExpanded ? 'Reduce receipt photo' : 'Enlarge receipt photo'}
                         aria-pressed={isPreviewExpanded}
                       >
@@ -1000,26 +1000,26 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               )}
 
               <section className="grid gap-3 rounded-2xl border border-black/10 bg-white p-4 shadow-sm md:grid-cols-2">
-                <label className="text-xs font-semibold text-slate-600 md:col-span-2">
+                <label className="text-xs font-semibold text-[var(--color-muted)] md:col-span-2">
                   Merchant or title
                   <input value={merchant} onChange={event => setMerchant(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-sm text-slate-900" />
                 </label>
-                <label className="text-xs font-semibold text-slate-600">
+                <label className="text-xs font-semibold text-[var(--color-muted)]">
                   Date
                   <input type="date" value={expenseDate} onChange={event => setExpenseDate(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-sm text-slate-900" />
                 </label>
-                <label className="text-xs font-semibold text-slate-600">
+                <label className="text-xs font-semibold text-[var(--color-muted)]">
                   Printed subtotal
                   <input inputMode="decimal" value={subtotalInput} onChange={event => setSubtotalInput(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-right font-mono text-sm text-slate-900" />
                 </label>
                 <div className="grid grid-cols-[96px_1fr] gap-3 md:col-span-2">
-                  <label className="text-xs font-semibold text-slate-600">
+                  <label className="text-xs font-semibold text-[var(--color-muted)]">
                     Currency
                     <select value={currency} onChange={event => { setCurrency(event.target.value as Currency); setSplitResult(null); }} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-3 text-sm font-bold text-slate-900">
                       {SUPPORTED_CURRENCIES.map(value => <option key={value} value={value}>{value}</option>)}
                     </select>
                   </label>
-                  <label className="text-xs font-semibold text-slate-600">
+                  <label className="text-xs font-semibold text-[var(--color-muted)]">
                     Printed total
                     <input inputMode="decimal" value={totalInput} onChange={event => updatePrintedTotal(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-right font-mono text-sm font-bold text-slate-900" />
                   </label>
@@ -1028,20 +1028,20 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
 
               <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <div><h3 className="text-sm font-bold text-slate-900">Items</h3><p className="mt-0.5 text-[11px] text-slate-500">Keep repeated names as separate rows.</p></div>
+                  <div><h3 className="text-sm font-bold text-slate-900">Items</h3><p className="mt-0.5 text-[11px] text-[var(--color-muted)]">Keep repeated names as separate rows.</p></div>
                   <button type="button" onClick={() => { setIsTotalsOnlyMode(false); setItems(current => [...current, { id: newId('item'), rawName: '', quantity: '', unitAmountInput: '', amountInput: '' }]); }} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-[var(--color-app-background)] px-3 text-xs font-bold text-slate-700"><Plus className="h-4 w-4" />Add item</button>
                 </div>
                 <div className="mt-4 flex flex-col gap-3">
                   {items.map((item, index) => (
                     <div key={item.id} className="rounded-2xl border border-black/10 bg-[var(--color-app-background)] p-3">
                       <div className="grid grid-cols-[minmax(0,1fr)_96px_44px] gap-2">
-                        <label className="text-[10px] font-semibold text-slate-500">Item {index + 1}<input value={item.rawName} onChange={event => setItems(current => current.map(row => row.id === item.id ? { ...row, rawName: event.target.value } : row))} className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-sm text-slate-900" aria-label={`Item ${index + 1} name`} /></label>
-                        <label className="text-[10px] font-semibold text-slate-500">Amount<input inputMode="decimal" value={item.amountInput} onChange={event => { setIsTotalsOnlyMode(false); setItems(current => current.map(row => row.id === item.id ? { ...row, amountInput: event.target.value } : row)); }} className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-sm text-slate-900" aria-label={`Item ${index + 1} amount`} /></label>
-                        <button type="button" onClick={() => { setItems(current => current.filter(row => row.id !== item.id)); setExcludedItems(current => [...current, item]); setAssignments(current => { const next = { ...current }; delete next[item.id]; return next; }); }} className="mt-[18px] flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-slate-500" aria-label={`Exclude item ${index + 1}: ${item.rawName || 'unnamed'}`}><Trash2 className="h-4 w-4" /></button>
+                        <label className="text-[10px] font-semibold text-[var(--color-muted)]">Item {index + 1}<input value={item.rawName} onChange={event => setItems(current => current.map(row => row.id === item.id ? { ...row, rawName: event.target.value } : row))} className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-sm text-slate-900" aria-label={`Item ${index + 1} name`} /></label>
+                        <label className="text-[10px] font-semibold text-[var(--color-muted)]">Amount<input inputMode="decimal" value={item.amountInput} onChange={event => { setIsTotalsOnlyMode(false); setItems(current => current.map(row => row.id === item.id ? { ...row, amountInput: event.target.value } : row)); }} className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-sm text-slate-900" aria-label={`Item ${index + 1} amount`} /></label>
+                        <button type="button" onClick={() => { setItems(current => current.filter(row => row.id !== item.id)); setExcludedItems(current => [...current, item]); setAssignments(current => { const next = { ...current }; delete next[item.id]; return next; }); }} className="mt-[18px] flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-[var(--color-muted)]" aria-label={`Exclude item ${index + 1}: ${item.rawName || 'unnamed'}`}><Trash2 className="h-4 w-4" /></button>
                       </div>
                       <div className="mt-2 grid grid-cols-2 gap-2">
-                        <label className="block text-[10px] font-semibold text-slate-500">Quantity (optional)<input value={item.quantity} onChange={event => setItems(current => current.map(row => row.id === item.id ? { ...row, quantity: event.target.value } : row))} placeholder="1" className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 font-mono text-xs text-slate-900" aria-label={`Item ${index + 1} quantity`} /></label>
-                        <label className="block text-[10px] font-semibold text-slate-500">Unit price (optional)<input inputMode="decimal" value={item.unitAmountInput} onChange={event => setItems(current => current.map(row => row.id === item.id ? { ...row, unitAmountInput: event.target.value } : row))} className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-xs text-slate-900" aria-label={`Item ${index + 1} unit price`} /></label>
+                        <label className="block text-[10px] font-semibold text-[var(--color-muted)]">Quantity (optional)<input value={item.quantity} onChange={event => setItems(current => current.map(row => row.id === item.id ? { ...row, quantity: event.target.value } : row))} placeholder="1" className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 font-mono text-xs text-slate-900" aria-label={`Item ${index + 1} quantity`} /></label>
+                        <label className="block text-[10px] font-semibold text-[var(--color-muted)]">Unit price (optional)<input inputMode="decimal" value={item.unitAmountInput} onChange={event => setItems(current => current.map(row => row.id === item.id ? { ...row, unitAmountInput: event.target.value } : row))} className="mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-xs text-slate-900" aria-label={`Item ${index + 1} unit price`} /></label>
                       </div>
                       {item.confidence !== undefined && item.confidence < 0.85 && <p className="mt-2 flex items-center gap-1 text-[10px] font-bold text-[var(--color-negative)]"><AlertCircle className="h-3.5 w-3.5" />Needs check</p>}
                     </div>
@@ -1049,16 +1049,16 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 </div>
                 {excludedItems.length > 0 && (
                   <div className="mt-4 rounded-2xl border border-dashed border-black/15 bg-[var(--color-app-background)] p-3">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Excluded items</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">Excluded items</p>
                     <div className="mt-2 flex flex-col gap-2">
                       {excludedItems.map(item => (
-                        <div key={item.id} className="flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 text-xs text-slate-600">
+                        <div key={item.id} className="flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 text-xs text-[var(--color-muted)]">
                           <span className="min-w-0 flex-1 truncate">{item.rawName || 'Unnamed item'}</span>
                           <span className="font-mono">{item.amountInput || '0.00'}</span>
                           <button
                             type="button"
                             onClick={() => { setExcludedItems(current => current.filter(row => row.id !== item.id)); setItems(current => [...current, item]); setAssignments(current => ({ ...current, [item.id]: [] })); }}
-                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 text-slate-600"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 text-[var(--color-muted)]"
                             aria-label={`Restore ${item.rawName || 'unnamed item'}`}
                           >
                             <Undo2 className="h-4 w-4" />
@@ -1072,11 +1072,11 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
 
               <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <div><h3 className="text-sm font-bold text-slate-900">Tax, fees and discounts</h3><p className="mt-0.5 text-[11px] text-slate-500">These are already inside the printed total.</p></div>
+                  <div><h3 className="text-sm font-bold text-slate-900">Tax, fees and discounts</h3><p className="mt-0.5 text-[11px] text-[var(--color-muted)]">These are already inside the printed total.</p></div>
                   <button type="button" onClick={() => setAdjustments(current => [...current, { id: newId('adjustment'), kind: 'other', label: '', amountInput: '', allocation: 'proportional' }])} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-[var(--color-app-background)] px-3 text-xs font-bold text-slate-700"><Plus className="h-4 w-4" />Add</button>
                 </div>
                 <div className="mt-4 flex flex-col gap-3">
-                  {adjustments.length === 0 && <p className="rounded-2xl bg-[var(--color-app-background)] p-3 text-xs text-slate-500">No receipt-level adjustments found.</p>}
+                  {adjustments.length === 0 && <p className="rounded-2xl bg-[var(--color-app-background)] p-3 text-xs text-[var(--color-muted)]">No receipt-level adjustments found.</p>}
                   {adjustments.map((adjustment, index) => (
                     <div key={adjustment.id} className="grid grid-cols-[minmax(0,1fr)_88px_44px] gap-2 rounded-2xl border border-black/10 bg-[var(--color-app-background)] p-3">
                       <div className="grid gap-2 sm:grid-cols-[112px_minmax(0,1fr)_124px]">
@@ -1085,22 +1085,22 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                         <select value={adjustment.allocation} onChange={event => setAdjustments(current => current.map(row => row.id === adjustment.id ? { ...row, allocation: event.target.value as ReceiptAdjustmentAllocation } : row))} className="min-h-11 rounded-xl border border-black/10 bg-white px-3 text-xs font-bold text-slate-700" aria-label={`${adjustment.label || `Adjustment ${index + 1}`} allocation`}><option value="proportional">Proportional</option><option value="equal">Equal</option><option value="manual">Manual</option></select>
                       </div>
                       <input inputMode="decimal" value={adjustment.amountInput} onChange={event => setAdjustments(current => current.map(row => row.id === adjustment.id ? { ...row, amountInput: event.target.value } : row))} className="min-h-11 rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-sm text-slate-900" aria-label={`${adjustment.label || `Adjustment ${index + 1}`} amount`} />
-                      <button type="button" onClick={() => { setAdjustments(current => current.filter(row => row.id !== adjustment.id)); setExcludedAdjustments(current => [...current, adjustment]); }} className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-slate-500" aria-label={`Exclude ${adjustment.label || `adjustment ${index + 1}`}`}><Trash2 className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => { setAdjustments(current => current.filter(row => row.id !== adjustment.id)); setExcludedAdjustments(current => [...current, adjustment]); }} className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-[var(--color-muted)]" aria-label={`Exclude ${adjustment.label || `adjustment ${index + 1}`}`}><Trash2 className="h-4 w-4" /></button>
                     </div>
                   ))}
                 </div>
                 {excludedAdjustments.length > 0 && (
                   <div className="mt-4 rounded-2xl border border-dashed border-black/15 bg-[var(--color-app-background)] p-3">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Excluded adjustments</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">Excluded adjustments</p>
                     <div className="mt-2 flex flex-col gap-2">
                       {excludedAdjustments.map(adjustment => (
-                        <div key={adjustment.id} className="flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 text-xs text-slate-600">
+                        <div key={adjustment.id} className="flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 text-xs text-[var(--color-muted)]">
                           <span className="min-w-0 flex-1 truncate">{adjustment.label || 'Unnamed adjustment'}</span>
                           <span className="font-mono">{adjustment.amountInput || '0.00'}</span>
                           <button
                             type="button"
                             onClick={() => { setExcludedAdjustments(current => current.filter(row => row.id !== adjustment.id)); setAdjustments(current => [...current, adjustment]); }}
-                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 text-slate-600"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 text-[var(--color-muted)]"
                             aria-label={`Restore ${adjustment.label || 'unnamed adjustment'}`}
                           >
                             <Undo2 className="h-4 w-4" />
@@ -1142,7 +1142,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
             <>
               <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div><h3 className="text-sm font-bold text-slate-900">Quick assignment</h3><p className="mt-0.5 text-[11px] text-slate-500">You can still change individual rows.</p></div>
+                  <div><h3 className="text-sm font-bold text-slate-900">Quick assignment</h3><p className="mt-0.5 text-[11px] text-[var(--color-muted)]">You can still change individual rows.</p></div>
                   <div className="flex gap-2">
                     <button type="button" onClick={() => assignEveryItem([payerId])} className="min-h-11 rounded-xl border border-black/10 bg-[var(--color-positive-soft)] px-3 text-xs font-bold text-[var(--color-positive)]">All to payer</button>
                     <button type="button" onClick={() => assignEveryItem(members.map(member => member.id))} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-[var(--color-wash-beige)] px-3 text-xs font-bold text-slate-700"><Users className="h-4 w-4" />Everyone</button>
@@ -1154,7 +1154,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-bold text-slate-900">Live item totals</h3>
-                    <p className="mt-0.5 text-[11px] text-slate-500">{liveItemTotals.assignedCount} of {items.length} items assigned</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">{liveItemTotals.assignedCount} of {items.length} items assigned</p>
                   </div>
                   <span className={`rounded-xl px-2.5 py-1 text-[10px] font-bold ${liveItemTotals.assignedCount === items.length ? 'bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'bg-[var(--color-ochre-soft)] text-[var(--color-ochre-ink)]'}`}>
                     {liveItemTotals.assignedCount === items.length ? 'Ready' : 'Incomplete'}
@@ -1169,13 +1169,13 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                     </div>
                   ))}
                 </div>
-                <p className="mt-2 text-[10px] text-slate-500">Receipt-level adjustments are added on the final review.</p>
+                <p className="mt-2 text-[10px] text-[var(--color-muted)]">Receipt-level adjustments are added on the final review.</p>
               </section>
 
               {items.map((item, index) => (
                 <section key={item.id} className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Item {index + 1}</p><h3 className="mt-1 truncate text-sm font-bold text-slate-900">{item.rawName}</h3></div>
+                    <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">Item {index + 1}</p><h3 className="mt-1 truncate text-sm font-bold text-slate-900">{item.rawName}</h3></div>
                     <p className="shrink-0 font-mono text-sm font-bold text-slate-900">{item.amountInput} {currency}</p>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -1190,13 +1190,13 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               {adjustments.some(adjustment => adjustment.allocation === 'manual') && assignedMemberIds.length > 0 && (
                 <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <h3 className="text-sm font-bold text-slate-900">Manual adjustment shares</h3>
-                  <p className="mt-1 text-[11px] text-slate-500">Each row must add up exactly to its adjustment.</p>
+                  <p className="mt-1 text-[11px] text-[var(--color-muted)]">Each row must add up exactly to its adjustment.</p>
                   <div className="mt-4 flex flex-col gap-4">
                     {adjustments.filter(adjustment => adjustment.allocation === 'manual').map(adjustment => (
                       <div key={adjustment.id} className="rounded-2xl bg-[var(--color-app-background)] p-3">
                         <div className="flex justify-between gap-3 text-xs font-bold text-slate-800"><span>{adjustment.label}</span><span className="font-mono">{adjustment.amountInput} {currency}</span></div>
                         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                          {members.filter(member => assignedMemberIds.includes(member.id)).map(member => <label key={member.id} className="flex items-center gap-2 text-xs text-slate-600"><MemberAvatar member={member} size="xs" /><span className="min-w-0 flex-1 truncate">{member.display_name}</span><input inputMode="decimal" value={manualAdjustmentInputs[adjustment.id]?.[member.id] ?? ''} onChange={event => setManualAdjustmentInputs(current => ({ ...current, [adjustment.id]: { ...(current[adjustment.id] ?? {}), [member.id]: event.target.value } }))} placeholder="0.00" className="min-h-11 w-24 rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-xs text-slate-900" aria-label={`${adjustment.label} share for ${member.display_name}`} /></label>)}
+                          {members.filter(member => assignedMemberIds.includes(member.id)).map(member => <label key={member.id} className="flex items-center gap-2 text-xs text-[var(--color-muted)]"><MemberAvatar member={member} size="xs" /><span className="min-w-0 flex-1 truncate">{member.display_name}</span><input inputMode="decimal" value={manualAdjustmentInputs[adjustment.id]?.[member.id] ?? ''} onChange={event => setManualAdjustmentInputs(current => ({ ...current, [adjustment.id]: { ...(current[adjustment.id] ?? {}), [member.id]: event.target.value } }))} placeholder="0.00" className="min-h-11 w-24 rounded-xl border border-black/10 bg-white px-3 text-right font-mono text-xs text-slate-900" aria-label={`${adjustment.label} share for ${member.display_name}`} /></label>)}
                         </div>
                       </div>
                     ))}
@@ -1207,7 +1207,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               {currency !== tripBaseCurrency && (
                 <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <h3 className="text-sm font-bold text-slate-900">Exchange rate</h3>
-                  {groupRate ? <p className="mt-2 rounded-2xl bg-[var(--color-positive-soft)] p-3 text-xs text-slate-700">Using group rate: 1 {currency} = <strong className="font-mono">{groupRate} {tripBaseCurrency}</strong></p> : <label className="mt-3 block text-xs font-semibold text-slate-600">1 {currency} equals<input inputMode="decimal" value={customRateInput} onChange={event => { setCustomRateInput(event.target.value); setSplitResult(null); }} placeholder={`Amount in ${tripBaseCurrency}`} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 font-mono text-sm text-slate-900" /></label>}
+                  {groupRate ? <p className="mt-2 rounded-2xl bg-[var(--color-positive-soft)] p-3 text-xs text-slate-700">Using group rate: 1 {currency} = <strong className="font-mono">{groupRate} {tripBaseCurrency}</strong></p> : <label className="mt-3 block text-xs font-semibold text-[var(--color-muted)]">1 {currency} equals<input inputMode="decimal" value={customRateInput} onChange={event => { setCustomRateInput(event.target.value); setSplitResult(null); }} placeholder={`Amount in ${tripBaseCurrency}`} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 font-mono text-sm text-slate-900" /></label>}
                 </section>
               )}
             </>
@@ -1216,12 +1216,12 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           {step === 'summary' && splitResult && (
             <>
               <section className="rounded-3xl border border-black/10 bg-white p-4 shadow-sm">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Receipt total</p>
-                <div className="mt-2 flex items-end justify-between gap-3"><div><h3 className="font-display text-xl font-bold text-slate-900">{merchant || 'Receipt expense'}</h3><p className="mt-1 text-xs text-slate-500">{expenseDate} · {rateMode === 'custom' ? 'Custom exchange rate' : rateMode === 'group' ? 'Group exchange rate' : 'Base currency'}</p></div><p className="font-mono text-xl font-bold text-slate-900">{minorToInput(splitResult.receiptTotalMinor)} {currency}</p></div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">Receipt total</p>
+                <div className="mt-2 flex items-end justify-between gap-3"><div><h3 className="font-display text-xl font-bold text-slate-900">{merchant || 'Receipt expense'}</h3><p className="mt-1 text-xs text-[var(--color-muted)]">{expenseDate} · {rateMode === 'custom' ? 'Custom exchange rate' : rateMode === 'group' ? 'Group exchange rate' : 'Base currency'}</p></div><p className="font-mono text-xl font-bold text-slate-900">{minorToInput(splitResult.receiptTotalMinor)} {currency}</p></div>
               </section>
 
               <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
-                <label className="block text-xs font-semibold text-slate-600">Paid by<select value={payerId} onChange={event => setPayerId(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-sm text-slate-900">{members.map(member => <option key={member.id} value={member.id}>{member.display_name}{member.id === currentMember.id ? ' (You)' : ''}</option>)}</select></label>
+                <label className="block text-xs font-semibold text-[var(--color-muted)]">Paid by<select value={payerId} onChange={event => setPayerId(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-sm text-slate-900">{members.map(member => <option key={member.id} value={member.id}>{member.display_name}{member.id === currentMember.id ? ' (You)' : ''}</option>)}</select></label>
               </section>
 
               <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
@@ -1230,10 +1230,10 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                   {splitResult.memberShares.map(share => {
                     const member = members.find(candidate => candidate.id === share.memberId);
                     if (!member) return null;
-                    return <div key={share.memberId} className="flex items-center gap-3 rounded-2xl bg-[var(--color-app-background)] p-3"><MemberAvatar member={member} size="sm" /><div className="min-w-0 flex-1"><p className="truncate text-xs font-bold text-slate-800">{member.display_name}{member.id === currentMember.id ? ' (You)' : ''}</p><p className="mt-0.5 text-[10px] text-slate-500">Items {minorToInput(share.itemSubtotalMinor)} · adjustments {minorToInput(share.adjustmentMinor)} {currency}</p></div><div className="text-right"><p className="font-mono text-sm font-bold text-slate-900">{minorToInput(share.convertedTotalMinor)} {tripBaseCurrency}</p>{currency !== tripBaseCurrency && <p className="mt-0.5 font-mono text-[10px] text-slate-500">{minorToInput(share.totalMinor)} {currency}</p>}</div></div>;
+                    return <div key={share.memberId} className="flex items-center gap-3 rounded-2xl bg-[var(--color-app-background)] p-3"><MemberAvatar member={member} size="sm" /><div className="min-w-0 flex-1"><p className="truncate text-xs font-bold text-slate-800">{member.display_name}{member.id === currentMember.id ? ' (You)' : ''}</p><p className="mt-0.5 text-[10px] text-[var(--color-muted)]">Items {minorToInput(share.itemSubtotalMinor)} · adjustments {minorToInput(share.adjustmentMinor)} {currency}</p></div><div className="text-right"><p className="font-mono text-sm font-bold text-slate-900">{minorToInput(share.convertedTotalMinor)} {tripBaseCurrency}</p>{currency !== tripBaseCurrency && <p className="mt-0.5 font-mono text-[10px] text-[var(--color-muted)]">{minorToInput(share.totalMinor)} {currency}</p>}</div></div>;
                   })}
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-3 text-xs"><span className="font-semibold text-slate-500">Converted total</span><span className="font-mono font-bold text-slate-900">{minorToInput(splitResult.convertedTotalMinor)} {tripBaseCurrency}</span></div>
+                <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-3 text-xs"><span className="font-semibold text-[var(--color-muted)]">Converted total</span><span className="font-mono font-bold text-slate-900">{minorToInput(splitResult.convertedTotalMinor)} {tripBaseCurrency}</span></div>
               </section>
             </>
           )}
@@ -1243,9 +1243,9 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
       <footer className="flex shrink-0 justify-center gap-3 border-t border-black/10 bg-white p-4 md:px-6" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
         {step === 'capture' && <button type="button" onClick={closeFlow} className="min-h-12 flex-1 rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-sm font-bold text-slate-700">Cancel</button>}
         {step === 'extracting' && <button type="button" onClick={startOver} className="min-h-12 flex-1 rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-sm font-bold text-slate-700">Cancel reading</button>}
-        {step === 'review' && <><button type="button" onClick={startOver} className="flex min-h-12 w-14 items-center justify-center rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-slate-700" aria-label="Choose another receipt"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={continueToAssignment} className="min-h-12 flex-1 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-text)]">Assign items</button></>}
-        {step === 'assign' && <><button type="button" onClick={() => { setFlowError(null); setStep('review'); }} className="flex min-h-12 w-14 items-center justify-center rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-slate-700" aria-label="Back to receipt review"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={continueToSummary} className="min-h-12 flex-1 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-text)]">Review split</button></>}
-        {step === 'summary' && <><button type="button" onClick={() => { setFlowError(null); setStep('assign'); }} className="flex min-h-12 w-14 items-center justify-center rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-slate-700" aria-label="Back to assignments"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={applyDraft} className="min-h-12 flex-1 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-text)]">Use this split</button></>}
+        {step === 'review' && <><button type="button" onClick={startOver} className="flex min-h-12 w-14 items-center justify-center rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-slate-700" aria-label="Choose another receipt"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={continueToAssignment} className="min-h-12 flex-1 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)]">Assign items</button></>}
+        {step === 'assign' && <><button type="button" onClick={() => { setFlowError(null); setStep('review'); }} className="flex min-h-12 w-14 items-center justify-center rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-slate-700" aria-label="Back to receipt review"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={continueToSummary} className="min-h-12 flex-1 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)]">Review split</button></>}
+        {step === 'summary' && <><button type="button" onClick={() => { setFlowError(null); setStep('assign'); }} className="flex min-h-12 w-14 items-center justify-center rounded-2xl border border-black/10 bg-[var(--color-app-background)] text-slate-700" aria-label="Back to assignments"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={applyDraft} className="min-h-12 flex-1 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)]">Use this split</button></>}
         </footer>
       </div>
     </div>,

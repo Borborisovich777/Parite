@@ -226,7 +226,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
         >
           To settle
           {recommendations.length > 0 && (
-            <span className="ml-1.5 rounded-xl bg-[var(--color-negative)] px-1.5 text-[9px] text-[#fff]">
+            <span className="ml-1.5 rounded-xl bg-[var(--color-negative)] px-1.5 text-[9px] text-[var(--color-on-action)]">
               {recommendations.length}
             </span>
           )}
@@ -354,7 +354,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
                         }
                       }}
                       disabled={busySettlementKey === settlementKey}
-                      className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] cursor-pointer disabled:opacity-60"
+                      className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-4 text-xs font-bold text-[var(--color-on-action)] cursor-pointer disabled:opacity-60"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       {busySettlementKey === settlementKey ? 'Confirming...' : confirmLabel}

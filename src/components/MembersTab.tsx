@@ -169,7 +169,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
           >
             Requests
             {pendingRequestCount > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1 text-[8px] font-bold text-[#fff]">
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1 text-[8px] font-bold text-[var(--color-on-action)]">
                 {pendingRequestCount}
               </span>
             )}
@@ -234,7 +234,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                       title="Customize your avatar"
                     >
                       <MemberAvatar member={member} size="md" />
-                      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-xl border-2 border-white bg-[var(--color-positive)] text-[#fff] shadow-sm">
+                      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-xl border-2 border-white bg-[var(--color-forest)] text-[var(--color-on-action)] shadow-sm">
                         <Pencil className="h-2.5 w-2.5" strokeWidth={2.6} />
                       </span>
                     </button>
@@ -394,7 +394,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                         id={`btn-approve-request-${request.id}`}
                         onClick={() => runMemberAction(request.id, 'approve', () => onApproveMember(request.id))}
                         disabled={isMemberBusy(request.id) || !isTripActive}
-                        className="flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-xl bg-[var(--color-positive)] p-2.5 text-[10px] font-bold text-white"
+                        className="flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-xl bg-[var(--color-forest)] p-2.5 text-[10px] font-bold text-[var(--color-on-action)]"
                       >
                         <UserCheck className="h-3.5 w-3.5" />
                         <span>{busyMemberAction?.memberId === request.id && busyMemberAction.action === 'approve' ? 'Approving...' : 'Approve'}</span>
@@ -448,7 +448,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                           id={`btn-approve-account-${request.user_id}`}
                           onClick={() => onApproveAccount?.(request.user_id)}
                           disabled={Boolean(busyAccountUserId) || !onApproveAccount}
-                          className="flex min-h-10 cursor-pointer items-center justify-center gap-1 rounded-xl bg-[var(--color-positive)] px-3 text-xs font-bold text-white disabled:opacity-60"
+                          className="flex min-h-10 cursor-pointer items-center justify-center gap-1 rounded-xl bg-[var(--color-forest)] px-3 text-xs font-bold text-[var(--color-on-action)] disabled:opacity-60"
                         >
                           <UserCheck className="h-4 w-4" />
                           {isBusy && busyAccountDecision === 'approve' ? 'Working...' : 'Approve'}
@@ -508,7 +508,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                     type="button"
                     onClick={() => runMemberAction(member.id, 'approve', () => onApproveMember(member.id))}
                     disabled={isMemberBusy(member.id) || !isTripActive}
-                    className="rounded-xl bg-[var(--color-positive)] px-3 py-2 text-[10px] font-bold text-[#fff] cursor-pointer"
+                    className="rounded-xl bg-[var(--color-forest)] px-3 py-2 text-[10px] font-bold text-[var(--color-on-action)] cursor-pointer"
                   >
                     {busyMemberAction?.memberId === member.id && busyMemberAction.action === 'approve' ? 'Approving...' : 'Approve'}
                   </button>

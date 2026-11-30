@@ -302,7 +302,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
     label,
     amount,
     icon,
-    tone = 'text-slate-100',
+    tone = 'text-[var(--color-text)]',
   }: {
     label: string;
     amount: number;
@@ -312,9 +312,9 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
     const display = displayEquivalent(amount);
 
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#1a1d23] p-3">
-        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#121418] text-indigo-300">
+      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
+        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--color-app-background)] text-[var(--color-positive)]">
             {icon}
           </span>
           <span>{label}</span>
@@ -323,10 +323,10 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
           {formatMoney(amount, baseCurrency)}
         </p>
         {display && display.converted && (
-          <p className="mt-1 text-[10px] font-mono text-slate-500">{display.primary}</p>
+          <p className="mt-1 text-[10px] font-mono text-[var(--color-muted)]">{display.primary}</p>
         )}
         {display?.helper && (
-          <p className="mt-1 text-[10px] text-slate-500">{display.helper}</p>
+          <p className="mt-1 text-[10px] text-[var(--color-muted)]">{display.helper}</p>
         )}
       </div>
     );
@@ -339,7 +339,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
     const hasServiceFee = (expense.fee_percent ?? 0) > 0 || feeShare > 0;
 
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#1a1d23] p-3">
+      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <ExpenseIcon
@@ -348,32 +348,32 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
               size="md"
             />
             <div className="min-w-0">
-              <button type="button" onClick={() => onOpenExpense(expense.id)} className="min-h-9 text-left text-sm font-bold text-slate-100 underline">{expense.title}</button>
-              <p className="mt-1 truncate text-[10px] text-slate-500">
+              <button type="button" onClick={() => onOpenExpense(expense.id)} className="min-h-9 text-left text-sm font-bold text-[var(--color-text)] underline">{expense.title}</button>
+              <p className="mt-1 truncate text-[10px] text-[var(--color-muted)]">
                 Paid by {findMemberName(expense.paid_by_member_id)} · {formatExpenseDate(expense.expense_date)}
               </p>
             </div>
           </div>
-          <p className="shrink-0 text-right text-[10px] font-mono text-slate-400">
+          <p className="shrink-0 text-right text-[10px] font-mono text-[var(--color-muted)]">
             {formatMoney(expense.amount, expense.currency)}
           </p>
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2 text-[10px]">
-          <div className="rounded-xl bg-[#121418] px-3 py-2">
-            <p className="text-slate-500">Total base</p>
-            <p className="mt-1 font-mono font-bold text-slate-100">{formatMoney(expense.converted_amount, baseCurrency)}</p>
+          <div className="rounded-xl bg-[var(--color-app-background)] px-3 py-2">
+            <p className="text-[var(--color-muted)]">Total base</p>
+            <p className="mt-1 font-mono font-bold text-[var(--color-text)]">{formatMoney(expense.converted_amount, baseCurrency)}</p>
           </div>
-          <div className="rounded-xl bg-[#121418] px-3 py-2">
-            <p className="text-slate-500">{memberName}'s share</p>
-            <p className="mt-1 font-mono font-bold text-slate-100">
+          <div className="rounded-xl bg-[var(--color-app-background)] px-3 py-2">
+            <p className="text-[var(--color-muted)]">{memberName}'s share</p>
+            <p className="mt-1 font-mono font-bold text-[var(--color-text)]">
               {split ? formatMoney(shareAmount, baseCurrency) : '--'}
             </p>
           </div>
         </div>
 
         {hasServiceFee && (
-          <p className="mt-2 text-[10px] text-slate-500">
+          <p className="mt-2 text-[10px] text-[var(--color-muted)]">
             Includes {expense.fee_percent ?? 0}% service fee
             {split ? ` · Fee share: ${formatMoney(feeShare, baseCurrency)}` : ''}
           </p>
@@ -399,16 +399,16 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[92dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-w-4xl md:rounded-3xl"
+        className="relative z-10 flex max-h-[92dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[var(--color-border)] bg-[var(--color-app-background)] shadow-2xl animate-slide-up md:max-w-4xl md:rounded-3xl"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <MemberAvatar member={member} size="lg" />
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
+              <p className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-muted)]">
                 Member breakdown
               </p>
-              <h2 id={headingId} className="truncate text-lg font-bold text-white font-display">
+              <h2 id={headingId} className="truncate text-lg font-bold text-[var(--color-text)] font-display">
                 {memberName}{member.id === currentMember.id ? ' (You)' : ''}
               </h2>
               <p id={descriptionId} className="sr-only">
@@ -420,7 +420,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-xl bg-[#1a1d23] border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)] flex items-center justify-center cursor-pointer"
             aria-label="Close member breakdown"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -437,10 +437,10 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
           <section id="member-contributing-expenses" className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0" aria-live="polite">
-                <h3 className="truncate text-sm font-bold text-slate-100">
+                <h3 className="truncate text-sm font-bold text-[var(--color-text)]">
                   {selectedCategory ? `${selectedCategory.label} expenses` : 'Expenses'}
                 </h3>
-                <span className="text-[10px] font-mono text-slate-500">
+                <span className="text-[10px] font-mono text-[var(--color-muted)]">
                   {selectedCategory ? `${listItems.length} shown · ` : ''}{paidExpenseCount} paid · {sharedExpenseCount} shared
                 </span>
               </div>
@@ -461,14 +461,14 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-800 bg-[#1a1d23] p-1">
-              <button type="button" onClick={() => handleExpenseListModeChange('all')} aria-pressed={expenseListMode === 'all'} className={`min-h-10 rounded-xl text-xs font-bold ${expenseListMode === 'all' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500'}`}>All involving</button>
+            <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-1">
+              <button type="button" onClick={() => handleExpenseListModeChange('all')} aria-pressed={expenseListMode === 'all'} className={`min-h-10 rounded-xl text-xs font-bold ${expenseListMode === 'all' ? 'bg-[var(--color-forest)] text-[var(--color-on-action)]' : 'text-[var(--color-muted)]'}`}>All involving</button>
               <button
                 type="button"
                 onClick={() => handleExpenseListModeChange('paid')}
                 aria-pressed={expenseListMode === 'paid'}
                 className={`min-h-10 rounded-xl text-xs font-bold cursor-pointer ${
-                  expenseListMode === 'paid' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500 hover:text-slate-300'
+                  expenseListMode === 'paid' ? 'bg-[var(--color-forest)] text-[var(--color-on-action)]' : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
                 }`}
               >
                 Paid
@@ -478,7 +478,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
                 onClick={() => handleExpenseListModeChange('shared')}
                 aria-pressed={expenseListMode === 'shared'}
                 className={`min-h-10 rounded-xl text-xs font-bold cursor-pointer ${
-                  expenseListMode === 'shared' ? 'bg-[var(--color-positive)] text-[#fff]' : 'text-slate-500 hover:text-slate-300'
+                  expenseListMode === 'shared' ? 'bg-[var(--color-forest)] text-[var(--color-on-action)]' : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
                 }`}
               >
                 Shared
@@ -486,8 +486,8 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
             </div>
 
             {listItems.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-slate-800 bg-[#1a1d23] px-4 py-8 text-center">
-                <p className="text-xs font-semibold text-slate-400">
+              <div className="rounded-3xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-8 text-center">
+                <p className="text-xs font-semibold text-[var(--color-muted)]">
                   {selectedCategory
                     ? `No ${selectedCategory.label.toLocaleLowerCase()} expenses in this view.`
                     : listEmptyText}
@@ -501,7 +501,7 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
               </div>
             )}
           </section>
-          <details className="rounded-2xl border border-slate-800 p-3"><summary className="cursor-pointer text-xs font-bold">More totals</summary>
+          <details className="rounded-2xl border border-[var(--color-border)] p-3"><summary className="cursor-pointer text-xs font-bold">More totals</summary>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <MetricCard label="Paid" amount={memberMetrics.totalPaid} icon={<Wallet className="w-4 h-4" />} />
             <MetricCard label="Share" amount={memberMetrics.totalShare} icon={<Scale className="w-4 h-4" />} />
@@ -509,34 +509,34 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
               label="Open balance"
               amount={memberMetrics.openBalance}
               icon={<Receipt className="w-4 h-4" />}
-              tone={memberMetrics.openBalance > 0.01 ? 'text-emerald-300' : memberMetrics.openBalance < -0.01 ? 'text-rose-300' : 'text-slate-100'}
+              tone={memberMetrics.openBalance > 0.01 ? 'text-[var(--color-positive)]' : memberMetrics.openBalance < -0.01 ? 'text-[var(--color-negative)]' : 'text-[var(--color-text)]'}
             />
             <MetricCard label="Fee share" amount={memberMetrics.serviceFeeShare} icon={<Receipt className="w-4 h-4" />} />
           </div>
 
-          <section className="rounded-2xl border border-slate-800 bg-[#1a1d23] p-3">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2">
+          <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
+            <p className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-muted)] mb-2">
               Paid settlements
             </p>
             {memberMetrics.settlements.sent === 0 && memberMetrics.settlements.received === 0 ? (
-              <p className="text-xs text-slate-500">No settlements recorded for this member.</p>
+              <p className="text-xs text-[var(--color-muted)]">No settlements recorded for this member.</p>
             ) : (
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-[#121418] px-3 py-2">
-                  <p className="flex items-center gap-1 text-[10px] text-slate-500">
-                    <ArrowUpRight className="w-3 h-3 text-rose-300" />
+                <div className="rounded-xl bg-[var(--color-app-background)] px-3 py-2">
+                  <p className="flex items-center gap-1 text-[10px] text-[var(--color-muted)]">
+                    <ArrowUpRight className="w-3 h-3 text-[var(--color-negative)]" />
                     Sent
                   </p>
-                  <p className="mt-1 font-mono text-xs font-bold text-slate-100">
+                  <p className="mt-1 font-mono text-xs font-bold text-[var(--color-text)]">
                     {formatMoney(memberMetrics.settlements.sent, baseCurrency)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#121418] px-3 py-2">
-                  <p className="flex items-center gap-1 text-[10px] text-slate-500">
-                    <ArrowDownLeft className="w-3 h-3 text-emerald-300" />
+                <div className="rounded-xl bg-[var(--color-app-background)] px-3 py-2">
+                  <p className="flex items-center gap-1 text-[10px] text-[var(--color-muted)]">
+                    <ArrowDownLeft className="w-3 h-3 text-[var(--color-positive)]" />
                     Received
                   </p>
-                  <p className="mt-1 font-mono text-xs font-bold text-slate-100">
+                  <p className="mt-1 font-mono text-xs font-bold text-[var(--color-text)]">
                     {formatMoney(memberMetrics.settlements.received, baseCurrency)}
                   </p>
                 </div>
