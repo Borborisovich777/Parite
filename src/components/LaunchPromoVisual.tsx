@@ -15,7 +15,7 @@ const promoScreens = {
     eyebrow: 'Know where you stand',
     title: 'A clear view of every shared expense.',
     body: 'See what the group spent, what you covered, and what you are owed — all in one place.',
-    image: '/promo/product-expenses.png',
+    image: '/promo/product-expenses.webp',
     alt: 'Parité expense overview for Weekend in Dubai showing total spend, personal balance, and recent expenses.',
     icon: Receipt,
     proof: '12 expenses · AED 4,552.99 total',
@@ -25,7 +25,7 @@ const promoScreens = {
     eyebrow: 'Settle with less back-and-forth',
     title: 'Turn a busy group into a simple answer.',
     body: 'Understand every member’s position and get the fewest-transfer route to settling up.',
-    image: '/promo/product-balances.png',
+    image: '/promo/product-balances.webp',
     alt: 'Parité balances view showing how much each member gets back or owes.',
     icon: Scale,
     proof: 'Clear positions · Fewer transfers',
@@ -35,12 +35,16 @@ const promoScreens = {
     eyebrow: 'Invite with confidence',
     title: 'Keep access in the hands of your group.',
     body: 'Share an invite link, QR, or manual code, approve requests, and manage the people inside each private group.',
-    image: '/promo/product-members.png',
+    image: '/promo/product-members.webp',
     alt: 'Parité members view showing a private invite code and group member controls.',
     icon: Users,
     proof: 'Link, QR, or code · Admin approval',
   },
 } as const;
+
+// Intrinsic size of the product screenshots (2x of a 390 x 844 phone screen).
+const PRODUCT_IMAGE_WIDTH = 780;
+const PRODUCT_IMAGE_HEIGHT = 1688;
 
 interface ProductDeviceProps {
   screen: PromoScreen;
@@ -61,6 +65,8 @@ export const ProductDevice: React.FC<ProductDeviceProps> = ({
       <img
         src={item.image}
         alt={item.alt}
+        width={PRODUCT_IMAGE_WIDTH}
+        height={PRODUCT_IMAGE_HEIGHT}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
@@ -118,6 +124,7 @@ export const ProductShowcase: React.FC = () => {
   const [displayedScreen, setDisplayedScreen] = useState<PromoScreen>('expenses');
   const requestedScreenRef = useRef<PromoScreen>('expenses');
   const preloadPromisesRef = useRef(new Map<PromoScreen, Promise<void>>());
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const activeItem = promoScreens[activeScreen];
   const ActiveIcon = activeItem.icon;
 
@@ -153,9 +160,28 @@ export const ProductShowcase: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    (Object.keys(promoScreens) as PromoScreen[]).forEach(screen => {
-      void preloadScreen(screen);
-    });
+    // Screenshots for the other tabs load only once the showcase is about to
+    // scroll into view, so the top of the landing page fetches a single image.
+    const preloadAllScreens = () => {
+      (Object.keys(promoScreens) as PromoScreen[]).forEach(screen => {
+        void preloadScreen(screen);
+      });
+    };
+    const showcase = showcaseRef.current;
+
+    if (!showcase || typeof IntersectionObserver === 'undefined') {
+      preloadAllScreens();
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      preloadAllScreens();
+    }, { rootMargin: '200px 0px' });
+    observer.observe(showcase);
+
+    return () => observer.disconnect();
   }, [preloadScreen]);
 
   const selectScreen = (screen: PromoScreen) => {
@@ -170,7 +196,7 @@ export const ProductShowcase: React.FC = () => {
   };
 
   return (
-    <div className="product-showcase-grid">
+    <div ref={showcaseRef} className="product-showcase-grid">
       <div className="product-showcase-copy">
         <div className="product-showcase-tabs" role="group" aria-label="Explore Parité">
           {(Object.keys(promoScreens) as PromoScreen[]).map(screen => {
