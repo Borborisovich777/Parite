@@ -136,20 +136,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Parité is live
             </p>
 
-            <h1 className="mt-5 max-w-3xl font-display text-[2.9rem] font-bold leading-[1] text-[var(--color-text)] sm:text-6xl lg:text-7xl">
+            <h1 className="relative mt-5 max-w-3xl font-display text-[2.9rem] font-bold leading-[1] text-[var(--color-text)] sm:text-6xl xl:text-7xl">
               Shared trips.<br />
               <span className="squiggle-underline text-[var(--color-positive)]">
                 Fair splits.
                 <DoodleSquiggle />
               </span><br />
               Zero spreadsheets.
-              <span className="ml-3 hidden -rotate-6 align-top font-hand text-2xl font-bold leading-none text-[var(--color-violet-ink)] sm:inline-flex sm:items-start sm:gap-1 lg:text-3xl" aria-hidden="true">
+              <span className="absolute -bottom-8 left-1 hidden -rotate-6 font-hand text-2xl font-bold leading-none text-[var(--color-violet-ink)] sm:inline-flex sm:items-start sm:gap-1" aria-hidden="true">
                 <DoodleArrow className="mt-1 h-7 w-9 -scale-x-100" />
                 we promise
               </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:mt-12 sm:text-lg sm:leading-8">
               Parité keeps expenses, service fees, balances, and settlements clear across currencies — so the group can focus on the trip, not the math.
             </p>
 
