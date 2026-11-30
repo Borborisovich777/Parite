@@ -1,29 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BottomNav, TabType } from './components/BottomNav';
-import { OverviewTab } from './components/OverviewTab';
-import { ExpensesTab } from './components/ExpensesTab';
-import { BalancesTab } from './components/BalancesTab';
-import { MembersTab } from './components/MembersTab';
-import { AppHeader } from './components/AppHeader';
-import { SideMenu } from './components/SideMenu';
-import {
-  WorkspaceSettingsSheet,
-  type WorkspaceSettingsMode,
-} from './components/WorkspaceSettingsSheet';
-import { DesktopWorkspaceRail } from './components/DesktopWorkspaceRail';
-import { DesktopContextRail } from './components/DesktopContextRail';
-import { ExchangeRatesSheet } from './components/ExchangeRatesSheet';
-import { MemberBreakdownSheet } from './components/MemberBreakdownSheet';
-import {
-  AccountSecuritySheet,
-  type AccountEmailChangeResult,
-} from './components/AccountSecuritySheet';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { TabType } from './components/BottomNav';
+import type { WorkspaceSettingsMode } from './components/WorkspaceSettingsSheet';
+import type { AccountEmailChangeResult } from './components/AccountSecuritySheet';
 import { LandingPage } from './components/LandingPage';
-import { JoinPreview, UiPreview } from './components/UiPreview';
-import { PromoPreview, type PromoFormat } from './components/PromoPreview';
+import type { PromoFormat } from './components/PromoPreview';
 import type { PromoScreen } from './components/LaunchPromoVisual';
-import { GuidedTour, type GuidedTourStep } from './components/GuidedTour';
-import { JoinGroupView } from './components/JoinGroupView';
+import type { GuidedTourStep } from './components/GuidedTour';
+import { createModuleLoader, lazyComponent } from './lib/lazyComponent';
 import { AccountAccess, Currency, ExpenseFeeInput, ExpenseSplitInput, SUPPORTED_CURRENCIES } from './types';
 import { User } from '@supabase/supabase-js';
 import {
@@ -97,6 +80,37 @@ import {
   removeInviteFromUrl,
 } from './lib/inviteLinks';
 import { calculateOpenMemberBalances } from './lib/calculations';
+
+// The signed-in screens live in their own chunk so the landing page never
+// downloads them. The chunk starts loading as soon as a session is known.
+const workspaceUiLoader = createModuleLoader(() => import('./components/workspaceUi'));
+const AccountSecuritySheet = lazyComponent(workspaceUiLoader, 'AccountSecuritySheet');
+const AppHeader = lazyComponent(workspaceUiLoader, 'AppHeader');
+const BalancesTab = lazyComponent(workspaceUiLoader, 'BalancesTab');
+const BottomNav = lazyComponent(workspaceUiLoader, 'BottomNav');
+const DesktopContextRail = lazyComponent(workspaceUiLoader, 'DesktopContextRail');
+const DesktopWorkspaceRail = lazyComponent(workspaceUiLoader, 'DesktopWorkspaceRail');
+const ExchangeRatesSheet = lazyComponent(workspaceUiLoader, 'ExchangeRatesSheet');
+const ExpensesTab = lazyComponent(workspaceUiLoader, 'ExpensesTab');
+const JoinGroupView = lazyComponent(workspaceUiLoader, 'JoinGroupView');
+const MemberBreakdownSheet = lazyComponent(workspaceUiLoader, 'MemberBreakdownSheet');
+const MembersTab = lazyComponent(workspaceUiLoader, 'MembersTab');
+const OverviewTab = lazyComponent(workspaceUiLoader, 'OverviewTab');
+const SideMenu = lazyComponent(workspaceUiLoader, 'SideMenu');
+const WorkspaceSettingsSheet = lazyComponent(workspaceUiLoader, 'WorkspaceSettingsSheet');
+
+// Only first-time members and replays need the guided tour.
+const guidedTourLoader = createModuleLoader(() => import('./components/GuidedTour'));
+const GuidedTour = lazyComponent(guidedTourLoader, 'GuidedTour');
+
+// Design previews are development-only; production builds drop these imports.
+const devPreviews = import.meta.env.DEV
+  ? {
+    JoinPreview: lazy(() => import('./components/UiPreview').then(module => ({ default: module.JoinPreview }))),
+    PromoPreview: lazy(() => import('./components/PromoPreview').then(module => ({ default: module.PromoPreview }))),
+    UiPreview: lazy(() => import('./components/UiPreview').then(module => ({ default: module.UiPreview }))),
+  }
+  : null;
 
 const LEGACY_MEMBER_ACCESS_TOKEN_KEY = 'tripbalance_member_access_token';
 const LEGACY_ACTIVE_MEMBER_ID_KEY = 'tripbalance_active_member_id';
@@ -247,6 +261,11 @@ function PariteApp() {
   }, [authUserId]);
 
   useEffect(() => {
+    // Download the workspace screens while account access and group data load.
+    if (authUserId) workspaceUiLoader.preload();
+  }, [authUserId]);
+
+  useEffect(() => {
     if (!guidedTourUserId || guidedTourUserId === authUserId) return;
     if (guidedTourAutoStartedUserRef.current === guidedTourUserId) {
       guidedTourAutoStartedUserRef.current = null;
@@ -339,6 +358,7 @@ function PariteApp() {
       return undefined;
     }
 
+    guidedTourLoader.preload();
     const startTimer = window.setTimeout(() => {
       if (authUserIdRef.current !== authUserId) return;
       guidedTourAutoStartedUserRef.current = authUserId;
@@ -2108,16 +2128,27 @@ function PariteApp() {
   return (
     <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col md:p-6 items-center select-none font-sans overflow-hidden">
       <div className="parite-shell w-full max-w-md md:max-w-3xl lg:max-w-[1536px] bg-[var(--color-app-background)] border border-slate-800/80 md:rounded-[36px] shadow-2xl overflow-hidden h-[100dvh] md:h-[calc(100dvh-3rem)] flex flex-col relative">
-        {authUser?.email && (
-          <AccountSecuritySheet
-            isOpen={isAccountSecurityOpen}
-            currentEmail={authUser.email}
-            pendingEmail={authUser.new_email ?? null}
-            onClose={() => setIsAccountSecurityOpen(false)}
-            onChangeEmail={handleChangeAccountEmail}
-            onChangePassword={handleChangeAccountPassword}
-          />
-        )}
+        {/* Closed sheets render nothing, so they can wait for the workspace chunk silently. */}
+        <Suspense fallback={null}>
+          {authUser?.email && (
+            <AccountSecuritySheet
+              isOpen={isAccountSecurityOpen}
+              currentEmail={authUser.email}
+              pendingEmail={authUser.new_email ?? null}
+              onClose={() => setIsAccountSecurityOpen(false)}
+              onChangeEmail={handleChangeAccountEmail}
+              onChangePassword={handleChangeAccountPassword}
+            />
+          )}
+        </Suspense>
+        {/* If the workspace chunk is still downloading, keep showing the session loading screen. */}
+        <Suspense
+          fallback={(
+            <div className="no-scrollbar flex min-h-0 flex-1 flex-col select-text bg-[#121418] overflow-y-auto">
+              {renderCenteredMessage('Loading Parité', 'Restoring your account session.')}
+            </div>
+          )}
+        >
         {activeTrip && (
           <>
             <div className={currentMember?.status === 'approved' ? 'lg:hidden' : undefined}>
@@ -2619,13 +2650,19 @@ function PariteApp() {
             showAdminBadge={currentMember.role === 'admin' || accountAccess?.role === 'admin'}
           />
         )}
+        </Suspense>
 
-        <GuidedTour
-          isOpen={isGuidedTourOpen}
-          onComplete={handleCompleteGuidedTour}
-          onSkip={handleSkipGuidedTour}
-          onStepChange={prepareGuidedTourStep}
-        />
+        {/* The tour renders nothing while closed, so it is only mounted (and downloaded) when opened. */}
+        {isGuidedTourOpen && (
+          <Suspense fallback={null}>
+            <GuidedTour
+              isOpen
+              onComplete={handleCompleteGuidedTour}
+              onSkip={handleSkipGuidedTour}
+              onStepChange={prepareGuidedTourStep}
+            />
+          </Suspense>
+        )}
       </div>
     </div>
   );
@@ -2634,9 +2671,8 @@ function PariteApp() {
 export default function App() {
   const searchParams = new URLSearchParams(window.location.search);
   const preview = searchParams.get('preview');
-  const isUiPreview = import.meta.env.DEV && preview === 'ui';
 
-  if (import.meta.env.DEV && preview === 'promo') {
+  if (devPreviews && preview === 'promo') {
     const requestedFormat = searchParams.get('format');
     const requestedScreen = searchParams.get('screen');
     const formats: PromoFormat[] = ['landscape', 'feed', 'square', 'story'];
@@ -2648,12 +2684,28 @@ export default function App() {
       ? requestedScreen as PromoScreen
       : 'expenses';
 
-    return <PromoPreview format={format} screen={screen} />;
+    return (
+      <Suspense fallback={null}>
+        <devPreviews.PromoPreview format={format} screen={screen} />
+      </Suspense>
+    );
   }
 
-  if (import.meta.env.DEV && preview === 'join') {
-    return <JoinPreview />;
+  if (devPreviews && preview === 'join') {
+    return (
+      <Suspense fallback={null}>
+        <devPreviews.JoinPreview />
+      </Suspense>
+    );
   }
 
-  return isUiPreview ? <UiPreview /> : <PariteApp />;
+  if (devPreviews && preview === 'ui') {
+    return (
+      <Suspense fallback={null}>
+        <devPreviews.UiPreview />
+      </Suspense>
+    );
+  }
+
+  return <PariteApp />;
 }

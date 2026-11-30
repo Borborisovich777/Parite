@@ -1,6 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Check, Copy, Link2, QrCode, RefreshCw, Share2, ShieldCheck, UserPlus } from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
+import { createModuleLoader, lazyComponent } from '../lib/lazyComponent';
+
+// The QR library is downloaded only when someone is about to open the QR code.
+const qrCodeLoader = createModuleLoader(() => import('qrcode.react'));
+const QRCodeSVG = lazyComponent(qrCodeLoader, 'QRCodeSVG');
 
 type InviteFeedback = 'shared' | 'link-copied' | 'code-copied' | 'code-refreshed' | null;
 
@@ -230,6 +234,8 @@ export const InviteShareCard: React.FC<InviteShareCardProps> = ({
         <button
           type="button"
           id={`btn-toggle-${idPrefix}-qr`}
+          onPointerEnter={qrCodeLoader.preload}
+          onFocus={qrCodeLoader.preload}
           onClick={() => setIsQrOpen(current => !current)}
           aria-expanded={isQrOpen}
           aria-controls={qrRegionId}
@@ -246,16 +252,19 @@ export const InviteShareCard: React.FC<InviteShareCardProps> = ({
           className="mt-3 grid gap-4 rounded-3xl border border-[var(--color-border)] bg-white p-4 sm:grid-cols-[auto_1fr] sm:items-center"
         >
           <div className="mx-auto w-fit rounded-2xl border border-[var(--color-border)] bg-white p-2 shadow-sm sm:mx-0">
-            <QRCodeSVG
-              value={inviteUrl}
-              size={184}
-              level="M"
-              marginSize={4}
-              bgColor="#ffffff"
-              fgColor="#17211d"
-              title={`QR code to join ${groupName}`}
-              className="block h-auto max-w-full"
-            />
+            {/* Same footprint as the 184px code, so the card does not jump while it loads. */}
+            <Suspense fallback={<span className="block aspect-square w-[184px] max-w-full" aria-hidden="true" />}>
+              <QRCodeSVG
+                value={inviteUrl}
+                size={184}
+                level="M"
+                marginSize={4}
+                bgColor="#ffffff"
+                fgColor="#17211d"
+                title={`QR code to join ${groupName}`}
+                className="block h-auto max-w-full"
+              />
+            </Suspense>
           </div>
           <div className="min-w-0 text-center sm:text-left">
             <p className="text-sm font-bold text-[var(--color-text)]">Scan to request access</p>
