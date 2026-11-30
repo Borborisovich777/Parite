@@ -205,7 +205,7 @@ export const JoinGroupView: React.FC<JoinGroupViewProps> = ({
             type="submit"
             id={`btn-${idPrefix}-submit`}
             disabled={isSubmitDisabled}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-5 text-xs font-bold text-[#fff] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-5 text-xs font-bold text-[var(--color-on-action)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting
               ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />

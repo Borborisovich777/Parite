@@ -287,7 +287,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
             </span>
             {safePendingRequestsCount > 0 ? (
               <span
-                className="flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1.5 font-mono text-[9px] font-bold text-white"
+                className="flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1.5 font-mono text-[9px] font-bold text-[var(--color-on-action)]"
                 aria-label={`${safePendingRequestsCount} pending member ${
                   safePendingRequestsCount === 1 ? 'request' : 'requests'
                 }`}

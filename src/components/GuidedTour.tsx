@@ -458,7 +458,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
       >
         <div className="h-1.5 bg-[var(--color-positive-soft)]">
           <div
-            className="h-full rounded-r-full bg-[var(--color-action)] transition-[width] duration-300"
+            className="h-full rounded-r-full bg-[var(--color-action)] transition-[width] duration-300 text-[var(--color-on-action)]"
             style={{ width: `${progress}%` }}
             role="progressbar"
             aria-label="Guided tour progress"
@@ -494,7 +494,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
 
           {step.targetLabel && (
             <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--color-action)]/20 bg-[var(--color-positive-soft)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-positive)]">
-              <span className="guided-tour-mini-tap h-2 w-2 rounded-xl bg-[var(--color-action)]" aria-hidden="true" />
+              <span className="guided-tour-mini-tap h-2 w-2 rounded-xl bg-[var(--color-action)] text-[var(--color-on-action)]" aria-hidden="true" />
               {highlightRect ? step.targetLabel : `${step.targetLabel} is not available on this screen`}
             </div>
           )}
@@ -522,7 +522,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
                 type="button"
                 data-tour-autofocus
                 onClick={nextStep}
-                className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl bg-[var(--color-action)] px-4 text-xs font-bold text-white hover:bg-[var(--color-action-strong)]"
+                className="flex min-h-11 cursor-pointer items-center gap-1 rounded-2xl bg-[var(--color-action)] px-4 text-xs font-bold text-[var(--color-on-action)] hover:bg-[var(--color-action-strong)]"
               >
                 {isLastStep ? 'Finish' : isFirstStep ? 'Start quest' : 'Next'}
                 {isLastStep ? <CheckCircle2 className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}

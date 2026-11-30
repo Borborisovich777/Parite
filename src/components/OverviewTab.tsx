@@ -211,7 +211,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             type="button"
             id="btn-overview-primary-action"
             onClick={primaryActionIsReview ? onReviewBalances : onAddExpense}
-            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] cursor-pointer"
+            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--color-forest)] px-4 text-xs font-bold text-[var(--color-on-action)] cursor-pointer"
           >
             {primaryActionIsReview ? <Scale className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             {primaryActionIsReview ? 'Review balances' : 'Add an expense'}
@@ -237,7 +237,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 type="button"
                 id="btn-overview-add-expense"
                 onClick={onAddExpense}
-                className="flex min-h-12 items-center gap-3 rounded-2xl bg-[var(--color-action)] px-4 text-left text-[#fff] cursor-pointer"
+                className="flex min-h-12 items-center gap-3 rounded-2xl bg-[var(--color-action)] px-4 text-left text-[var(--color-on-action)] cursor-pointer"
               >
                 <Plus className="h-5 w-5 shrink-0" />
                 <span className="min-w-0">
@@ -352,7 +352,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     </span>
                   </span>
                 </span>
-                <span className="flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-2 font-mono text-[10px] font-bold text-[#fff]">
+                <span className="flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-2 font-mono text-[10px] font-bold text-[var(--color-on-action)]">
                   {safePendingRequestsCount}
                 </span>
               </button>

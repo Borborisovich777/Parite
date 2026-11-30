@@ -49,8 +49,8 @@ export const SpendingDonutChart: React.FC<SpendingDonutChartProps> = ({
   if (total <= 0) {
     return (
       <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-white p-5 text-center">
-        <div className="mx-auto h-28 w-28 rounded-full border-[18px] border-slate-800/80 bg-[#121418]" />
-        <p className="mt-4 text-xs font-semibold text-slate-400">{emptyLabel}</p>
+        <div className="mx-auto h-28 w-28 rounded-full border-[18px] border-[var(--color-border)] bg-[var(--color-app-background)]" />
+        <p className="mt-4 text-xs font-semibold text-[var(--color-muted)]">{emptyLabel}</p>
       </div>
     );
   }

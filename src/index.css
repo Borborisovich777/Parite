@@ -303,141 +303,19 @@ svg.sketchy-icon {
   outline-offset: 2px;
 }
 
-/* Legacy dark-theme classes rendered in the light theme. */
-.parite-shell .bg-\[\#121418\],
-.parite-shell .bg-\[\#121418\]\/95 {
-  background-color: var(--color-app-background) !important;
-}
-
-.parite-shell .bg-\[\#1a1d23\],
-.parite-shell .bg-\[\#1a1d23\]\/95,
-.parite-shell .bg-\[\#20242b\],
-.parite-shell .bg-slate-800 {
-  background-color: var(--color-surface) !important;
-}
-
-.parite-shell .bg-slate-700,
-.parite-shell .bg-slate-750,
-.parite-shell .bg-slate-900,
-.parite-shell .bg-\[\#050607\] {
-  background-color: var(--color-surface-soft) !important;
-}
-
-.parite-shell .border-slate-900,
-.parite-shell .border-slate-800,
-.parite-shell .border-slate-800\/80,
-.parite-shell .border-slate-800\/75,
-.parite-shell .border-slate-800\/70,
-.parite-shell .border-slate-800\/60,
-.parite-shell .border-slate-800\/45,
-.parite-shell .border-slate-800\/40,
-.parite-shell .border-slate-800\/30,
-.parite-shell .border-slate-700,
-.parite-shell .border-slate-700\/80 {
-  border-color: var(--color-border) !important;
-}
-
-.parite-shell .text-white,
-.parite-shell .text-slate-100,
-.parite-shell .text-slate-200,
-.parite-shell .text-slate-300 {
-  color: var(--color-text) !important;
-}
-
-.parite-shell .text-slate-400,
-.parite-shell .text-slate-500,
-.parite-shell .text-slate-600 {
-  color: var(--color-muted) !important;
-}
-
-.parite-shell .text-indigo-200,
-.parite-shell .text-indigo-300,
-.parite-shell .text-indigo-400,
-.parite-shell .text-emerald-300,
-.parite-shell .text-emerald-400 {
-  color: var(--color-positive) !important;
-}
-
-.parite-shell .text-rose-200,
-.parite-shell .text-rose-300,
-.parite-shell .text-rose-400,
-.parite-shell .text-rose-500 {
-  color: var(--color-negative) !important;
-}
-
 /*
- * Filled buttons. Violet = action, forest = primary-quiet, brick = destructive.
- * Each fill sets its own readable text colour (dark text on violet fails contrast).
+ * Filled buttons: violet = the main action, forest = strong secondary, brick = destructive.
+ * Components give them the cream on-action text colour (text-[var(--color-on-action)]).
  */
-.bg-indigo-600,
-.bg-emerald-600,
-.bg-\[var\(--color-action\)\],
-.parite-shell .bg-indigo-600,
-.parite-shell .bg-emerald-600,
-.parite-shell .bg-\[var\(--color-action\)\] {
-  background-color: var(--color-action) !important;
-  color: var(--color-on-action) !important;
-}
-
-.parite-shell .bg-\[var\(--color-positive\)\] {
-  background-color: var(--color-forest) !important;
-  color: var(--color-on-action) !important;
-}
-
-.bg-rose-500,
-.bg-rose-600,
-.bg-\[var\(--color-negative\)\],
-.parite-shell .bg-rose-500,
-.parite-shell .bg-rose-600,
-.parite-shell .bg-\[var\(--color-negative\)\] {
-  background-color: var(--color-negative) !important;
-  color: var(--color-on-action) !important;
-}
-
-/* Old mint/green tints are gone: soft success surfaces use the beige family. */
-.parite-shell :is(.bg-emerald-500\/10, .bg-emerald-400\/10, .bg-emerald-500\/15) {
-  background-color: var(--color-wash-beige) !important;
-}
-
-.parite-shell :is(.border-emerald-500\/25, .border-emerald-500\/20) {
-  border-color: rgba(24, 46, 33, 0.22) !important;
-}
-
-/* Legacy indigo tints were informational, not actions: keep violet for actions only. */
-.parite-shell .bg-indigo-500\/10,
-.parite-shell .bg-indigo-950\/30 {
-  background-color: var(--color-wash-beige) !important;
-}
-
-.parite-shell .border-indigo-500\/20,
-.parite-shell .border-indigo-500\/35,
-.parite-shell .border-indigo-900\/30 {
-  border-color: rgba(24, 46, 33, 0.22) !important;
-}
-
-/* Text inside a filled control follows the control, not the legacy dark-theme remap. */
-.parite-shell :is(.bg-indigo-600, .bg-emerald-600, .bg-\[var\(--color-action\)\], .bg-\[var\(--color-positive\)\], .bg-\[var\(--color-negative\)\], .bg-rose-600) :is(.text-white, .text-slate-950, .text-slate-100, .text-slate-200, .text-slate-300) {
-  color: inherit !important;
-}
-
-:is(button, a)[class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]),
-:is(button, a).bg-emerald-600,
-:is(button, a).bg-\[var\(--color-action\)\],
-:is(button, a).bg-rose-600,
-:is(button, a).bg-\[var\(--color-negative\)\] {
+:is(button, a):is(.bg-\[var\(--color-action\)\], .bg-\[var\(--color-forest\)\], .bg-\[var\(--color-negative\)\]) {
   transition: background-color 120ms ease;
 }
 
-:is(button, a).bg-indigo-600:not(:disabled):hover,
-:is(button, a).bg-emerald-600:not(:disabled):hover,
 :is(button, a).bg-\[var\(--color-action\)\]:not(:disabled):hover {
-  background-color: var(--color-action-strong) !important;
+  background-color: var(--color-action-strong);
 }
 
-:is(button, a)[class*="bg-indigo-600"]:not(:disabled):active,
-:is(button, a).bg-emerald-600:not(:disabled):active,
-:is(button, a).bg-\[var\(--color-action\)\]:not(:disabled):active,
-:is(button, a).bg-\[var\(--color-negative\)\]:not(:disabled):active {
+:is(button, a):is(.bg-\[var\(--color-action\)\], .bg-\[var\(--color-forest\)\], .bg-\[var\(--color-negative\)\]):not(:disabled):active {
   transform: translateY(1px);
 }
 

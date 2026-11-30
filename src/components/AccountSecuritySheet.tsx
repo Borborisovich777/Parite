@@ -59,7 +59,7 @@ const PasswordField: React.FC<PasswordFieldProps> = ({
     <div>
       <label
         htmlFor={id}
-        className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500"
+        className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]"
       >
         {label}
       </label>
@@ -74,7 +74,7 @@ const PasswordField: React.FC<PasswordFieldProps> = ({
           disabled={disabled}
           minLength={minLength}
           required
-          className="min-h-12 w-full rounded-2xl border border-slate-700 bg-[#121418] px-3 py-2 pr-12 text-sm text-white outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
+          className="min-h-12 w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-app-background)] px-3 py-2 pr-12 text-sm text-[var(--color-text)] outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
         />
         <button
           type="button"
@@ -82,7 +82,7 @@ const PasswordField: React.FC<PasswordFieldProps> = ({
           disabled={disabled}
           aria-label={isVisible ? `Hide ${label.toLocaleLowerCase()}` : `Show ${label.toLocaleLowerCase()}`}
           aria-pressed={isVisible}
-          className="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center rounded-r-2xl text-slate-500 hover:text-slate-200 disabled:cursor-default"
+          className="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center rounded-r-2xl text-[var(--color-muted)] hover:text-[var(--color-text)] disabled:cursor-default"
         >
           {isVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
@@ -330,24 +330,24 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
         aria-modal="true"
         aria-labelledby="account-security-title"
         tabIndex={-1}
-        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:rounded-3xl"
+        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[var(--color-border)] bg-[var(--color-app-background)] shadow-2xl animate-slide-up md:rounded-3xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] px-5 py-4">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               Your account
             </p>
-            <h2 id="account-security-title" className="mt-1 font-display text-lg font-bold text-white">
+            <h2 id="account-security-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
               Email & password
             </h2>
-            <p className="mt-1 break-all text-xs text-slate-500">{currentEmail}</p>
+            <p className="mt-1 break-all text-xs text-[var(--color-muted)]">{currentEmail}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={isBusy}
             data-account-autofocus
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-slate-800 bg-[#1a1d23] text-slate-400 hover:text-white disabled:cursor-default disabled:opacity-60"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] hover:text-[var(--color-text)] disabled:cursor-default disabled:opacity-60"
             aria-label="Close account security"
           >
             <X className="h-5 w-5" />
@@ -355,9 +355,9 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
         </div>
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 no-scrollbar sm:px-5 sm:py-5">
-          <div className="flex items-start gap-3 rounded-2xl border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-3">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" />
-            <p className="text-[11px] leading-relaxed text-slate-300">
+          <div className="flex items-start gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-wash-beige)] px-3.5 py-3">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-positive)]" />
+            <p className="text-[11px] leading-relaxed text-[var(--color-text)]">
               Changes apply only to your signed-in account. Your groups, expenses, roles, and member history stay linked to the same account ID.
             </p>
           </div>
@@ -373,15 +373,15 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
 
           <form
             onSubmit={handleEmailSubmit}
-            className="rounded-3xl border border-slate-800 bg-[#1a1d23] p-4"
+            className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
           >
             <div className="flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-300">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--color-wash-beige)] text-[var(--color-positive)]">
                 <AtSign className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-bold text-white">Change email</h3>
-                <p className="text-[10px] text-slate-500">Confirmation may be required before it becomes active.</p>
+                <h3 className="text-sm font-bold text-[var(--color-text)]">Change email</h3>
+                <p className="text-[10px] text-[var(--color-muted)]">Confirmation may be required before it becomes active.</p>
               </div>
             </div>
 
@@ -389,7 +389,7 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
               <div>
                 <label
                   htmlFor="input-account-new-email"
-                  className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500"
+                  className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]"
                 >
                   New email
                 </label>
@@ -402,7 +402,7 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
                   autoComplete="email"
                   disabled={isBusy}
                   required
-                  className="min-h-12 w-full rounded-2xl border border-slate-700 bg-[#121418] px-3 py-2 text-sm text-white outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
+                  className="min-h-12 w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-app-background)] px-3 py-2 text-sm text-[var(--color-text)] outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
                   placeholder="name@example.com"
                 />
               </div>
@@ -418,12 +418,12 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
             </div>
 
             {emailError && (
-              <p role="alert" className="mt-3 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-rose-300">
+              <p role="alert" className="mt-3 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--color-negative)]">
                 {emailError}
               </p>
             )}
             {emailStatus && (
-              <p role="status" aria-live="polite" className="mt-3 flex items-start gap-2 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-emerald-200">
+              <p role="status" aria-live="polite" className="mt-3 flex items-start gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-wash-beige)] px-3 py-2.5 text-[11px] leading-relaxed text-emerald-200">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 {emailStatus}
               </p>
@@ -432,7 +432,7 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
             <button
               type="submit"
               disabled={isBusy}
-              className="mt-4 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 text-sm font-bold text-white disabled:cursor-default disabled:opacity-60"
+              className="mt-4 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)] disabled:cursor-default disabled:opacity-60"
             >
               {busyForm === 'email' ? <Loader2 className="h-4 w-4 animate-spin" /> : <AtSign className="h-4 w-4" />}
               {busyForm === 'email' ? 'Verifying account...' : 'Send email confirmation'}
@@ -441,15 +441,15 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
 
           <form
             onSubmit={handlePasswordSubmit}
-            className="rounded-3xl border border-slate-800 bg-[#1a1d23] p-4"
+            className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
           >
             <div className="flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-300">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--color-wash-beige)] text-[var(--color-positive)]">
                 <KeyRound className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-bold text-white">Change password</h3>
-                <p className="text-[10px] text-slate-500">Use at least 8 characters and keep it unique.</p>
+                <h3 className="text-sm font-bold text-[var(--color-text)]">Change password</h3>
+                <p className="text-[10px] text-[var(--color-muted)]">Use at least 8 characters and keep it unique.</p>
               </div>
             </div>
 
@@ -477,12 +477,12 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
             </div>
 
             {passwordError && (
-              <p role="alert" className="mt-3 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-rose-300">
+              <p role="alert" className="mt-3 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--color-negative)]">
                 {passwordError}
               </p>
             )}
             {passwordStatus && (
-              <p role="status" aria-live="polite" className="mt-3 flex items-start gap-2 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-emerald-200">
+              <p role="status" aria-live="polite" className="mt-3 flex items-start gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-wash-beige)] px-3 py-2.5 text-[11px] leading-relaxed text-emerald-200">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 {passwordStatus}
               </p>
@@ -491,7 +491,7 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
             <button
               type="submit"
               disabled={isBusy}
-              className="mt-4 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 text-sm font-bold text-white disabled:cursor-default disabled:opacity-60"
+              className="mt-4 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-action)] px-4 text-sm font-bold text-[var(--color-on-action)] disabled:cursor-default disabled:opacity-60"
             >
               {busyForm === 'password' ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
               {busyForm === 'password' ? 'Updating password...' : 'Update password'}

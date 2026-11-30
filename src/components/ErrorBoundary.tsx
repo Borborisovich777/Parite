@@ -26,18 +26,18 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="parite-shell min-h-screen bg-[#121418] text-slate-100 flex items-center justify-center px-5">
-          <div className="w-full max-w-sm rounded-3xl border border-slate-800 bg-[#1a1d23] p-5 text-center">
-            <h1 className="text-lg font-bold font-display text-white">
+        <div className="parite-shell min-h-screen bg-[var(--color-app-background)] text-[var(--color-text)] flex items-center justify-center px-5">
+          <div className="w-full max-w-sm rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-center">
+            <h1 className="text-lg font-bold font-display text-[var(--color-text)]">
               Something went wrong
             </h1>
-            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+            <p className="text-xs text-[var(--color-muted)] mt-2 leading-relaxed">
               Parité hit a screen error. Reload the app and try again.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-4 w-full min-h-11 rounded-2xl bg-indigo-600 text-slate-950 text-sm font-bold cursor-pointer"
+              className="mt-4 w-full min-h-11 rounded-2xl bg-[var(--color-action)] text-[var(--color-on-action)] text-sm font-bold cursor-pointer"
             >
               Reload
             </button>
