@@ -210,16 +210,31 @@ Do not add service role keys or database passwords to Vercel for this frontend a
 
 ## Verification Commands
 
+GitHub Actions runs the type checks, unit tests and production build below on every pull request and every push to `main` (`.github/workflows/checks.yml`).
+
 Run TypeScript checks:
 
 ```bash
 npm run lint
 ```
 
+Run unit tests:
+
+```bash
+npm test
+```
+
 Run a production build:
 
 ```bash
 npm run build
+```
+
+Run the receipt function's type check and tests (Deno 2), from `supabase/functions/extract-receipt`:
+
+```bash
+deno task check
+deno task test
 ```
 
 Search for accidental direct table calls:
