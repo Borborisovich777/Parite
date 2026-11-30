@@ -165,7 +165,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
       >
         <div className="app-header-safe header-wash flex items-start justify-between gap-3 border-b border-[var(--color-border)] px-4 pb-4">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               Current group
             </p>
             <h2
@@ -194,7 +194,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
 
         <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3.5 py-4">
           <section className="parite-card shrink-0 p-4">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+            <p className="eyebrow-hand mb-3 text-[10px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
               Signed in as
             </p>
             <div className="flex items-center gap-3">

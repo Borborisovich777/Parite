@@ -89,7 +89,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
     <div className={`flex flex-col gap-5 px-4 pb-24 pt-5 md:px-6 md:pb-6 lg:px-8 ${isAvatarPickerOpen ? '' : 'animate-fade-in'}`}>
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+          <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
             {trip.name}
           </p>
           <h1 className="mt-1 text-2xl font-bold font-display text-[var(--color-text)] tracking-tight">
@@ -116,7 +116,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
               <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             </button>
           )}
-          <span className="rounded-full border border-[var(--color-border)] bg-white px-3 py-1.5 text-[10px] font-bold text-[var(--color-positive)] shadow-sm">
+          <span className="rounded-xl border border-[var(--color-border)] bg-white px-3 py-1.5 text-[10px] font-bold text-[var(--color-positive)] shadow-sm">
             {approvedMembers.length} active
           </span>
         </div>
@@ -169,7 +169,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
           >
             Requests
             {pendingRequestCount > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--color-negative)] px-1 text-[8px] font-bold text-[#fff]">
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1 text-[8px] font-bold text-[#fff]">
                 {pendingRequestCount}
               </span>
             )}
@@ -234,7 +234,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                       title="Customize your avatar"
                     >
                       <MemberAvatar member={member} size="md" />
-                      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[var(--color-positive)] text-[#fff] shadow-sm">
+                      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-xl border-2 border-white bg-[var(--color-positive)] text-[#fff] shadow-sm">
                         <Pencil className="h-2.5 w-2.5" strokeWidth={2.6} />
                       </span>
                     </button>
@@ -347,7 +347,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                   </h2>
                   <p className="mt-1 text-[10px] text-[var(--color-muted)]">Approve people who used this group's invite link, QR, or manual code.</p>
                 </div>
-                <span className="rounded-full bg-[var(--color-positive-soft)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-positive)]">
+                <span className="rounded-xl bg-[var(--color-positive-soft)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-positive)]">
                   {pendingRequests.length}
                 </span>
               </div>
@@ -415,7 +415,7 @@ export const MembersTab: React.FC<MembersTabProps> = ({
                   </h2>
                   <p className="mt-1 text-[10px] text-[var(--color-muted)]">Approve an account before it can join any group.</p>
                 </div>
-                <span className="rounded-full bg-[var(--color-positive-soft)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-positive)]">
+                <span className="rounded-xl bg-[var(--color-positive-soft)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-positive)]">
                   {accountRequests.length}
                 </span>
               </div>

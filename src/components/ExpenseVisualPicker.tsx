@@ -152,7 +152,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
         aria-describedby={descriptionId}
         className="flex max-h-[82dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-black/10 bg-[var(--color-surface)] text-[var(--color-text)] shadow-[0_-18px_55px_rgba(31,41,55,0.22)] md:max-h-[780px] md:rounded-[28px]"
       >
-        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-slate-300 md:hidden" />
+        <div className="mx-auto mt-2.5 h-1 w-10 rounded-xl bg-slate-300 md:hidden" />
 
         <header className="flex items-start justify-between gap-4 border-b border-black/10 px-5 pb-4 pt-3 md:pt-5">
           <div>
@@ -167,10 +167,10 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             ref={closeButtonRef}
             type="button"
             onClick={() => setIsOpen(false)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-slate-600 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white text-slate-600 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
             aria-label="Close icon picker"
           >
-            <X size={19} weight="bold" aria-hidden="true" />
+            <X size={19} weight="bold" aria-hidden="true" className="sketchy-icon" />
           </button>
         </header>
 
@@ -190,7 +190,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
                     </p>
                   </div>
                   <span
-                    className="rounded-full border px-2 py-1 text-[10px] font-bold"
+                    className="rounded-xl border px-2 py-1 text-[10px] font-bold"
                     style={{
                       backgroundColor: category.palette.surface,
                       borderColor: category.palette.border,
@@ -223,7 +223,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
                       >
                         {isSelected && (
                           <span
-                            className="absolute right-1.5 top-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full"
+                            className="absolute right-1.5 top-1.5 inline-flex h-4 w-4 items-center justify-center rounded-xl"
                             style={{
                               backgroundColor: category.palette.foreground,
                               color: '#ffffff',
@@ -286,7 +286,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             {resolvedVisual.label}
           </span>
           <span
-            className="mt-1 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold"
+            className="mt-1 inline-flex rounded-xl border px-2 py-0.5 text-[10px] font-bold"
             style={{
               backgroundColor: resolvedCategory.palette.surface,
               borderColor: resolvedCategory.palette.border,
@@ -296,8 +296,8 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
             {resolvedCategory.label}
           </span>
         </span>
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-          <CaretRight size={18} weight="bold" aria-hidden="true" />
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+          <CaretRight size={18} weight="bold" aria-hidden="true" className="sketchy-icon" />
         </span>
       </button>
 
@@ -331,7 +331,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
                   onClick={() => chooseVisual(visual.id)}
                   disabled={disabled}
                   aria-pressed={isSelected}
-                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border bg-white py-1 pl-1 pr-3 text-xs font-semibold text-slate-700 transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:opacity-55"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border bg-white py-1 pl-1 pr-3 text-xs font-semibold text-slate-700 transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)] disabled:opacity-55"
                   style={{
                     borderColor: isSelected
                       ? category.palette.foreground

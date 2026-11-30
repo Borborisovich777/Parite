@@ -493,8 +493,8 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
           </p>
 
           {step.targetLabel && (
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-action)]/20 bg-[var(--color-positive-soft)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-positive)]">
-              <span className="guided-tour-mini-tap h-2 w-2 rounded-full bg-[var(--color-action)]" aria-hidden="true" />
+            <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--color-action)]/20 bg-[var(--color-positive-soft)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-positive)]">
+              <span className="guided-tour-mini-tap h-2 w-2 rounded-xl bg-[var(--color-action)]" aria-hidden="true" />
               {highlightRect ? step.targetLabel : `${step.targetLabel} is not available on this screen`}
             </div>
           )}

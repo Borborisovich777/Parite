@@ -161,7 +161,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
       <div className="header-wash border-b border-[var(--color-border)] px-4 py-4 md:px-5 md:py-5">
         <div className="flex flex-col items-start gap-3 min-[380px]:flex-row min-[380px]:justify-between">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               {copy.eyebrow}
             </p>
             <h3
@@ -175,7 +175,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
             </p>
           </div>
           <span
-            className={`inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[10px] font-bold ${statusTone}`}
+            className={`inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-[10px] font-bold ${statusTone}`}
           >
             {tripStatus === 'closed' ? (
               <LockKeyhole className="h-3.5 w-3.5" />
@@ -213,7 +213,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
           </div>
 
           <div
-            className="mt-3 h-2.5 overflow-hidden rounded-full bg-[var(--color-surface-soft)]"
+            className="mt-3 h-2.5 overflow-hidden rounded-xl bg-[var(--color-surface-soft)]"
             role="progressbar"
             aria-label="Group closeout approvals"
             aria-valuemin={0}
@@ -222,7 +222,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
             aria-valuetext={`${approvalCount} of ${memberCount} member approvals received`}
           >
             <div
-              className="h-full rounded-full bg-[var(--color-positive)] transition-[width] duration-300"
+              className="h-full rounded-xl bg-[var(--color-positive)] transition-[width] duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -267,7 +267,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
               <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
                 Waiting for approval
               </p>
-              <span className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-full bg-[var(--color-surface-soft)] px-2 font-mono text-[10px] font-bold text-[var(--color-text)]">
+              <span className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-xl bg-[var(--color-surface-soft)] px-2 font-mono text-[10px] font-bold text-[var(--color-text)]">
                 {outstandingMembers.length}
               </span>
             </div>

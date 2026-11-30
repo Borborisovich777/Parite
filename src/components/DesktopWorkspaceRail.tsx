@@ -94,7 +94,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
       <div className="border-b border-[var(--color-border)] px-4 pb-4 pt-5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               Current group
             </p>
             <h2 className="mt-1 line-clamp-2 font-display text-lg font-bold leading-tight tracking-tight text-[var(--color-text)]">
@@ -102,7 +102,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
             </h2>
           </div>
           <span
-            className={`mt-0.5 inline-flex shrink-0 rounded-full border px-2 py-1 font-mono text-[9px] font-bold uppercase ${
+            className={`mt-0.5 inline-flex shrink-0 rounded-xl border px-2 py-1 font-mono text-[9px] font-bold uppercase ${
               tripStatus === 'active'
                 ? 'border-[var(--color-positive)]/20 bg-[var(--color-positive-soft)] text-[var(--color-positive)]'
                 : tripStatus === 'closing'
@@ -150,7 +150,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
               <span className="min-w-0 flex-1 truncate">{tab.label}</span>
               {badgeCount > 0 && (
                 <span
-                  className="inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-negative)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-white"
+                  className="inline-flex min-w-5 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-white"
                   aria-label={`${badgeCount} pending ${badgeCount === 1 ? 'request' : 'requests'}`}
                 >
                   {badgeCount > 99 ? '99+' : badgeCount}

@@ -373,7 +373,7 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
       >
         <header className="app-header-safe header-wash flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] px-4 pb-4 sm:px-5">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               {mode === 'closeout' ? 'Group closeout' : 'Workspace settings'}
             </p>
             <h2
@@ -489,7 +489,7 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="inline-flex min-h-7 shrink-0 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-soft)] px-2.5 font-mono text-[10px] font-bold uppercase text-[var(--color-muted)]">
+              <span className="inline-flex min-h-7 shrink-0 items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-soft)] px-2.5 font-mono text-[10px] font-bold uppercase text-[var(--color-muted)]">
                 {tripStatus}
               </span>
             </div>

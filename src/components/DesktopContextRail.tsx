@@ -147,7 +147,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
       <section className="header-wash overflow-hidden rounded-3xl border border-[var(--color-border)] p-4 shadow-[var(--shadow-card)]">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               Current group
             </p>
             <h2
@@ -161,7 +161,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
             </p>
           </div>
           <span
-            className={`inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[10px] font-bold ${status.tone}`}
+            className={`inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-[10px] font-bold ${status.tone}`}
           >
             <StatusIcon className="h-3.5 w-3.5" />
             {status.label}
@@ -239,7 +239,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
         className="parite-card p-3"
         aria-label="Expense workspace shortcuts"
       >
-        <p className="px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+        <p className="eyebrow-hand px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
           Shortcuts
         </p>
         <div className="flex flex-col gap-1.5">
@@ -287,7 +287,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
             </span>
             {safePendingRequestsCount > 0 ? (
               <span
-                className="flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-negative)] px-1.5 font-mono text-[9px] font-bold text-white"
+                className="flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-xl bg-[var(--color-negative)] px-1.5 font-mono text-[9px] font-bold text-white"
                 aria-label={`${safePendingRequestsCount} pending member ${
                   safePendingRequestsCount === 1 ? 'request' : 'requests'
                 }`}

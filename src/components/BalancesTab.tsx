@@ -3,7 +3,7 @@ import { Trip, Member, Expense, ExpenseSplit, Settlement, ExchangeRate } from '.
 import { calculateOpenMemberBalances, calculateSettlementRecommendations } from '../lib/calculations';
 import { formatDisplayMoney, getMemberDisplayCurrency } from '../lib/exchangeRates';
 import { CheckCircle2, Clock, History, RotateCcw, Scale } from 'lucide-react';
-import { DoodleCoins } from './NaiveDoodles';
+import { DoodleCoins, DoodleScale } from './NaiveDoodles';
 import { getMemberSettlementTotals } from '../lib/memberInsights';
 import { MemberAvatar } from './MemberAvatar';
 
@@ -74,7 +74,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
   return (
     <div className="flex flex-col gap-5 px-4 pb-24 pt-5 animate-fade-in md:px-6 md:pb-6 lg:px-8">
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+        <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
           {trip.name}
         </p>
         <h1 className="mt-1 text-2xl font-bold font-display text-[var(--color-text)] tracking-tight">
@@ -87,9 +87,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
 
       <section className="header-wash flex items-center justify-between gap-4 rounded-3xl border border-[var(--color-border)] px-4 py-4 shadow-[var(--shadow-card)]">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-[var(--color-positive)] shadow-sm">
-            <Scale className="h-5 w-5" strokeWidth={2.4} />
-          </span>
+          <DoodleScale className="h-12 w-14 shrink-0 text-[var(--color-text)]" />
           <div className="min-w-0">
             <p className={`text-sm font-bold ${
               currentNetBalance < -0.01 ? 'text-[var(--color-negative)]' : 'text-[var(--color-positive)]'
@@ -122,7 +120,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
               <h2 className="text-sm font-bold text-[var(--color-text)]">Everyone's balance</h2>
               <p className="mt-0.5 text-[10px] text-[var(--color-muted)]">Tap a person for their breakdown</p>
             </div>
-            <span className="rounded-full border border-[var(--color-positive)]/15 bg-[var(--color-positive-soft)] px-2.5 py-1 text-[10px] font-mono font-bold text-[var(--color-positive)]">
+            <span className="rounded-xl border border-[var(--color-positive)]/15 bg-[var(--color-positive-soft)] px-2.5 py-1 text-[10px] font-mono font-bold text-[var(--color-positive)]">
               {trip.base_currency}
             </span>
           </div>
@@ -228,7 +226,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
         >
           To settle
           {recommendations.length > 0 && (
-            <span className="ml-1.5 rounded-full bg-[var(--color-negative)] px-1.5 text-[9px] text-[#fff]">
+            <span className="ml-1.5 rounded-xl bg-[var(--color-negative)] px-1.5 text-[9px] text-[#fff]">
               {recommendations.length}
             </span>
           )}
@@ -248,7 +246,7 @@ export const BalancesTab: React.FC<BalancesTabProps> = ({
         >
           Settlement history
           {settlementHistoryList.length > 0 && (
-            <span className="ml-1.5 rounded-full bg-white px-1.5 text-[9px] text-[var(--color-muted)]">
+            <span className="ml-1.5 rounded-xl bg-white px-1.5 text-[9px] text-[var(--color-muted)]">
               {settlementHistoryList.length}
             </span>
           )}

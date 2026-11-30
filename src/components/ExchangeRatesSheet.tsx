@@ -282,7 +282,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-4">
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
+            <p className="eyebrow-hand text-[10px] uppercase tracking-wider font-bold text-slate-500">
               Exchange rates
             </p>
             <h2 id={headingId} className="text-lg font-bold text-white font-display truncate">

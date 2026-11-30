@@ -789,7 +789,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           ref={closeButtonRef}
           type="button"
           onClick={closeFlow}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white text-slate-600 transition active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-slate-600 transition active:scale-95"
           aria-label="Close receipt import"
         >
           <X className="h-5 w-5" />
@@ -1156,7 +1156,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                     <h3 className="text-sm font-bold text-slate-900">Live item totals</h3>
                     <p className="mt-0.5 text-[11px] text-slate-500">{liveItemTotals.assignedCount} of {items.length} items assigned</p>
                   </div>
-                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${liveItemTotals.assignedCount === items.length ? 'bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'bg-[#fff1d7] text-[#7b5719]'}`}>
+                  <span className={`rounded-xl px-2.5 py-1 text-[10px] font-bold ${liveItemTotals.assignedCount === items.length ? 'bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'bg-[#fff1d7] text-[#7b5719]'}`}>
                     {liveItemTotals.assignedCount === items.length ? 'Ready' : 'Incomplete'}
                   </span>
                 </div>

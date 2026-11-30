@@ -334,7 +334,7 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
               Your account
             </p>
             <h2 id="account-security-title" className="mt-1 font-display text-lg font-bold text-white">

@@ -34,7 +34,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       </button>
 
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-[var(--color-positive)]">
+        <p className="eyebrow-hand text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-[var(--color-positive)]">
           Parité group
         </p>
         <h1 className="mt-1 truncate font-display text-[17px] font-bold leading-tight text-[var(--color-text)]">
@@ -42,7 +42,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         </h1>
       </div>
 
-      <div className="currency-tag shrink-0 rounded-full px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--color-positive)]">
+      <div className="currency-tag shrink-0 rounded-xl px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--color-positive)]">
         {statusLabel}
       </div>
     </header>

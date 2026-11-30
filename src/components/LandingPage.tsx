@@ -120,7 +120,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           type="button"
           onClick={onGetStartedClick}
           aria-controls="auth-card"
-          className="min-h-11 rounded-full bg-[var(--color-action)] px-4 text-xs font-bold focus:outline-none sm:px-5 sm:text-sm"
+          className="min-h-11 rounded-xl bg-[var(--color-action)] px-4 text-xs font-bold focus:outline-none sm:px-5 sm:text-sm"
         >
           Get started free
         </button>
@@ -158,14 +158,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 onClick={onGetStartedClick}
                 aria-controls="auth-card"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--color-action)] px-6 text-sm font-bold focus:outline-none"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[var(--color-action)] px-6 text-sm font-bold focus:outline-none"
               >
                 Create your group
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <a
                 href="#product"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full border-[1.5px] border-[var(--color-outline)] bg-[var(--color-surface)] px-6 text-sm font-bold text-[var(--color-text)] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border-[1.5px] border-[var(--color-outline)] bg-[var(--color-surface)] px-6 text-sm font-bold text-[var(--color-text)] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
               >
                 See Parité in action
               </a>
