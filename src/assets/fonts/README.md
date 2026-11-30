@@ -1,12 +1,15 @@
 # Fonts
 
-Inter, JetBrains Mono and Outfit are self-hosted from Google Fonts (Inter v20,
-JetBrains Mono v24, Outfit v15) under the SIL Open Font License 1.1. Each
-`*.woff2` file is the variable font for one unicode subset, exactly as Google
-serves it. `src/fonts.css` declares them, and `index.html` preloads
-`inter-latin.woff2` and `outfit-latin.woff2`.
+Self-hosted Google Fonts (Inter, JetBrains Mono, Outfit, Fraunces and Caveat) under
+the SIL Open Font License 1.1. Each `*.woff2` file is the variable font for one unicode
+subset, exactly as Google serves it to desktop Chrome on macOS.
 
-To update, fetch
-`https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&family=Outfit:wght@700&display=swap`
-with a current browser user agent, replace the files, and copy the new
-`unicode-range` values into `src/fonts.css`.
+Do not edit these files or `src/fonts.css` by hand. Change `FONTS` in
+`scripts/self-host-fonts.mjs` and run `npm run fonts`; it downloads the files, rewrites
+`src/fonts.css` and removes files that are no longer listed.
+
+`index.html` preloads `inter-latin.woff2` and `outfit-latin.woff2`, the fonts used above
+the fold on the landing page. Fraunces and Caveat are declared for the upcoming restyle
+and are not downloaded until the UI uses them. When Fraunces replaces Outfit, remove the
+Outfit entry from `FONTS`, run `npm run fonts`, and change the second preload to
+`fraunces-latin.woff2`.

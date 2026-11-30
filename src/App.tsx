@@ -2144,7 +2144,7 @@ function PariteApp() {
         {/* If the workspace chunk is still downloading, keep showing the session loading screen. */}
         <Suspense
           fallback={(
-            <div className="no-scrollbar flex min-h-0 flex-1 flex-col select-text bg-[#121418] overflow-y-auto">
+            <div className="no-scrollbar flex min-h-0 flex-1 flex-col select-text overflow-y-auto">
               {renderCenteredMessage('Loading Parité', 'Restoring your account session.')}
             </div>
           )}
