@@ -26,7 +26,7 @@ Parité is a mobile-first trip expense splitting app built with React, Vite, Typ
 
 - Node.js and npm.
 - A Supabase project.
-- A deployment target such as Vercel.
+- A Cloudflare account for hosting (the site runs on Cloudflare Workers).
 
 Check local versions:
 
@@ -184,29 +184,39 @@ first signup becomes the initial admin.
 
 For local testing, disabling email confirmations can make sign-up faster. For production, choose the email confirmation policy you want and test the sign-up flow with that setting enabled.
 
-## Vercel Deployment
+## Cloudflare Deployment
 
-1. Connect the GitHub repository to Vercel.
-2. Add environment variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-   - `VITE_ACCOUNT_APPROVAL_MODE=required` after migrations `202607170001` and `202607170002` are applied and verified
-3. Use build command:
+Production runs at https://parite.xyz on Cloudflare Workers static assets. The Worker is named `parite` in `wrangler.jsonc`; it serves the built `dist` folder, and paths that are not files fall back to `index.html` (`"not_found_handling": "single-page-application"`).
+
+Cloudflare Workers Builds is connected to this GitHub repository:
+
+- Every push to `main`, such as a merged pull request, runs `npm run build` and deploys parite.xyz within a few minutes.
+- Every pull request gets a build check, shown as **Workers Builds: parite**.
+
+Set the frontend's variables as build variables of the `parite` Worker in the Cloudflare dashboard, in its Workers Builds settings. Vite writes them into the bundle at build time, so rebuild after changing one:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_ACCOUNT_APPROVAL_MODE=required` after migrations `202607170001` and `202607170002` are applied and verified
+- `VITE_RECEIPT_IMPORT_ENABLED=true` only after the receipt function is deployed (see Optional Receipt Import)
+
+To deploy by hand from a machine signed in to the Cloudflare account (`npx wrangler login`):
 
 ```bash
-npm run build
+npm run deploy
 ```
 
-4. Use output directory:
+To run the production build locally on the Workers runtime:
 
-```txt
-dist
+```bash
+npm run preview
 ```
 
-5. Deploy and open the production URL.
-6. Set the Supabase Auth Site URL to the deployed domain and add that domain to the allowed Redirect URLs. Password-reset links return users to the same Parité URL that requested the reset.
+Response headers are set in `public/_headers`: files in `/assets` have content-hashed names and are cached for a year, `index.html` is revalidated on every visit, and `/promo` images are cached for a day.
 
-Do not add service role keys or database passwords to Vercel for this frontend app.
+Set the Supabase Auth Site URL to the deployed domain and add that domain to the allowed Redirect URLs. Password-reset links return users to the same Parité URL that requested the reset.
+
+Do not add service role keys or database passwords to the Cloudflare build variables: everything in a `VITE_` variable ends up in the public bundle.
 
 ## Verification Commands
 
@@ -283,7 +293,7 @@ For compatibility, a legacy `tripbalance_active_member_id` value is copied once 
 - Keep screenshots, receipt photos, browser sessions, and financial exports out of Git.
 - Apply migration `202609080001_private_balance_helpers.sql` to remove direct browser access to internal balance and group-statistic helpers.
 - The frontend uses only the Supabase anon key.
-- Never expose `SUPABASE_SERVICE_ROLE_KEY` in Vite, Vercel, browser code, logs, or screenshots.
+- Never expose `SUPABASE_SERVICE_ROLE_KEY` in Vite, Cloudflare build variables, browser code, logs, or screenshots.
 - Do not commit `.env.local`.
 - Do not place database passwords in frontend environment variables.
 - The frontend uses RPC-driven access and does not call `supabase.from(...)` directly.
@@ -376,7 +386,7 @@ the account-access RPC ever becomes unavailable.
 
 If create/join/load fails after deployment, check:
 
-- Vercel env vars are set and redeployed.
+- The Cloudflare build variables are set, and the site was rebuilt after they changed.
 - `.env.local` is present for local development.
 - Supabase Auth settings allow your test flow.
 - The current migration path has been applied.
