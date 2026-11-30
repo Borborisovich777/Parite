@@ -2120,7 +2120,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
               )}
             </div>
 
-            {blockingSettlements(detailExpense, settlements).length > 0 && <div className="max-h-48 shrink-0 overflow-y-auto border-t border-black/10 bg-[#fff4dd] p-3 text-xs text-slate-700">
+            {blockingSettlements(detailExpense, settlements).length > 0 && <div className="max-h-48 shrink-0 overflow-y-auto border-t border-black/10 bg-[var(--color-ochre-soft)] p-3 text-xs text-[var(--color-ochre-ink)]">
               <p className="font-bold">Editing is locked by recorded repayments</p>
               <p className="mt-1">This expense was added before these repayments. Date and notes corrections are also locked to protect settled accounting. Review the history before making a correction.</p>
               {blockingSettlements(detailExpense, settlements).map(item => <button key={item.id} type="button" className="mt-2 block min-h-9 text-left font-semibold underline" onClick={() => onOpenSettlement(item.id)}>

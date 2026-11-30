@@ -260,7 +260,7 @@ export const InviteShareCard: React.FC<InviteShareCardProps> = ({
                 level="M"
                 marginSize={4}
                 bgColor="#ffffff"
-                fgColor="#17211d"
+                fgColor="#182e21"
                 title={`QR code to join ${groupName}`}
                 className="block h-auto max-w-full"
               />

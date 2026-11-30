@@ -993,7 +993,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               )}
 
               {warnings.length > 0 && (
-                <section className="rounded-[24px] border border-[#e8b65c]/50 bg-[#fff7df] p-4 text-xs text-[#6b4b16]">
+                <section className="rounded-[24px] border border-[var(--color-ochre)] bg-[var(--color-ochre-soft)] p-4 text-xs text-[var(--color-ochre-ink)]">
                   <div className="flex items-center gap-2 font-bold"><AlertCircle className="h-4 w-4" />Needs check</div>
                   <ul className="mt-2 list-disc space-y-1 pl-5">{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>
                 </section>
@@ -1115,7 +1115,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
 
               <section
                 aria-live="polite"
-                className={`rounded-[24px] border p-4 text-xs ${reviewReconciliation?.differenceMinor === 0 && reviewReconciliation.subtotalDifferenceMinor === 0 ? 'border-[var(--color-positive)]/50 bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'border-[#e8b65c]/50 bg-[#fff7df] text-[#6b4b16]'}`}
+                className={`rounded-[24px] border p-4 text-xs ${reviewReconciliation?.differenceMinor === 0 && reviewReconciliation.subtotalDifferenceMinor === 0 ? 'border-[var(--color-positive)]/50 bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'border-[var(--color-ochre)]/50 bg-[var(--color-ochre-soft)] text-[var(--color-ochre-ink)]'}`}
               >
                 <div className="flex items-center justify-between gap-3 font-bold">
                   <span>Receipt reconciliation</span>
@@ -1156,7 +1156,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                     <h3 className="text-sm font-bold text-slate-900">Live item totals</h3>
                     <p className="mt-0.5 text-[11px] text-slate-500">{liveItemTotals.assignedCount} of {items.length} items assigned</p>
                   </div>
-                  <span className={`rounded-xl px-2.5 py-1 text-[10px] font-bold ${liveItemTotals.assignedCount === items.length ? 'bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'bg-[#fff1d7] text-[#7b5719]'}`}>
+                  <span className={`rounded-xl px-2.5 py-1 text-[10px] font-bold ${liveItemTotals.assignedCount === items.length ? 'bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'bg-[var(--color-ochre-soft)] text-[var(--color-ochre-ink)]'}`}>
                     {liveItemTotals.assignedCount === items.length ? 'Ready' : 'Incomplete'}
                   </span>
                 </div>
