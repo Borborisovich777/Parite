@@ -354,7 +354,7 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
     || busyAction?.startsWith('export-') === true;
 
   return (
-    <div className="fixed inset-0 z-[55] flex justify-end md:p-6">
+    <div className="fixed inset-0 z-[55] flex justify-end">
       <button
         type="button"
         className="absolute inset-0 cursor-default bg-[var(--color-text)]/45 backdrop-blur-[2px]"
@@ -369,11 +369,11 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-10 flex h-full min-h-0 w-full max-w-[620px] flex-col overflow-hidden border-l border-[var(--color-border)] bg-[var(--color-app-background)] shadow-[var(--shadow-sheet)] animate-slide-up md:max-h-[calc(100dvh-3rem)] md:rounded-[28px] md:border"
+        className="relative z-10 flex h-full min-h-0 w-full max-w-[620px] flex-col overflow-hidden border-l border-[var(--color-border)] bg-[var(--color-app-background)] shadow-[var(--shadow-sheet)] animate-slide-up"
       >
         <header className="app-header-safe header-wash flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] px-4 pb-4 sm:px-5">
           <div className="min-w-0">
-            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
               {mode === 'closeout' ? 'Group closeout' : 'Workspace settings'}
             </p>
             <h2

@@ -161,7 +161,7 @@ export const CloseoutProgressCard: React.FC<CloseoutProgressCardProps> = ({
       <div className="header-wash border-b border-[var(--color-border)] px-4 py-4 md:px-5 md:py-5">
         <div className="flex flex-col items-start gap-3 min-[380px]:flex-row min-[380px]:justify-between">
           <div className="min-w-0">
-            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               {copy.eyebrow}
             </p>
             <h3

@@ -1103,7 +1103,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
       {isFormOpen ? createPortal(
         <form
           noValidate onSubmit={handleFormSubmit}
-          className="parite-shell fixed inset-0 z-[70] mx-auto flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:inset-6 md:h-auto md:max-w-6xl md:overflow-hidden md:rounded-[36px] md:border md:border-black/10 md:shadow-2xl"
+          className="parite-shell fixed inset-0 z-[70] mx-auto flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:inset-6 md:h-auto md:max-w-6xl md:overflow-hidden md:rounded-3xl md:border md:border-black/10 md:shadow-2xl"
         >
           <div
             className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-black/10 bg-white/95 px-4 pb-3 pt-3 backdrop-blur md:px-6 lg:px-8"
@@ -1140,7 +1140,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             )}
 
             {isReceiptImportEnabled && !editingExpense && (
-              <section className="mx-auto mb-4 flex w-full max-w-4xl items-center gap-3 rounded-[24px] border border-[var(--color-positive)]/45 bg-[var(--color-positive-soft)] p-3 shadow-sm">
+              <section className="mx-auto mb-4 flex w-full max-w-4xl items-center gap-3 rounded-2xl border border-[var(--color-positive)]/45 bg-[var(--color-positive-soft)] p-3 shadow-sm">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--color-positive)] shadow-sm">
                   <Receipt className="h-5 w-5" />
                 </div>
@@ -1177,7 +1177,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
 
             {formStep === 'basic' ? (
               <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
-                <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <div className="grid grid-cols-[minmax(0,1fr)_96px] gap-3">
                     <div>
                       <label htmlFor="input-expense-amount" className="mb-2 block text-xs font-semibold text-slate-600">
@@ -1221,7 +1221,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   )}
                 </section>
 
-                <section className="grid grid-cols-2 gap-2 rounded-[24px] border border-black/10 bg-white p-2.5 shadow-sm">
+                <section className="grid grid-cols-2 gap-2 rounded-2xl border border-black/10 bg-white p-2.5 shadow-sm">
                   <button type="button" onClick={() => document.getElementById("select-expense-payer")?.focus()} className="flex min-w-0 items-center gap-2 rounded-2xl bg-[var(--color-positive-soft)] px-3 py-2.5 text-left">
                     <MemberAvatar member={formPayerMember} size="xs" />
                     <span className="min-w-0">
@@ -1239,7 +1239,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   </button>
                 </section>
 
-                <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <label htmlFor="input-expense-title" className="mb-2 block text-xs font-semibold text-slate-600">What was it for?</label>
                   <input
                     type="text"
@@ -1263,7 +1263,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   </div>
                 </section>
 
-                <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <label htmlFor="select-expense-payer" className="mb-2 block text-xs font-semibold text-slate-600">Paid by</label>
                   <div className="flex items-center gap-3">
                     <MemberAvatar member={formPayerMember} size="md" />
@@ -1283,7 +1283,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   </div>
                 </section>
 
-                <section id="expense-participants" tabIndex={-1} className="rounded-[24px] border border-black/10 bg-white p-4">
+                <section id="expense-participants" tabIndex={-1} className="rounded-2xl border border-black/10 bg-white p-4">
                   <h3 className="text-sm font-bold">Participants · {formSplitMethod === 'equal' ? 'Equal split' : 'Custom split'}</h3>
                   <div className={`${showCustomizeSplit ? "hidden" : "flex"} mt-3 flex-wrap gap-2`}>{approvedMembers.map(member => <button key={member.id} type="button"
                     aria-pressed={formParticipants.includes(member.id)} onClick={() => toggleParticipant(member.id)}
@@ -1292,7 +1292,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   {formParticipants.length === 0 && <p role="alert" className="text-xs text-[var(--color-negative)]">Select at least one participant</p>}
                 </section>
                 {showCustomizeSplit && splitEditor}
-                <details className="rounded-[24px] border border-black/10 bg-white p-4">
+                <details className="rounded-2xl border border-black/10 bg-white p-4">
                   <summary className="cursor-pointer text-xs font-semibold">Expense icon · Optional</summary>
                   <div className="mt-4">
                     <ExpenseVisualPicker
@@ -1303,7 +1303,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   </div>
                 </details>
 
-                <section className="flex flex-col gap-3 rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900">Service fee</h3>
@@ -1387,7 +1387,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     <div className="flex min-w-0 items-center gap-3">
                       <ExpenseIcon title={formTitle} visualId={formVisualId} size="lg" />
                       <div className="min-w-0">
-                        <p className="eyebrow-hand text-[10px] uppercase tracking-wider font-bold text-slate-500">
+                        <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
                           Preview
                         </p>
                         <h3 className="text-lg font-bold text-white truncate mt-1">{formTitle}</h3>
@@ -1734,7 +1734,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   onClick={() => {
                     submitSourceRef.current = 'save-expense';
                   }}
-                  className="min-h-12 flex-1 rounded-2xl bg-indigo-600 text-slate-950 font-bold text-sm cursor-pointer accent-glow"
+                  className="min-h-12 flex-1 rounded-2xl bg-indigo-600 text-slate-950 font-bold text-sm cursor-pointer"
                 >
                   {isSaving ? 'Saving...' : editingExpense ? 'Save changes' : 'Save expense'}
                 </button>
@@ -1757,7 +1757,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                   type="button"
                   id="btn-add-expense-tab"
                   onClick={handleOpenAddForm}
-                  className="flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-action)] text-white shadow-[0_8px_22px_rgba(79,168,137,0.3)] transition active:scale-95 md:h-auto md:min-h-11 md:w-auto md:rounded-2xl md:px-4"
+                  className="flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-action)] text-white transition active:scale-95 md:h-auto md:min-h-11 md:w-auto md:rounded-2xl md:px-4"
                   title="Add expense"
                   aria-label="Add expense"
                 >
@@ -1773,7 +1773,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
               </div>
             )}
 
-            <section className="rounded-[28px] border border-[var(--color-border)] bg-[var(--color-positive-soft)] p-4 shadow-sm">
+            <section className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-positive-soft)] p-4 shadow-sm">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[var(--color-positive)]">
@@ -1819,7 +1819,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             </section>
           </div>
 
-          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[28px] border-x border-t border-black/10 bg-white shadow-[0_-8px_28px_rgba(31,41,55,0.05)]">
+          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-3xl border-x border-t border-black/10 bg-white">
             <div className="flex shrink-0 gap-2 border-b border-black/10 bg-white px-4 py-3 md:px-6 lg:px-8">
               <div className="relative min-w-0 flex-1">
                 <input
@@ -1973,7 +1973,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
 
       {detailExpense && (
         <Modal label="Expense details" onClose={() => { setFormError(null); onSetSelectedExpenseId(null); }}>
-          <div className="flex max-h-[85dvh] min-h-0 w-full max-w-sm flex-col overflow-hidden rounded-[24px] border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-w-xl">
+          <div className="flex max-h-[85dvh] min-h-0 w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-w-xl">
             <div className="flex shrink-0 items-center justify-between border-b border-slate-800 px-5 py-4">
               <h3 className="text-sm font-bold text-white font-display">Expense details</h3>
               <button

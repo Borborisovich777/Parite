@@ -1573,7 +1573,7 @@ function PariteApp() {
           onSubmit={handleAuthSubmit}
           aria-labelledby="auth-card-title"
           aria-describedby={authFeedbackId}
-          className="bg-[#1a1d23] border-[1.5px] border-[var(--color-outline)] p-5 rounded-3xl shadow-[4px_5px_0_rgba(24,46,33,0.9)] flex flex-col gap-4"
+          className="bg-[#1a1d23] border border-[var(--color-border)] p-5 rounded-2xl flex flex-col gap-4"
         >
           {joinEntrySource === 'link' && inviteInput && (
             <div
@@ -1596,7 +1596,7 @@ function PariteApp() {
           )}
 
           <div className="border-b border-slate-800 pb-3">
-            <p className="eyebrow-hand text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Parité account
             </p>
             <h2 id="auth-card-title" className="text-xl font-bold font-display text-white tracking-tight mt-1">
@@ -1767,7 +1767,7 @@ function PariteApp() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-300">
             <KeyRound className="h-5 w-5" />
           </span>
-          <p className="eyebrow-hand mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+          <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">
             Email verified
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-white">Choose a new password</h1>
@@ -1952,7 +1952,7 @@ function PariteApp() {
   };
 
   const renderActionErrorBanner = (className = '') => actionError ? (
-    <div className={`sticky top-0 z-50 w-full bg-[var(--color-negative-soft)] border-y border-[var(--color-negative)] text-[var(--color-negative)] shadow-lg ${className}`}>
+    <div className={`sticky top-0 z-50 w-full bg-[var(--color-negative-soft)] border-y border-[var(--color-negative)] text-[var(--color-negative)] ${className}`}>
       <div className="px-4 py-3 flex items-start gap-3">
         <AlertOctagon className="w-5 h-5 shrink-0 mt-0.5 text-[var(--color-text)]" />
         <span className="flex-1 text-sm font-bold leading-snug">{actionError}</span>
@@ -2078,7 +2078,7 @@ function PariteApp() {
           <main className="parite-shell mx-auto flex w-full max-w-lg flex-col gap-5">
             <header className="text-center">
               <DoodleEnvelope className="mx-auto h-20 w-24" />
-              <p className="mt-3 font-hand text-2xl leading-none text-[var(--color-violet-ink)]">
+              <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
                 Group invitation
               </p>
               <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[var(--color-text)]">
@@ -2113,8 +2113,8 @@ function PariteApp() {
 
   if (isSupabaseConfigured && !isBootstrapping && authUser && !isApprovedAccount) {
     return (
-      <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col md:p-6 items-center font-sans overflow-hidden">
-        <div className="parite-shell w-full max-w-md bg-[var(--color-app-background)] border border-slate-800/80 md:rounded-[36px] shadow-2xl overflow-hidden h-[100dvh] md:h-[calc(100dvh-3rem)] flex flex-col relative">
+      <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col items-center font-sans overflow-hidden">
+        <div className="parite-shell w-full max-w-md bg-[var(--color-app-background)] md:border-x md:border-[var(--color-border)] overflow-hidden h-[100dvh] flex flex-col relative">
           {renderAccountApprovalGate()}
         </div>
       </div>
@@ -2122,8 +2122,8 @@ function PariteApp() {
   }
 
   return (
-    <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col md:p-6 items-center select-none font-sans overflow-hidden">
-      <div className="parite-shell w-full max-w-md md:max-w-3xl lg:max-w-[1536px] bg-[var(--color-app-background)] border border-slate-800/80 md:rounded-[36px] shadow-2xl overflow-hidden h-[100dvh] md:h-[calc(100dvh-3rem)] flex flex-col relative">
+    <div className="h-[100dvh] bg-[var(--color-page-background)] flex flex-col items-center select-none font-sans overflow-hidden">
+      <div className="parite-shell w-full max-w-md md:max-w-3xl lg:max-w-[1536px] bg-[var(--color-app-background)] md:border-x md:border-[var(--color-border)] overflow-hidden h-[100dvh] flex flex-col relative">
         {/* Closed sheets render nothing, so they can wait for the workspace chunk silently. */}
         <Suspense fallback={null}>
           {authUser?.email && (

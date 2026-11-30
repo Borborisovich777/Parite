@@ -399,13 +399,13 @@ export const MemberBreakdownSheet: React.FC<MemberBreakdownSheetProps> = ({
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[92dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-w-4xl md:rounded-[28px]"
+        className="relative z-10 flex max-h-[92dvh] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:max-w-4xl md:rounded-3xl"
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <MemberAvatar member={member} size="lg" />
             <div className="min-w-0">
-              <p className="eyebrow-hand text-[10px] uppercase tracking-wider font-bold text-slate-500">
+              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">
                 Member breakdown
               </p>
               <h2 id={headingId} className="truncate text-lg font-bold text-white font-display">

@@ -9,7 +9,6 @@ const FONTS = [
   { spec: 'Inter:wght@400..700', slug: 'inter' },
   { spec: 'JetBrains+Mono:wght@400..600', slug: 'jetbrains-mono' },
   { spec: 'Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,100,1', slug: 'fraunces' },
-  { spec: 'Caveat:wght@500;700', slug: 'caveat' },
 ];
 
 // Google serves slightly different builds per platform. Everyone gets the build

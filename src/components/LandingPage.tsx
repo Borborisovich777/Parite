@@ -2,7 +2,6 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LaunchPromoVisual, ProductShowcase } from './LaunchPromoVisual';
 import {
-  DoodleArrow,
   DoodleCheck,
   DoodleCoins,
   DoodleFriends,
@@ -83,16 +82,16 @@ const faqs = [
   },
 ] as const;
 
-const eyebrowClass = 'font-hand text-[1.9rem] leading-none text-[var(--color-violet-ink)]';
+const eyebrowClass = 'text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-positive)]';
 const sectionTitleClass = 'mt-3 font-display text-3xl font-bold leading-[1.05] text-[var(--color-text)] sm:text-5xl';
-const outlinedCardClass = 'rounded-3xl border-[1.5px] border-[var(--color-outline)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]';
+const outlinedCardClass = 'rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]';
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   authCard,
   onGetStartedClick,
 }) => (
   <div className="parite-shell min-h-screen overflow-x-hidden bg-[var(--color-app-background)] text-[var(--color-text)] font-sans">
-    <header className="sticky top-0 z-30 border-b-[1.5px] border-[var(--color-outline)] bg-[var(--color-app-background)]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-app-background)]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]">
           <ParityMark className="h-10 w-10" />
@@ -102,16 +101,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </a>
 
         <nav aria-label="Landing page navigation" className="hidden items-center gap-7 text-[13px] font-bold text-[var(--color-muted)] md:flex">
-          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-wavy hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#product">
+          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-2 hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#product">
             Product
           </a>
-          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-wavy hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#why-parite">
+          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-2 hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#why-parite">
             Why Parité
           </a>
-          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-wavy hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#how-it-works">
+          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-2 hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#how-it-works">
             How it works
           </a>
-          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-wavy hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#faq">
+          <a className="rounded-lg underline-offset-[6px] hover:text-[var(--color-text)] hover:underline hover:decoration-2 hover:decoration-[var(--color-action)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]" href="#faq">
             FAQ
           </a>
         </nav>
@@ -131,7 +130,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <section className="relative mx-auto max-w-7xl px-5 pb-14 pt-9 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-24 lg:pt-16">
         <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(29rem,1.08fr)] lg:gap-14">
           <div className="max-w-3xl">
-            <p className={`inline-flex -rotate-2 items-center gap-2 ${eyebrowClass}`}>
+            <p className={`inline-flex items-center gap-2 ${eyebrowClass}`}>
               <DoodleSparkle className="h-6 w-6" />
               Parité is live
             </p>
@@ -143,13 +142,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <DoodleSquiggle />
               </span><br />
               Zero spreadsheets.
-              <span className="absolute -bottom-8 left-1 hidden -rotate-6 font-hand text-2xl font-bold leading-none text-[var(--color-violet-ink)] sm:inline-flex sm:items-start sm:gap-1" aria-hidden="true">
-                <DoodleArrow className="mt-1 h-7 w-9 -scale-x-100" />
-                we promise
-              </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:mt-12 sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:mt-8 sm:text-lg sm:leading-8">
               Parité keeps expenses, service fees, balances, and settlements clear across currencies — so the group can focus on the trip, not the math.
             </p>
 
@@ -165,7 +160,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </button>
               <a
                 href="#product"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border-[1.5px] border-[var(--color-outline)] bg-[var(--color-surface)] px-6 text-sm font-bold text-[var(--color-text)] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-[var(--color-outline)] bg-[var(--color-surface)] px-6 text-sm font-bold text-[var(--color-text)] transition-colors hover:bg-[var(--color-wash-beige)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]"
               >
                 See Parité in action
               </a>
@@ -181,7 +176,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      <section id="product" className="scroll-mt-24 border-y-[1.5px] border-dashed border-[var(--color-outline)]/40 bg-[var(--color-surface)]/70">
+      <section id="product" className="scroll-mt-24 border-y border-[var(--color-border)] bg-[var(--color-surface)]/70">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="mx-auto mb-10 max-w-3xl text-center lg:mb-14">
             <p className={eyebrowClass}>
@@ -204,7 +199,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
             <div className="max-w-xl">
-              <p className="font-hand text-[1.9rem] leading-none text-beige">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-beige">
                 Built for real groups
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] text-cream sm:text-5xl">
@@ -216,13 +211,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {features.map((feature, index) => {
+              {features.map(feature => {
                 const Doodle = feature.doodle;
 
                 return (
                   <article
                     key={feature.title}
-                    className={`rounded-3xl border-[1.5px] border-beige/40 bg-forest-soft p-5 sm:p-6 ${index % 2 === 0 ? 'sm:-rotate-[0.6deg]' : 'sm:rotate-[0.6deg]'}`}
+                    className="rounded-2xl border border-beige/25 bg-forest-soft p-5 sm:p-6"
                   >
                     <span className="block h-[4.5rem] w-[4.5rem] text-beige">
                       <Doodle className="h-full w-full" />
@@ -258,8 +253,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
               return (
                 <article key={step.title} className={`relative overflow-hidden p-6 ${outlinedCardClass}`}>
-                  <span className="absolute right-5 top-2 font-hand text-6xl font-bold leading-none text-[var(--color-action)]" aria-hidden="true">
-                    {index + 1}
+                  <span className="absolute right-6 top-5 font-display text-5xl font-bold leading-none text-beige" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className={`relative flex items-end ${step.doodleClassName}`}>
                     <Doodle className="h-full w-full" />
@@ -277,7 +272,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      <section className="border-y-[1.5px] border-dashed border-[var(--color-outline)]/40 bg-[var(--color-wash-beige)]">
+      <section className="border-y border-[var(--color-border)] bg-[var(--color-wash-beige)]">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(22rem,0.7fr)] lg:px-8 lg:py-24">
           <div className="max-w-2xl">
             <DoodleFriends className="h-28 w-44 sm:h-32 sm:w-52" />
@@ -331,13 +326,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
     </main>
 
-    <footer className="border-t-[1.5px] border-[var(--color-outline)] bg-[var(--color-surface)]/70">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)]/70">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <span className="flex items-center gap-2 font-display text-lg font-bold text-[var(--color-text)]">
           <ParityMark className="h-7 w-7" />
           Parité
         </span>
-        <span className="font-hand text-xl leading-none">Private group expenses, clear balances, calmer trips.</span>
+        <span className="text-sm font-medium">Private group expenses, clear balances, calmer trips.</span>
       </div>
     </footer>
   </div>

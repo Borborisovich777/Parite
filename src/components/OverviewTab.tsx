@@ -180,7 +180,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="header-wash order-1 rounded-3xl border border-[var(--color-border)] p-5 shadow-[var(--shadow-card)] md:p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-positive)]">
                 Your position
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--color-text)]">
@@ -211,7 +211,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             type="button"
             id="btn-overview-primary-action"
             onClick={primaryActionIsReview ? onReviewBalances : onAddExpense}
-            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] accent-glow cursor-pointer"
+            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--color-positive)] px-4 text-xs font-bold text-[#fff] cursor-pointer"
           >
             {primaryActionIsReview ? <Scale className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             {primaryActionIsReview ? 'Review balances' : 'Add an expense'}
@@ -222,7 +222,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="parite-card order-3 p-4 md:p-5 lg:order-2" aria-labelledby="overview-quick-actions-title">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
                 Shortcuts
               </p>
               <h3 id="overview-quick-actions-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
@@ -280,7 +280,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       <section className="parite-card order-2 p-4 md:p-5 lg:order-3 lg:col-span-2" aria-labelledby="overview-attention-title">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               Next steps
             </p>
             <h3 id="overview-attention-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
@@ -366,7 +366,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="parite-card overflow-hidden" aria-labelledby="overview-recent-title">
           <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-4 md:px-5">
             <div>
-              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
                 Expenses
               </p>
               <h3 id="overview-recent-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">
@@ -448,7 +448,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <section className="parite-card p-4 md:p-5" aria-labelledby="overview-group-pulse-title">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
                 Group pulse
               </p>
               <h3 id="overview-group-pulse-title" className="mt-1 font-display text-lg font-bold text-[var(--color-text)]">

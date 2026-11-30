@@ -147,7 +147,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
       <section className="header-wash overflow-hidden rounded-3xl border border-[var(--color-border)] p-4 shadow-[var(--shadow-card)]">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-positive)]">
               Current group
             </p>
             <h2
@@ -239,7 +239,7 @@ export const DesktopContextRail: React.FC<DesktopContextRailProps> = ({
         className="parite-card p-3"
         aria-label="Expense workspace shortcuts"
       >
-        <p className="eyebrow-hand px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+        <p className="px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
           Shortcuts
         </p>
         <div className="flex flex-col gap-1.5">

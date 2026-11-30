@@ -21,7 +21,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       : currentMember?.status ?? trip.base_currency;
 
   return (
-    <header className="app-header-safe header-wash sticky top-0 z-40 flex shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 pb-3.5 shadow-[0_8px_24px_rgba(40,73,60,0.05)]">
+    <header className="app-header-safe header-wash sticky top-0 z-40 flex shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 pb-3.5">
       <button
         type="button"
         id="btn-open-side-menu"
@@ -34,7 +34,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       </button>
 
       <div className="min-w-0 flex-1">
-        <p className="eyebrow-hand text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-[var(--color-positive)]">
+        <p className="text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-[var(--color-positive)]">
           Parité group
         </p>
         <h1 className="mt-1 truncate font-display text-[17px] font-bold leading-tight text-[var(--color-text)]">

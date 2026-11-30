@@ -330,11 +330,11 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
         aria-modal="true"
         aria-labelledby="account-security-title"
         tabIndex={-1}
-        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[30px] border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:rounded-[30px]"
+        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:rounded-3xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
           <div className="min-w-0">
-            <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
               Your account
             </p>
             <h2 id="account-security-title" className="mt-1 font-display text-lg font-bold text-white">

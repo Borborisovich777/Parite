@@ -774,7 +774,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
     <div className="fixed inset-0 z-[90] flex items-stretch justify-center bg-slate-950/35 backdrop-blur-[2px] md:p-6">
       <div
         ref={dialogRef}
-        className="parite-shell flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:h-[calc(100dvh-3rem)] md:max-w-4xl md:overflow-hidden md:rounded-[36px] md:border md:border-black/10 md:shadow-2xl"
+        className="parite-shell flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:h-[calc(100dvh-3rem)] md:max-w-4xl md:overflow-hidden md:rounded-3xl md:border md:border-black/10 md:shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby={headingId}
@@ -844,7 +844,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           )}
 
           {step === 'capture' && (
-            <section className="rounded-[28px] border border-black/10 bg-white p-5 text-center shadow-sm">
+            <section className="rounded-3xl border border-black/10 bg-white p-5 text-center shadow-sm">
               {isReceiptImportMockEnabled && (
                 <div role="status" className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-left text-amber-950">
                   <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
@@ -856,7 +856,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                   </div>
                 </div>
               )}
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[22px] bg-[var(--color-positive-soft)] text-[var(--color-positive)]">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-positive-soft)] text-[var(--color-positive)]">
                 <ScanLine className="h-8 w-8" />
               </div>
               <h3 className="mt-4 font-display text-xl font-bold text-slate-900">Turn a receipt into item rows</h3>
@@ -935,7 +935,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           )}
 
           {step === 'extracting' && (
-            <section className="rounded-[28px] border border-black/10 bg-white p-5 text-center shadow-sm">
+            <section className="rounded-3xl border border-black/10 bg-white p-5 text-center shadow-sm">
               {previewUrl ? (
                 <img src={previewUrl} alt="Receipt being processed" className="mx-auto max-h-[52vh] w-full rounded-2xl border border-black/10 object-contain" />
               ) : (
@@ -958,7 +958,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
           {step === 'review' && (
             <>
               {previewUrl && (
-                <section className="rounded-[24px] border border-black/10 bg-white p-2 shadow-sm">
+                <section className="rounded-2xl border border-black/10 bg-white p-2 shadow-sm">
                   <div className="mb-2 flex items-center justify-between gap-2 px-1">
                     <p className="text-[11px] font-semibold text-slate-600">Receipt photo</p>
                     <div className="flex gap-2">
@@ -981,7 +981,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                       </button>
                     </div>
                   </div>
-                  <div className="flex max-h-[72vh] items-center justify-center overflow-auto rounded-[18px] bg-[var(--color-app-background)] p-2">
+                  <div className="flex max-h-[72vh] items-center justify-center overflow-auto rounded-2xl bg-[var(--color-app-background)] p-2">
                     <img
                       src={previewUrl}
                       alt="Receipt preview for review"
@@ -993,13 +993,13 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               )}
 
               {warnings.length > 0 && (
-                <section className="rounded-[24px] border border-[var(--color-ochre)] bg-[var(--color-ochre-soft)] p-4 text-xs text-[var(--color-ochre-ink)]">
+                <section className="rounded-2xl border border-[var(--color-ochre)] bg-[var(--color-ochre-soft)] p-4 text-xs text-[var(--color-ochre-ink)]">
                   <div className="flex items-center gap-2 font-bold"><AlertCircle className="h-4 w-4" />Needs check</div>
                   <ul className="mt-2 list-disc space-y-1 pl-5">{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>
                 </section>
               )}
 
-              <section className="grid gap-3 rounded-[24px] border border-black/10 bg-white p-4 shadow-sm md:grid-cols-2">
+              <section className="grid gap-3 rounded-2xl border border-black/10 bg-white p-4 shadow-sm md:grid-cols-2">
                 <label className="text-xs font-semibold text-slate-600 md:col-span-2">
                   Merchant or title
                   <input value={merchant} onChange={event => setMerchant(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-sm text-slate-900" />
@@ -1026,7 +1026,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 </div>
               </section>
 
-              <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+              <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <div><h3 className="text-sm font-bold text-slate-900">Items</h3><p className="mt-0.5 text-[11px] text-slate-500">Keep repeated names as separate rows.</p></div>
                   <button type="button" onClick={() => { setIsTotalsOnlyMode(false); setItems(current => [...current, { id: newId('item'), rawName: '', quantity: '', unitAmountInput: '', amountInput: '' }]); }} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-[var(--color-app-background)] px-3 text-xs font-bold text-slate-700"><Plus className="h-4 w-4" />Add item</button>
@@ -1070,7 +1070,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 )}
               </section>
 
-              <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+              <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <div><h3 className="text-sm font-bold text-slate-900">Tax, fees and discounts</h3><p className="mt-0.5 text-[11px] text-slate-500">These are already inside the printed total.</p></div>
                   <button type="button" onClick={() => setAdjustments(current => [...current, { id: newId('adjustment'), kind: 'other', label: '', amountInput: '', allocation: 'proportional' }])} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-[var(--color-app-background)] px-3 text-xs font-bold text-slate-700"><Plus className="h-4 w-4" />Add</button>
@@ -1115,7 +1115,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
 
               <section
                 aria-live="polite"
-                className={`rounded-[24px] border p-4 text-xs ${reviewReconciliation?.differenceMinor === 0 && reviewReconciliation.subtotalDifferenceMinor === 0 ? 'border-[var(--color-positive)]/50 bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'border-[var(--color-ochre)]/50 bg-[var(--color-ochre-soft)] text-[var(--color-ochre-ink)]'}`}
+                className={`rounded-2xl border p-4 text-xs ${reviewReconciliation?.differenceMinor === 0 && reviewReconciliation.subtotalDifferenceMinor === 0 ? 'border-[var(--color-positive)]/50 bg-[var(--color-positive-soft)] text-[var(--color-positive)]' : 'border-[var(--color-ochre)]/50 bg-[var(--color-ochre-soft)] text-[var(--color-ochre-ink)]'}`}
               >
                 <div className="flex items-center justify-between gap-3 font-bold">
                   <span>Receipt reconciliation</span>
@@ -1140,7 +1140,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
 
           {step === 'assign' && (
             <>
-              <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+              <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div><h3 className="text-sm font-bold text-slate-900">Quick assignment</h3><p className="mt-0.5 text-[11px] text-slate-500">You can still change individual rows.</p></div>
                   <div className="flex gap-2">
@@ -1150,7 +1150,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
                 </div>
               </section>
 
-              <section aria-live="polite" className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+              <section aria-live="polite" className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-bold text-slate-900">Live item totals</h3>
@@ -1173,7 +1173,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               </section>
 
               {items.map((item, index) => (
-                <section key={item.id} className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section key={item.id} className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Item {index + 1}</p><h3 className="mt-1 truncate text-sm font-bold text-slate-900">{item.rawName}</h3></div>
                     <p className="shrink-0 font-mono text-sm font-bold text-slate-900">{item.amountInput} {currency}</p>
@@ -1188,7 +1188,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               ))}
 
               {adjustments.some(adjustment => adjustment.allocation === 'manual') && assignedMemberIds.length > 0 && (
-                <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <h3 className="text-sm font-bold text-slate-900">Manual adjustment shares</h3>
                   <p className="mt-1 text-[11px] text-slate-500">Each row must add up exactly to its adjustment.</p>
                   <div className="mt-4 flex flex-col gap-4">
@@ -1205,7 +1205,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
               )}
 
               {currency !== tripBaseCurrency && (
-                <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+                <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                   <h3 className="text-sm font-bold text-slate-900">Exchange rate</h3>
                   {groupRate ? <p className="mt-2 rounded-2xl bg-[var(--color-positive-soft)] p-3 text-xs text-slate-700">Using group rate: 1 {currency} = <strong className="font-mono">{groupRate} {tripBaseCurrency}</strong></p> : <label className="mt-3 block text-xs font-semibold text-slate-600">1 {currency} equals<input inputMode="decimal" value={customRateInput} onChange={event => { setCustomRateInput(event.target.value); setSplitResult(null); }} placeholder={`Amount in ${tripBaseCurrency}`} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 font-mono text-sm text-slate-900" /></label>}
                 </section>
@@ -1215,16 +1215,16 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
 
           {step === 'summary' && splitResult && (
             <>
-              <section className="rounded-[28px] border border-black/10 bg-white p-4 shadow-sm">
+              <section className="rounded-3xl border border-black/10 bg-white p-4 shadow-sm">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Receipt total</p>
                 <div className="mt-2 flex items-end justify-between gap-3"><div><h3 className="font-display text-xl font-bold text-slate-900">{merchant || 'Receipt expense'}</h3><p className="mt-1 text-xs text-slate-500">{expenseDate} · {rateMode === 'custom' ? 'Custom exchange rate' : rateMode === 'group' ? 'Group exchange rate' : 'Base currency'}</p></div><p className="font-mono text-xl font-bold text-slate-900">{minorToInput(splitResult.receiptTotalMinor)} {currency}</p></div>
               </section>
 
-              <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+              <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <label className="block text-xs font-semibold text-slate-600">Paid by<select value={payerId} onChange={event => setPayerId(event.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-black/10 bg-[var(--color-app-background)] px-4 text-sm text-slate-900">{members.map(member => <option key={member.id} value={member.id}>{member.display_name}{member.id === currentMember.id ? ' (You)' : ''}</option>)}</select></label>
               </section>
 
-              <section className="rounded-[24px] border border-black/10 bg-white p-4 shadow-sm">
+              <section className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <h3 className="text-sm font-bold text-slate-900">Who owes what</h3>
                 <div className="mt-3 flex flex-col gap-2">
                   {splitResult.memberShares.map(share => {

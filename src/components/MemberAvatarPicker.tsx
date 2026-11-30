@@ -147,13 +147,13 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
         aria-modal="true"
         aria-labelledby="avatar-picker-title"
         tabIndex={-1}
-        className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[30px] border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:rounded-[30px]"
+        className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#121418] shadow-2xl animate-slide-up md:rounded-3xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <MemberAvatar member={member} size="lg" preferenceOverride={draftPreference} />
             <div className="min-w-0">
-              <p className="eyebrow-hand text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
                 Your look
               </p>
               <h2 id="avatar-picker-title" className="mt-1 truncate font-display text-lg font-bold text-white">
@@ -197,7 +197,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
                     onClick={() => setDraftPreference(current => ({ ...current, icon: option.id }))}
                     className={`relative flex aspect-square cursor-pointer items-center justify-center rounded-2xl border transition-all ${
                       isSelected
-                        ? 'scale-[1.03] border-white/50 shadow-lg'
+                        ? 'scale-[1.03] border-white/50'
                         : 'border-slate-800 bg-[#1a1d23] text-slate-400 hover:border-slate-700'
                     }`}
                     style={isSelected ? {
@@ -276,7 +276,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
           <button
             type="button"
             onClick={handleSave}
-            className="min-h-12 cursor-pointer rounded-2xl bg-indigo-600 px-5 text-sm font-bold text-slate-950 shadow-lg accent-glow"
+            className="min-h-12 cursor-pointer rounded-2xl bg-indigo-600 px-5 text-sm font-bold text-slate-950"
           >
             Save on this device
           </button>
