@@ -236,6 +236,22 @@ rg -n "SaiHat|Saihat|saihat|TripBalance|Trip Balance|Tripbalance|tripbalance|tri
 
 The only expected old-name hits are legacy localStorage key strings used for compatibility.
 
+## Static Assets
+
+The landing page shows WebP copies of the PNG captures in `public/promo`, and link previews use `public/promo/parite-og.png`. After re-capturing `product-*.png` (before capturing the `?preview=promo` canvases, which show the WebP screenshots) and again after re-capturing `parite-launch-landscape.png`, regenerate them:
+
+```bash
+npm run images
+```
+
+Fonts are self-hosted from `src/assets/fonts`. To change families or weights, edit `FONTS` in `scripts/self-host-fonts.mjs`, then run the command below and check the font preload links in `index.html`:
+
+```bash
+npm run fonts
+```
+
+`public/_headers` caches the content-hashed files in `/assets/*` for a year and the promo images and icons for a day; `index.html` always revalidates.
+
 ## Local Storage And Session Notes
 
 The active app stores only a non-secret active member preference with:

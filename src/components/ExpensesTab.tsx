@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Modal } from './Modal';
 import { localDateKey, isValidExpenseDate, formatExpenseDate, blockingSettlements, splitAllocationMessage } from '../lib/expenseEditing';
@@ -44,10 +44,12 @@ import {
   type ExpenseVisualId,
 } from '../lib/expenseVisuals';
 import { isReceiptImportEnabled } from '../features/receipt/config';
-import {
-  ReceiptImportFlow,
-  type ReceiptExpenseDraft,
-} from '../features/receipt/ReceiptImportFlow';
+import type { ReceiptExpenseDraft } from '../features/receipt/ReceiptImportFlow';
+import { createModuleLoader, lazyComponent } from '../lib/lazyComponent';
+
+// The receipt scanner is downloaded only when someone is about to start a scan.
+const receiptImportLoader = createModuleLoader(() => import('../features/receipt/ReceiptImportFlow'));
+const ReceiptImportFlow = lazyComponent(receiptImportLoader, 'ReceiptImportFlow');
 
 interface ExpensesTabProps {
   trip: Trip;
@@ -1160,6 +1162,8 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                 </div>
                 <button
                   type="button"
+                  onPointerEnter={receiptImportLoader.preload}
+                  onFocus={receiptImportLoader.preload}
                   onClick={() => {
                     setHasReceiptImportSession(true);
                     setIsReceiptImportOpen(true);
@@ -2161,16 +2165,18 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
       )}
 
       {isReceiptImportEnabled && hasReceiptImportSession && !editingExpense && (
-        <ReceiptImportFlow
-          isOpen={isReceiptImportOpen}
-          tripId={trip.id}
-          tripBaseCurrency={tripBaseCurrency}
-          exchangeRates={safeExchangeRates}
-          members={approvedMembers}
-          currentMember={currentMember}
-          onClose={clearReceiptImportSession}
-          onApply={handleApplyReceiptDraft}
-        />
+        <Suspense fallback={null}>
+          <ReceiptImportFlow
+            isOpen={isReceiptImportOpen}
+            tripId={trip.id}
+            tripBaseCurrency={tripBaseCurrency}
+            exchangeRates={safeExchangeRates}
+            members={approvedMembers}
+            currentMember={currentMember}
+            onClose={clearReceiptImportSession}
+            onApply={handleApplyReceiptDraft}
+          />
+        </Suspense>
       )}
 
       {showDeleteConfirm && (
