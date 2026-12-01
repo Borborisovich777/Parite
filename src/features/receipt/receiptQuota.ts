@@ -14,8 +14,8 @@ export interface ReceiptQuotaStatus {
 export async function getMyReceiptScanQuota(): Promise<ReceiptQuotaStatus> {
   // Keep the pure parsers usable in the Node test runner, where Vite's
   // import.meta.env object is not installed.
-  const { requireSupabase } = await import('../../lib/supabase');
-  const client = requireSupabase();
+  const { getSupabase } = await import('../../lib/supabase');
+  const client = await getSupabase();
   const { data, error } = await client.rpc('get_my_receipt_scan_quota');
   if (error) throw new Error('Receipt scan availability could not be checked.');
 

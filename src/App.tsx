@@ -9,21 +9,24 @@ import type { PromoScreen } from './components/LaunchPromoVisual';
 import type { GuidedTourStep } from './components/GuidedTour';
 import { createModuleLoader, lazyComponent } from './lib/lazyComponent';
 import { AccountAccess, Currency, ExpenseFeeInput, ExpenseSplitInput, SUPPORTED_CURRENCIES } from './types';
-import { User } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
 import {
   changeAccountEmail,
   changeAccountPassword,
   approveAccount,
   getMyAccountAccess,
+  getSupabase,
   isSupabaseConfigured,
   listPendingAccountAccess,
+  mayHaveSession,
+  onSupabaseReady,
+  preloadSupabaseAfterPageLoad,
   rejectAccount,
   sendPasswordResetEmail,
   setRecoveredPassword,
   signInWithEmail,
   signOut,
   signUpWithEmail,
-  supabase,
 } from './lib/supabase';
 import {
   approveMember,
@@ -181,7 +184,10 @@ function PariteApp() {
   const [lastRenderedTripId, setLastRenderedTripId] = useState<string | null>(null);
   const [membersInitialCategory, setMembersInitialCategory] = useState<'approved' | 'requests' | 'removed'>('approved');
 
-  const [isBootstrapping, setIsBootstrapping] = useState(true);
+  // With no saved session and no sign-in link nobody can be signed in, so the landing page
+  // shows straight away instead of waiting for the Supabase SDK to load and check.
+  const [restoresSession] = useState(mayHaveSession);
+  const [isBootstrapping, setIsBootstrapping] = useState(restoresSession);
   const [isWorkspaceLoading, setIsWorkspaceLoading] = useState(false);
   const [exportBusy, setExportBusy] = useState<'expenses' | 'balances' | 'settlements' | null>(null);
   const [appError, setAppError] = useState<string | null>(null);
@@ -503,22 +509,30 @@ function PariteApp() {
   }, []);
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return;
+
     let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
 
-    async function bootstrap() {
-      if (!isSupabaseConfigured) {
-        setIsBootstrapping(false);
-        return;
-      }
+    // Follow sign-in changes (password-reset links, token refreshes, other tabs) from the
+    // moment the SDK loads, whichever code loads it first.
+    const stopWaiting = onSupabaseReady(client => {
+      const { data } = client.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          setIsPasswordRecovery(true);
+          setAuthError(null);
+          setAuthMessage(null);
+        }
+        setAuthUser(session?.user ?? null);
+        setIsAccountAccessLoading(Boolean(session?.user));
+      });
+      unsubscribe = () => data.subscription.unsubscribe();
+    });
 
-      if (!supabase) {
-        setIsBootstrapping(false);
-        return;
-      }
-
-      setIsBootstrapping(true);
+    async function restoreSession() {
       try {
-        const { data, error } = await supabase.auth.getSession();
+        const client = await getSupabase();
+        const { data, error } = await client.auth.getSession();
         if (error) throw error;
         if (cancelled) return;
         setAuthUser(data.session?.user ?? null);
@@ -537,23 +551,22 @@ function PariteApp() {
       }
     }
 
-    bootstrap();
-
-    const { data: authListener } = supabase?.auth.onAuthStateChange((event, session) => {
-      if (event === 'PASSWORD_RECOVERY') {
-        setIsPasswordRecovery(true);
-        setAuthError(null);
-        setAuthMessage(null);
-      }
-      setAuthUser(session?.user ?? null);
-      setIsAccountAccessLoading(Boolean(session?.user));
-    }) ?? { data: { subscription: null } };
+    let cancelPreload: (() => void) | undefined;
+    if (restoresSession) {
+      restoreSession();
+    } else {
+      // Nobody is signed in yet: load the SDK in the background once the page has loaded,
+      // so signing in doesn't wait for it.
+      cancelPreload = preloadSupabaseAfterPageLoad();
+    }
 
     return () => {
       cancelled = true;
-      authListener.subscription?.unsubscribe();
+      stopWaiting();
+      cancelPreload?.();
+      unsubscribe?.();
     };
-  }, []);
+  }, [restoresSession]);
 
   const refreshPendingAccountAccess = useCallback(async () => {
     const requests = await listPendingAccountAccess();
