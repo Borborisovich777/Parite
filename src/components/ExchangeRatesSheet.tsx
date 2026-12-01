@@ -266,7 +266,7 @@ export const ExchangeRatesSheet: React.FC<ExchangeRatesSheetProps> = ({
       <button
         type="button"
         tabIndex={-1}
-        className="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] cursor-default"
+        className="absolute inset-0 bg-slate-950/75 cursor-default"
         aria-label="Close exchange rates"
         onClick={onClose}
       />

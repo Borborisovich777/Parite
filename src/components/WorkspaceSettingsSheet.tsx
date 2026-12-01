@@ -357,7 +357,7 @@ export const WorkspaceSettingsSheet: React.FC<WorkspaceSettingsSheetProps> = ({
     <div className="fixed inset-0 z-[55] flex justify-end">
       <button
         type="button"
-        className="absolute inset-0 cursor-default bg-[var(--color-text)]/45 backdrop-blur-[2px]"
+        className="absolute inset-0 cursor-default bg-[var(--color-text)]/45"
         aria-label={mode === 'closeout' ? 'Close group closeout' : 'Close workspace settings'}
         onClick={onClose}
       />

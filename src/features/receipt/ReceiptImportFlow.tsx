@@ -771,7 +771,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-stretch justify-center bg-slate-950/35 backdrop-blur-[2px] md:p-6">
+    <div className="fixed inset-0 z-[90] flex items-stretch justify-center bg-slate-950/35 md:p-6">
       <div
         ref={dialogRef}
         className="parite-shell flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:h-[calc(100dvh-3rem)] md:max-w-4xl md:overflow-hidden md:rounded-3xl md:border md:border-black/10 md:shadow-2xl"
@@ -782,7 +782,7 @@ export const ReceiptImportFlow: React.FC<ReceiptImportFlowProps> = ({
         tabIndex={-1}
       >
       <header
-        className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-black/10 bg-white/95 px-4 pb-3 pt-3 backdrop-blur md:px-6"
+        className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-black/10 bg-white px-4 pb-3 pt-3 md:px-6"
         style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
       >
         <button

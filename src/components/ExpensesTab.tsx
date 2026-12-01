@@ -1106,7 +1106,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
           className="parite-shell fixed inset-0 z-[70] mx-auto flex h-[100dvh] min-h-0 w-full max-w-md flex-col bg-[var(--color-app-background)] font-sans md:inset-6 md:h-auto md:max-w-6xl md:overflow-hidden md:rounded-3xl md:border md:border-black/10 md:shadow-2xl"
         >
           <div
-            className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-black/10 bg-white/95 px-4 pb-3 pt-3 backdrop-blur md:px-6 lg:px-8"
+            className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b border-black/10 bg-white px-4 pb-3 pt-3 md:px-6 lg:px-8"
             style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
           >
             <button
@@ -1873,7 +1873,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
               ) : (
                 groupedExpenses.map(group => (
                   <section key={group.dateKey} aria-labelledby={`expense-group-${group.dateKey}`}>
-                    <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-black/5 bg-[var(--color-app-background)]/95 px-4 py-2.5 backdrop-blur md:px-6 lg:px-8">
+                    <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-black/5 bg-[var(--color-app-background)] px-4 py-2.5 md:px-6 lg:px-8">
                       <h2 id={`expense-group-${group.dateKey}`} className="text-xs font-bold text-slate-700">
                         {group.label}
                       </h2>
