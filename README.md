@@ -269,6 +269,16 @@ The landing page shows WebP copies of the PNG captures in `public/promo`, and li
 npm run images
 ```
 
+The five other PNGs in `public/promo` are posts for social media; nothing on the site links to them. Each is a capture of a `?preview=promo` canvas (development server only) at the canvas's exact size, with the device scale factor set to 1 and the paper grain (`.promo-canvas-grain`) hidden, as for the share image:
+
+| File | Canvas | Size |
+|---|---|---|
+| `parite-launch-feed.png` | `?preview=promo&format=feed` | 1080×1350 |
+| `parite-feature-balances-feed.png` | `?preview=promo&format=feed&screen=balances` | 1080×1350 |
+| `parite-feature-members-feed.png` | `?preview=promo&format=feed&screen=members` | 1080×1350 |
+| `parite-launch-square.png` | `?preview=promo&format=square` | 1080×1080 |
+| `parite-launch-story.png` | `?preview=promo&format=story` | 1080×1920 |
+
 Fonts are self-hosted from `src/assets/fonts`. To change families or weights, edit `FONTS` in `scripts/self-host-fonts.mjs`, then run the command below and check the font preload links in `index.html`:
 
 ```bash

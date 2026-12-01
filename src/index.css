@@ -1102,12 +1102,7 @@ svg.sketchy-icon {
 
 .promo-canvas-landscape .promo-canvas-visual .launch-visual-proof-top {
   top: 120px;
-  left: 5px;
-}
-
-.promo-canvas-landscape .promo-canvas-visual .launch-visual-proof-bottom {
-  right: 0;
-  bottom: 126px;
+  left: -107px;
 }
 
 .promo-canvas-landscape .promo-canvas-footer {
@@ -1146,11 +1141,11 @@ svg.sketchy-icon {
 
 .promo-canvas-feed .promo-canvas-visual .launch-visual-proof-top {
   top: 110px;
-  left: 38px;
+  left: -18px;
 }
 
 .promo-canvas-feed .promo-canvas-visual .launch-visual-proof-bottom {
-  right: 25px;
+  right: 13px;
   bottom: 148px;
 }
 
@@ -1186,13 +1181,8 @@ svg.sketchy-icon {
 }
 
 .promo-canvas-square .promo-canvas-visual .launch-visual-proof-top {
-  top: 108px;
-  left: 8px;
-}
-
-.promo-canvas-square .promo-canvas-visual .launch-visual-proof-bottom {
-  right: 18px;
-  bottom: 125px;
+  top: 430px;
+  left: -116px;
 }
 
 .promo-canvas-square .promo-canvas-footer {
@@ -1233,11 +1223,11 @@ svg.sketchy-icon {
 
 .promo-canvas-story .promo-canvas-visual .launch-visual-proof-top {
   top: 128px;
-  left: 60px;
+  left: 12px;
 }
 
 .promo-canvas-story .promo-canvas-visual .launch-visual-proof-bottom {
-  right: 62px;
+  right: 42px;
   bottom: 158px;
 }
 
@@ -1256,13 +1246,34 @@ svg.sketchy-icon {
   }
 }
 
-/* Social canvases: keep doodles clear of the proof stickers and the canvas edge. */
-.promo-canvas-visual .launch-visual-doodle-coins {
+/*
+ * Social canvases: stickers may touch the phone's frame but never cover its screen, doodles
+ * stay off the phone and inside the canvas, and the "Private by design" sticker is left out
+ * where the footer already says it.
+ */
+.promo-canvas-visual .launch-visual-doodle-coins,
+.promo-canvas-landscape .promo-canvas-visual .launch-visual-proof-bottom,
+.promo-canvas-square .promo-canvas-visual .launch-visual-proof-bottom {
   display: none;
 }
 
 .promo-canvas-landscape .promo-canvas-visual .launch-visual-doodle-plane {
-  top: 64px;
-  right: 34px;
-  width: 9rem;
+  top: 40px;
+  right: 10px;
+  width: 7.5rem;
+}
+
+.promo-canvas-landscape .promo-canvas-visual .launch-visual-doodle-suitcase {
+  left: -60px;
+  bottom: 50px;
+  width: 8rem;
+}
+
+.promo-canvas-feed .promo-canvas-visual .launch-visual-doodle-suitcase {
+  bottom: 150px;
+}
+
+.promo-canvas-square .promo-canvas-visual .launch-visual-doodle-suitcase {
+  left: -110px;
+  bottom: 120px;
 }
