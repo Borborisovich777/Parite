@@ -1,6 +1,6 @@
 import { Currency, ExchangeRate, Expense, ExpenseFeeInput, ExpenseSplit, ExpenseSplitInput, Member, Settlement, Trip, TripClosureVote, TripStatus } from '../types';
 import { toCurrency } from './exchangeRates';
-import { requireSupabase } from './supabase';
+import { getSupabase } from './supabase';
 
 export interface PhaseOneWorkspace {
   trip: Trip | null;
@@ -299,7 +299,7 @@ export async function createTripWithAdmin(
   baseCurrency: Currency,
   displayName: string
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('create_trip_with_admin', {
     trip_name: name,
     base_currency: baseCurrency,
@@ -316,7 +316,7 @@ export async function requestJoinByInvite(
   inviteCode: string,
   displayName: string
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('request_join_by_invite', {
     invite_code_input: inviteCode,
     display_name: displayName,
@@ -329,7 +329,7 @@ export async function requestJoinByInvite(
 }
 
 export async function loadAuthWorkspace(memberId?: string | null): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('load_auth_workspace', {
     member_id_input: memberId ?? null,
   });
@@ -341,7 +341,7 @@ export async function loadAuthWorkspace(memberId?: string | null): Promise<Phase
 }
 
 export async function listMyWorkspaces(): Promise<WorkspaceSummary[]> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('list_my_workspaces');
 
   if (error) throwSupabaseError(error);
@@ -350,7 +350,7 @@ export async function listMyWorkspaces(): Promise<WorkspaceSummary[]> {
 }
 
 export async function claimLegacyMember(accessToken: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('claim_legacy_member', {
     access_token_input: accessToken,
   });
@@ -362,7 +362,7 @@ export async function claimLegacyMember(accessToken: string): Promise<PhaseOneWo
 }
 
 export async function loadMemberSession(accessToken: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('load_member_session', {
     access_token_input: accessToken,
   });
@@ -374,7 +374,7 @@ export async function loadMemberSession(accessToken: string): Promise<PhaseOneWo
 }
 
 export async function approveMember(memberId: string): Promise<void> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { error } = await client.rpc('approve_member', {
     member_id_input: memberId,
   });
@@ -383,7 +383,7 @@ export async function approveMember(memberId: string): Promise<void> {
 }
 
 export async function rejectMember(memberId: string): Promise<void> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { error } = await client.rpc('reject_member', {
     member_id_input: memberId,
   });
@@ -392,7 +392,7 @@ export async function rejectMember(memberId: string): Promise<void> {
 }
 
 export async function removeMember(memberId: string): Promise<void> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { error } = await client.rpc('remove_member', {
     member_id_input: memberId,
   });
@@ -401,7 +401,7 @@ export async function removeMember(memberId: string): Promise<void> {
 }
 
 export async function promoteMemberToAdmin(memberId: string): Promise<void> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { error } = await client.rpc('promote_member_to_admin', {
     member_id_input: memberId,
   });
@@ -410,7 +410,7 @@ export async function promoteMemberToAdmin(memberId: string): Promise<void> {
 }
 
 export async function demoteAdmin(memberId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('demote_admin', {
     member_id_input: memberId,
   });
@@ -422,7 +422,7 @@ export async function demoteAdmin(memberId: string): Promise<PhaseOneWorkspace> 
 }
 
 export async function leaveTrip(memberId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('leave_trip', {
     member_id_input: memberId,
   });
@@ -434,7 +434,7 @@ export async function leaveTrip(memberId: string): Promise<PhaseOneWorkspace> {
 }
 
 export async function startTripClosure(tripId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('start_trip_closure', {
     trip_id_input: tripId,
   });
@@ -446,7 +446,7 @@ export async function startTripClosure(tripId: string): Promise<PhaseOneWorkspac
 }
 
 export async function approveTripClosure(tripId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('approve_trip_closure', {
     trip_id_input: tripId,
   });
@@ -458,7 +458,7 @@ export async function approveTripClosure(tripId: string): Promise<PhaseOneWorksp
 }
 
 export async function cancelTripClosure(tripId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('cancel_trip_closure', {
     trip_id_input: tripId,
   });
@@ -470,7 +470,7 @@ export async function cancelTripClosure(tripId: string): Promise<PhaseOneWorkspa
 }
 
 export async function regenerateTripInviteCode(tripId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('regenerate_trip_invite_code', {
     trip_id_input: tripId,
   });
@@ -485,7 +485,7 @@ export async function updateTripName(
   tripId: string,
   name: string
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('update_trip_name', {
     trip_id_input: tripId,
     name_input: name,
@@ -503,7 +503,7 @@ export async function updateExchangeRate(
   toCurrency: Currency,
   rate: number
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('update_exchange_rate', {
     trip_id_input: tripId,
     from_currency_input: fromCurrency,
@@ -521,7 +521,7 @@ export async function updateMemberDisplayCurrency(
   memberId: string,
   displayCurrency: Currency | null
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('update_member_display_currency', {
     member_id_input: memberId,
     display_currency_input: displayCurrency,
@@ -546,7 +546,7 @@ export async function createExpenseWithSplits(
   splitsList: ExpenseSplitInput[],
   feeInput?: ExpenseFeeInput | null
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('create_expense_with_splits', {
     trip_id_input: tripId,
     title_input: title,
@@ -582,7 +582,7 @@ export async function updateExpenseWithSplits(
   splitsList: ExpenseSplitInput[],
   feeInput?: ExpenseFeeInput | null
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('update_expense_with_splits', {
     expense_id_input: expenseId,
     title_input: title,
@@ -606,7 +606,7 @@ export async function updateExpenseWithSplits(
 }
 
 export async function deleteExpense(expenseId: string): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('delete_expense', {
     expense_id_input: expenseId,
   });
@@ -623,7 +623,7 @@ export async function markSettlementPaid(
   toMemberId: string,
   amount: number
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('mark_settlement_paid', {
     trip_id_input: tripId,
     from_member_id_input: fromMemberId,
@@ -641,7 +641,7 @@ export async function voidSettlement(
   settlementId: string,
   reason: string
 ): Promise<PhaseOneWorkspace> {
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.rpc('void_settlement', {
     settlement_id_input: settlementId,
     reason_input: reason,
@@ -655,7 +655,8 @@ export async function voidSettlement(
 
 /** Save metadata without recalculating or replacing any financial records. */
 export async function updateExpenseMetadata(expenseId: string, title: string, expenseDate: string, notes: string): Promise<PhaseOneWorkspace> {
-  const { data, error } = await requireSupabase().rpc('update_expense_metadata', {
+  const client = await getSupabase();
+  const { data, error } = await client.rpc('update_expense_metadata', {
     expense_id_input: expenseId, title_input: title, expense_date_input: expenseDate, notes_input: notes,
   });
   if (error) throwSupabaseError(error);

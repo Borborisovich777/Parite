@@ -1,5 +1,5 @@
 import { localDateKey } from '../../lib/expenseEditing';
-import { requireSupabase } from '../../lib/supabase';
+import { getSupabase } from '../../lib/supabase';
 import type { ReceiptExtractionResult } from './types';
 import type { PreparedReceiptImage } from './preprocessReceiptImage';
 import { isReceiptImportMockEnabled } from './config';
@@ -143,7 +143,7 @@ export async function extractReceipt({
     throw new Error('Receipt scanning is not configured yet. You can still enter the expense manually.');
   }
 
-  const client = requireSupabase();
+  const client = await getSupabase();
   const { data, error } = await client.auth.getSession();
   if (error || !data.session?.access_token) {
     throw new Error('Sign in again before scanning a receipt.');
