@@ -93,7 +93,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   // overflow-x: clip hides sideways overflow without making this a scroll box, so the sticky
   // header sticks to the window. Browsers without clip fall back to hidden.
   <div className="parite-shell min-h-screen overflow-x-hidden supports-[overflow:clip]:overflow-x-clip bg-[var(--color-app-background)] text-[var(--color-text)] font-sans">
-    <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-app-background)]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-app-background)]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action)]">
           <ParityMark className="h-10 w-10" />

@@ -27,8 +27,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   const isDesktop = variant === 'desktop';
   const containerClassName = isDesktop
-    ? 'hidden w-full min-w-0 shrink-0 grid-cols-4 gap-2 border-b border-[var(--color-border)] bg-white/95 px-4 py-2 backdrop-blur-xl md:grid lg:hidden'
-    : 'bottom-nav-safe fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[var(--color-surface)]/95 backdrop-blur-xl border-t border-[var(--color-border)] flex items-start justify-around px-2 pt-1 z-30 shrink-0 md:hidden';
+    ? 'hidden w-full min-w-0 shrink-0 grid-cols-4 gap-2 border-b border-[var(--color-border)] bg-white/95 px-4 py-2 md:grid lg:hidden'
+    : 'bottom-nav-safe fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[var(--color-surface)] border-t border-[var(--color-border)] flex items-start justify-around px-2 pt-1 z-30 shrink-0 md:hidden';
 
   return (
     <nav

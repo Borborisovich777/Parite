@@ -136,7 +136,7 @@ export const MemberAvatarPicker: React.FC<MemberAvatarPickerProps> = ({
     <div className="fixed inset-0 z-[80] flex items-end justify-center md:items-center md:p-6">
       <button
         type="button"
-        className="absolute inset-0 cursor-default bg-slate-950/70 backdrop-blur-[3px]"
+        className="absolute inset-0 cursor-default bg-slate-950/70"
         onClick={onClose}
         aria-label="Close avatar picker"
       />

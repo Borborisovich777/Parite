@@ -138,7 +138,7 @@ export const ExpenseVisualPicker: React.FC<ExpenseVisualPickerProps> = ({
 
   const sheet = isOpen ? (
     <div
-      className="parite-shell fixed inset-0 z-[80] flex items-end justify-center bg-[var(--color-text)]/45 backdrop-blur-[2px] md:items-center md:p-6"
+      className="parite-shell fixed inset-0 z-[80] flex items-end justify-center bg-[var(--color-text)]/45 md:items-center md:p-6"
       onMouseDown={event => {
         if (event.target === event.currentTarget) setIsOpen(false);
       }}

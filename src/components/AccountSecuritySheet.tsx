@@ -318,7 +318,7 @@ export const AccountSecuritySheet: React.FC<AccountSecuritySheetProps> = ({
     <div className="parite-shell fixed inset-0 z-[90] flex items-end justify-center md:items-center md:p-6">
       <button
         type="button"
-        className="absolute inset-0 cursor-default bg-[var(--color-text)]/45 backdrop-blur-[2px]"
+        className="absolute inset-0 cursor-default bg-[var(--color-text)]/45"
         onClick={onClose}
         disabled={isBusy}
         aria-label="Close account security"

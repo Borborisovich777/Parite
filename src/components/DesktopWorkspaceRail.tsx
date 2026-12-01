@@ -88,7 +88,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
 
   return (
     <aside
-      className="hidden h-full w-60 shrink-0 flex-col border-r border-[var(--color-border)] bg-white/80 backdrop-blur-xl lg:flex"
+      className="hidden h-full w-60 shrink-0 flex-col border-r border-[var(--color-border)] bg-white/80 lg:flex"
       aria-label="Workspace navigation"
     >
       <div className="border-b border-[var(--color-border)] px-4 pb-4 pt-5">

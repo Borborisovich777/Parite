@@ -44,7 +44,7 @@ export function Modal({ children, label, onClose }: {
       aria-label={label}
       onKeyDown={handleKeyDown}
       onCancel={event => { event.preventDefault(); onClose(); }}
-      className="parite-shell fixed inset-0 m-auto max-h-[95dvh] max-w-[calc(100%-2rem)] overflow-visible border-0 bg-transparent p-0 text-[var(--color-text)] backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm"
+      className="parite-shell fixed inset-0 m-auto max-h-[95dvh] max-w-[calc(100%-2rem)] overflow-visible border-0 bg-transparent p-0 text-[var(--color-text)] backdrop:bg-slate-950/70"
     >
       {children}
     </dialog>,
