@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import {
   Clock3,
   Gamepad2,
+  Grid3x3,
   KeyRound,
   LockKeyhole,
   LogOut,
@@ -26,6 +27,7 @@ interface SideMenuProps {
   onOpenWorkspaceSettings: () => void;
   onOpenCloseout: () => void;
   onReplayGuidedTour: () => void;
+  onOpenGame: () => void;
   onSwitchWorkspace: (memberId: string) => void | Promise<void>;
   onCreateTrip: () => void;
   onJoinTrip: () => void;
@@ -53,6 +55,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
   onOpenWorkspaceSettings,
   onOpenCloseout,
   onReplayGuidedTour,
+  onOpenGame,
   onSwitchWorkspace,
   onCreateTrip,
   onJoinTrip,
@@ -297,6 +300,29 @@ export const SideMenu: React.FC<SideMenuProps> = ({
               </span>
             </button>
           )}
+
+          <button
+            type="button"
+            id="btn-menu-game"
+            aria-haspopup="dialog"
+            onClick={() => runAndClose(onOpenGame)}
+            className="parite-card group flex min-h-16 w-full shrink-0 cursor-pointer items-center gap-3 px-4 py-3 text-left hover:border-[var(--color-positive)]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-positive)]"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-positive-soft)] text-[var(--color-positive)]">
+              <Grid3x3 className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-[var(--color-text)]">
+                Play a game
+              </span>
+              <span className="mt-1 block text-[10px] leading-relaxed text-[var(--color-muted)]">
+                Even Split, for 2 to 4 people on one phone.
+              </span>
+            </span>
+            <span className="shrink-0 text-[10px] font-bold text-[var(--color-positive)]">
+              Play
+            </span>
+          </button>
         </div>
 
         <div className="shrink-0 border-t border-[var(--color-border)] bg-white/80 p-3">

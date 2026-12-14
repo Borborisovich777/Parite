@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Clock3,
   Gamepad2,
+  Grid3x3,
   House,
   LockKeyhole,
   Receipt,
@@ -32,6 +33,7 @@ export interface DesktopWorkspaceRailProps {
   onOpenCloseout: () => void;
   onAccountSettings: () => void;
   onReplayGuidedTour: () => void;
+  onOpenGame: () => void;
 }
 
 const tabs = [
@@ -64,6 +66,7 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
   onOpenCloseout,
   onAccountSettings,
   onReplayGuidedTour,
+  onOpenGame,
 }) => {
   const tripStatus = trip.status ?? 'active';
   const safePendingCount = Math.max(0, pendingRequestsCount);
@@ -214,6 +217,17 @@ export const DesktopWorkspaceRail: React.FC<DesktopWorkspaceRailProps> = ({
             Guided tour
           </button>
         )}
+
+        <button
+          type="button"
+          id="btn-desktop-game"
+          aria-haspopup="dialog"
+          onClick={onOpenGame}
+          className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 text-sm font-bold text-[var(--color-muted)] hover:border-[var(--color-border)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-text)]"
+        >
+          <Grid3x3 className="h-[18px] w-[18px] text-[var(--color-positive)]" aria-hidden="true" />
+          Play a game
+        </button>
 
         <button
           type="button"
