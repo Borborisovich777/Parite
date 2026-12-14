@@ -17,6 +17,7 @@ import { DesktopContextRail } from './DesktopContextRail';
 import { ExchangeRatesSheet } from './ExchangeRatesSheet';
 import { GuidedTour, type GuidedTourStep } from './GuidedTour';
 import { JoinGroupView } from './JoinGroupView';
+import { EvenSplitGame } from '../features/game/EvenSplitGame';
 import { createUiPreviewWorkspace } from '../lib/uiPreviewData';
 import type { WorkspaceSummary } from '../lib/tripRepository';
 import {
@@ -264,6 +265,9 @@ export const UiPreview: React.FC = () => {
   const [isAccountSecurityOpen, setIsAccountSecurityOpen] = useState(false);
   const [isGuidedTourOpen, setIsGuidedTourOpen] = useState(() => (
     new URLSearchParams(window.location.search).get('tour') === '1'
+  ));
+  const [isGameOpen, setIsGameOpen] = useState(() => (
+    new URLSearchParams(window.location.search).get('game') === '1'
   ));
   const [previewEmail] = useState('mira@example.com');
   const [previewPendingEmail, setPreviewPendingEmail] = useState<string | null>(null);
@@ -718,6 +722,7 @@ export const UiPreview: React.FC = () => {
           onOpenWorkspaceSettings={() => openWorkspaceSettings('settings')}
           onOpenCloseout={() => openWorkspaceSettings('closeout')}
           onReplayGuidedTour={() => setIsGuidedTourOpen(true)}
+          onOpenGame={() => setIsGameOpen(true)}
           workspaces={previewWorkspaces}
           currentMemberId={currentMember.id}
           onClose={() => setIsSideMenuOpen(false)}
@@ -801,6 +806,7 @@ export const UiPreview: React.FC = () => {
             onOpenCloseout={() => openWorkspaceSettings('closeout')}
             onAccountSettings={() => setIsAccountSecurityOpen(true)}
             onReplayGuidedTour={() => setIsGuidedTourOpen(true)}
+            onOpenGame={() => setIsGameOpen(true)}
           />
 
           <main
@@ -951,6 +957,8 @@ export const UiPreview: React.FC = () => {
           onSkip={closeGuidedTour}
           onStepChange={prepareGuidedTourStep}
         />
+
+        {isGameOpen && <EvenSplitGame onClose={() => setIsGameOpen(false)} />}
       </div>
     </div>
   );

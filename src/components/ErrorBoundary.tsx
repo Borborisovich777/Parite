@@ -6,6 +6,8 @@ interface ErrorBoundaryState {
 
 interface ErrorBoundaryProps {
   children: ReactNode;
+  /** Shown instead of the full-page error, for a part of the app that can fail on its own. */
+  fallback?: ReactNode;
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -25,6 +27,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render() {
     if (this.state.hasError) {
+      if (this.props.fallback !== undefined) return this.props.fallback;
+
       return (
         <div className="parite-shell min-h-screen bg-[var(--color-app-background)] text-[var(--color-text)] flex items-center justify-center px-5">
           <div className="w-full max-w-sm rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-center">

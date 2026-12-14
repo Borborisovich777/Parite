@@ -9,7 +9,7 @@
     "preview": "npm run build && wrangler dev",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "test": "node --import tsx --test src/features/receipt/*.test.ts src/lib/*.test.ts",
+    "test": "node --import tsx --test src/features/receipt/*.test.ts src/features/game/*.test.ts src/lib/*.test.ts",
     "fonts": "node scripts/self-host-fonts.mjs",
     "images": "node scripts/build-promo-images.mjs",
     "security:files": "node scripts/check-public-files.mjs",

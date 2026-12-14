@@ -3,6 +3,7 @@ import type { TabType } from './components/BottomNav';
 import type { WorkspaceSettingsMode } from './components/WorkspaceSettingsSheet';
 import type { AccountEmailChangeResult } from './components/AccountSecuritySheet';
 import { DoodleEnvelope, DoodleSuitcase, DoodleTea, ParityMark } from './components/NaiveDoodles';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { LandingPage } from './components/LandingPage';
 import type { PromoFormat } from './components/PromoPreview';
 import type { PromoScreen } from './components/LaunchPromoVisual';
@@ -107,6 +108,10 @@ const WorkspaceSettingsSheet = lazyComponent(workspaceUiLoader, 'WorkspaceSettin
 const guidedTourLoader = createModuleLoader(() => import('./components/GuidedTour'));
 const GuidedTour = lazyComponent(guidedTourLoader, 'GuidedTour');
 
+// The game in the menu downloads only when someone opens it.
+const gameLoader = createModuleLoader(() => import('./features/game/EvenSplitGame'));
+const EvenSplitGame = lazyComponent(gameLoader, 'EvenSplitGame');
+
 // Design previews are development-only; production builds drop these imports.
 const devPreviews = import.meta.env.DEV
   ? {
@@ -130,6 +135,7 @@ function PariteApp() {
   const [isExchangeRatesOpen, setIsExchangeRatesOpen] = useState(false);
   const [isAccountSecurityOpen, setIsAccountSecurityOpen] = useState(false);
   const [isGuidedTourOpen, setIsGuidedTourOpen] = useState(false);
+  const [isGameOpen, setIsGameOpen] = useState(false);
   const [guidedTourUserId, setGuidedTourUserId] = useState<string | null>(null);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'signup' | 'forgot'>('login');
@@ -2176,6 +2182,7 @@ function PariteApp() {
               onOpenWorkspaceSettings={() => openWorkspaceSettings('settings')}
               onOpenCloseout={() => openWorkspaceSettings('closeout')}
               onReplayGuidedTour={handleReplayGuidedTour}
+              onOpenGame={() => setIsGameOpen(true)}
               workspaces={workspaces}
               currentMemberId={currentMember?.id ?? null}
               onClose={() => setIsSideMenuOpen(false)}
@@ -2500,6 +2507,7 @@ function PariteApp() {
                 onOpenCloseout={() => openWorkspaceSettings('closeout')}
                 onAccountSettings={() => setIsAccountSecurityOpen(true)}
                 onReplayGuidedTour={handleReplayGuidedTour}
+                onOpenGame={() => setIsGameOpen(true)}
               />
 
               <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
@@ -2671,6 +2679,34 @@ function PariteApp() {
               onStepChange={prepareGuidedTourStep}
             />
           </Suspense>
+        )}
+
+        {/* An error inside the game closes only the game, not the app. */}
+        {isGameOpen && (
+          <ErrorBoundary
+            fallback={(
+              <div className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[var(--color-app-background)] px-6 text-center">
+                <p className="text-sm font-bold text-[var(--color-text)]">The game stopped working.</p>
+                <button
+                  type="button"
+                  onClick={() => setIsGameOpen(false)}
+                  className="min-h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-sm font-bold text-[var(--color-text)]"
+                >
+                  Back to Parité
+                </button>
+              </div>
+            )}
+          >
+            <Suspense
+              fallback={(
+                <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[var(--color-app-background)] text-sm font-bold text-[var(--color-muted)]">
+                  Loading the game…
+                </div>
+              )}
+            >
+              <EvenSplitGame onClose={() => setIsGameOpen(false)} />
+            </Suspense>
+          </ErrorBoundary>
         )}
       </div>
     </div>

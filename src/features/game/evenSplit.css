@@ -1,0 +1,229 @@
+/*
+ * Even Split, the game in the menu. This file loads with the game's own chunk.
+ * Shapes follow the app: straight edges, small corners, solid colours, no blur.
+ * Only transform and opacity animate, and only while a chain of splits plays.
+ */
+
+.even-split-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background-color: var(--color-app-background);
+  color: var(--color-text);
+}
+
+/* The page's paper grain sits below the dialog's top layer, so the dialog draws its own. */
+.even-split-dialog::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background-image: var(--paper-grain);
+  background-size: 160px 160px;
+  opacity: 0.22;
+}
+
+/* Rows of squares on 1 px forest hairlines, like a ledger page; the frame takes the colour of whoever is moving. */
+.even-split-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  aspect-ratio: 1;
+  border: 2px solid var(--board-frame, var(--color-forest));
+  border-radius: 4px;
+  background-color: rgba(24, 46, 33, 0.2);
+  transition: border-color 160ms ease;
+}
+
+.even-split-row {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-columns: repeat(var(--board-size), minmax(0, 1fr));
+  gap: 1px;
+}
+
+.even-split-gridcell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The app gives every button a 44 px minimum height; on a 12 × 12 board a square is smaller than that. */
+.parite-shell .even-split-cell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--color-surface);
+  cursor: default;
+}
+
+.parite-shell .even-split-cell[data-playable] {
+  cursor: pointer;
+}
+
+.parite-shell .even-split-cell:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--color-action);
+  outline-offset: -3px;
+}
+
+.even-split-token {
+  position: absolute;
+  top: 11%;
+  left: 11%;
+  width: 78%;
+  height: 78%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.even-split-ghost {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+@media (hover: hover) {
+  .parite-shell .even-split-cell[data-playable]:hover {
+    background-color: var(--turn-soft);
+  }
+
+  .parite-shell .even-split-cell[data-playable]:hover .even-split-ghost {
+    opacity: 0.4;
+  }
+}
+
+.even-split-token.is-stamped {
+  animation: even-split-stamp 240ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+.even-split-burst {
+  position: absolute;
+  inset: 6%;
+  border: 2px solid;
+  border-radius: 4px;
+  pointer-events: none;
+  animation: even-split-burst var(--split-ms, 220ms) ease-out forwards;
+}
+
+.even-split-flyer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: even-split-fly var(--split-ms, 220ms) cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+}
+
+.even-split-flyer svg {
+  width: 30%;
+  height: 30%;
+  overflow: visible;
+}
+
+.even-split-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-forest);
+  border-radius: 3px;
+  background-color: rgba(24, 46, 33, 0.2);
+}
+
+.even-split-mini > span {
+  position: relative;
+  background-color: var(--color-surface);
+}
+
+.even-split-size-preview {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-forest);
+  border-radius: 3px;
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(to right, rgba(24, 46, 33, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 46, 33, 0.28) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: calc(100% / var(--board-size)) calc(100% / var(--board-size));
+}
+
+.even-split-nudge {
+  animation: even-split-nudge 240ms ease-in-out;
+}
+
+@keyframes even-split-stamp {
+  from {
+    transform: scale(0.55);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes even-split-burst {
+  from {
+    opacity: 0.9;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes even-split-fly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 100%), calc(var(--dy) * 100%));
+  }
+}
+
+@keyframes even-split-nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .even-split-burst,
+  .even-split-flyer {
+    display: none;
+  }
+
+  .even-split-board,
+  .even-split-ghost {
+    transition: none;
+  }
+}
